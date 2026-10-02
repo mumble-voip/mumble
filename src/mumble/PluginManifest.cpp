@@ -61,6 +61,14 @@ const std::unordered_map< PluginRuntimeSpec, std::string > &PluginManifest::getS
 	return m_pluginMap;
 }
 
+const std::string &PluginManifest::getName() const {
+	return m_name;
+}
+
+const std::string &PluginManifest::getVersion() const {
+	return m_version;
+}
+
 void PluginManifest::parse_v1_0_0(Poco::AutoPtr< Poco::XML::Document > document) {
 	Poco::XML::Element *assets = document->documentElement()->getChildElement("assets");
 

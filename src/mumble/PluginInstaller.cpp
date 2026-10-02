@@ -79,9 +79,15 @@ void PluginInstaller::init() {
 		throw PluginInstallException(tr("The file \"%1\" is not a valid plugin file!").arg(m_pluginArchive.fileName()));
 	}
 
+	// What we show the user before they agree to the install. We must not load the plugin library to find
+	// out more, since loading it already runs the plugin's code.
+	QString pluginName;
+	QString pluginVersion;
+
 	if (QLibrary::isLibrary(m_pluginArchive.fileName())) {
 		// For a library the fileInfo provided is already the actual plugin library
 		m_pluginSource = m_pluginArchive;
+		pluginName     = m_pluginSource.fileName();
 
 		m_copyPlugin = true;
 	} else {
@@ -113,6 +119,9 @@ void PluginInstaller::init() {
 						.arg(QString::fromUtf8(MUMBLE_TARGET_ARCH)));
 			}
 
+			pluginName    = QString::fromStdString(manifest.getName());
+			pluginVersion = QString::fromStdString(manifest.getVersion());
+
 			std::string pluginPath = manifest.getPluginPath(MUMBLE_TARGET_OS, MUMBLE_TARGET_ARCH);
 
 			// Unpack the plugin library into the tmp dir
@@ -139,39 +148,34 @@ void PluginInstaller::init() {
 		}
 	}
 
-	QString pluginFileName = m_pluginSource.fileName();
+	m_pluginDestination = QFileInfo(QString::fromLatin1("%1/%2").arg(getInstallDir()).arg(m_pluginSource.fileName()));
+
+	qlName->setText(pluginName);
+	qlVersion->setText(pluginVersion.isEmpty() ? tr("Unknown") : pluginVersion);
+
+	// Author and description can only be queried from the loaded plugin
+	qlAuthor_label->hide();
+	qlAuthor->hide();
+	qlDescription_label->hide();
+	qlDescription->hide();
+}
+
+void PluginInstaller::loadPlugin() {
+	if (m_plugin) {
+		return;
+	}
 
 	// Try to load the plugin up to see if it is actually valid
 	try {
 		m_plugin = Plugin::createNew< Plugin >(m_pluginSource.absoluteFilePath());
 	} catch (const PluginError &) {
 		throw PluginInstallException(
-			tr("Unable to load plugin \"%1\" - check the plugin interface!").arg(pluginFileName));
+			tr("Unable to load plugin \"%1\" - check the plugin interface!").arg(m_pluginSource.fileName()));
 	}
-
-	m_pluginDestination = QFileInfo(QString::fromLatin1("%1/%2").arg(getInstallDir()).arg(pluginFileName));
-
-
-	// Now that we located the plugin, it is time to fill in its details in the UI
-	qlName->setText(m_plugin->getName());
-
-	mumble_version_t pluginVersion  = m_plugin->getVersion();
-	mumble_version_t usedAPIVersion = m_plugin->getAPIVersion();
-	qlVersion->setText(
-		QString::fromLatin1("%1 (API %2)")
-			.arg(pluginVersion == MUMBLE_VERSION_UNKNOWN ? "Unknown" : static_cast< QString >(pluginVersion))
-			.arg(usedAPIVersion == MUMBLE_VERSION_UNKNOWN ? "Unknown" : static_cast< QString >(usedAPIVersion)));
-
-	qlAuthor->setText(m_plugin->getAuthor());
-
-	qlDescription->setText(m_plugin->getDescription());
 }
 
 bool PluginInstaller::install() {
-	if (!m_plugin) {
-		// This function shouldn't even be called, if the plugin object has not been created...
-		throw PluginInstallException(QLatin1String("[INTERNAL ERROR]: Trying to install an invalid plugin"));
-	}
+	loadPlugin();
 
 	if (m_pluginSource == m_pluginDestination) {
 		// Apparently the plugin is already installed
@@ -248,9 +252,14 @@ QString PluginInstaller::getInstallDir() {
 }
 
 void PluginInstaller::on_qpbYesClicked() {
-	if (install()) {
-		accept();
-	} else {
+	try {
+		if (install()) {
+			accept();
+		} else {
+			close();
+		}
+	} catch (const PluginInstallException &e) {
+		QMessageBox::critical(this, QLatin1String("Mumble"), e.getMessage());
 		close();
 	}
 }
