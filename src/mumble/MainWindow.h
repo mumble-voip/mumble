@@ -116,6 +116,7 @@ public:
 	GlobalShortcut *gsCycleListenerAttenuationMode, *gsListenerAttenuationUp, *gsListenerAttenuationDown;
 	GlobalShortcut *gsAdaptivePush;
 	GlobalShortcut *gsToggleAttenuateOthers;
+	GlobalShortcut *gsToggleAttenuateOthersOnTalk;
 
 	DockTitleBar *dtbLogDockTitle, *dtbChatDockTitle;
 
@@ -361,6 +362,7 @@ public slots:
 	void on_gsListenerAttenuationDown_triggered(bool, QVariant);
 	void on_gsAdaptivePush_triggered(bool, QVariant);
 	void on_gsToggleAttenuateOthers_triggered(bool, QVariant);
+	void on_gsToggleAttenuateOthersOnTalk_triggered(bool, QVariant);
 
 	void on_Reconnect_timeout();
 	void on_qaTalkingUIToggle_triggered();
