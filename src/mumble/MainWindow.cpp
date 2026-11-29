@@ -468,6 +468,11 @@ void MainWindow::createActions() {
 												 tr("Toggle attenuation (others talk)", "Global Shortcut"));
 	gsToggleAttenuateOthers->setObjectName("gsToggleAttenuateOthers");
 	gsToggleAttenuateOthers->qsWhatsThis = tr("Toggle attenuating applications while other users talk");
+
+	gsToggleAttenuateOthersOnTalk = new GlobalShortcut(this, GlobalShortcutType::ToggleAttenuateOthersOnTalk,
+													   tr("Toggle attenuation (you talk)", "Global Shortcut"));
+	gsToggleAttenuateOthersOnTalk->setObjectName("gsToggleAttenuateOthersOnTalk");
+	gsToggleAttenuateOthersOnTalk->qsWhatsThis = tr("Toggle attenuating applications while you talk");
 }
 
 void MainWindow::setupGui() {
@@ -3536,6 +3541,17 @@ void MainWindow::on_gsToggleAttenuateOthers_triggered(bool down, QVariant) {
 		return;
 	}
 	Global::get().s.bAttenuateOthers = !Global::get().s.bAttenuateOthers;
+}
+
+void MainWindow::on_gsToggleAttenuateOthersOnTalk_triggered(bool down, QVariant) {
+	if (!down) {
+		return;
+	}
+	Global::get().s.bAttenuateOthersOnTalk = !Global::get().s.bAttenuateOthersOnTalk;
+
+	if (!Global::get().s.bAttenuateOthersOnTalk) {
+		Global::get().bAttenuateOthers = false;
+	}
 }
 
 void MainWindow::whisperReleased(QVariant scdata) {
