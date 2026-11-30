@@ -6975,6 +6975,24 @@ contestuale del canale.</translation>
         <translation>Questo controllerà se Mumble sia aggiornato</translation>
     </message>
     <message>
+        <source>Toggle attenuation (others talk)</source>
+        <comment>Global Shortcut</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuating applications while other users talk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuation (you talk)</source>
+        <comment>Global Shortcut</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuating applications while you talk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>That sound was the mute cue. It activates when you speak while muted. Would you like to keep it enabled?</source>
         <translation>Quel suono era l&apos;attivazione del muto. Si attiva quando parli mentre sei mutato. Voui mantenerlo attivo?</translation>
     </message>
