@@ -6974,6 +6974,24 @@ filtrelenmesi için ilave kanallar ekleyebilirsiniz.</translation>
         <translation>Bu, mumble&apos;ın güncel olup olmadığını kontrol edecektir</translation>
     </message>
     <message>
+        <source>Toggle attenuation (others talk)</source>
+        <comment>Global Shortcut</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuating applications while other users talk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuation (you talk)</source>
+        <comment>Global Shortcut</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuating applications while you talk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>That sound was the mute cue. It activates when you speak while muted. Would you like to keep it enabled?</source>
         <translation>Bu ses, susturulduğunuzun işaretiydi. Susturulduğunuzda konuşursanız etkinleşir. Bunu faal olarak muhafaza etmek ister misiniz?</translation>
     </message>

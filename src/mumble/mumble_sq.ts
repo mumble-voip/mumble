@@ -6020,6 +6020,24 @@ the channel&apos;s context menu.</source>
         <translation>Dukshmëri</translation>
     </message>
     <message>
+        <source>Toggle attenuation (others talk)</source>
+        <comment>Global Shortcut</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuating applications while other users talk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuation (you talk)</source>
+        <comment>Global Shortcut</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuating applications while you talk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>&amp;Window</source>
         <translation>&amp;Dritare</translation>
     </message>
