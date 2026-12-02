@@ -1243,6 +1243,18 @@ This value allows you to set the maximum number of users allowed in the channel.
         <source>&lt;b&gt;This shows peak outgoing bandwidth used.&lt;/b&gt;&lt;br /&gt;This shows the peak amount of bandwidth sent out from your machine. Audio bitrate is the maximum bitrate for the audio data alone. Position is the bitrate used for positional information. Overhead is our framing and the IP packet headers (IP and UDP is 75% of this overhead).</source>
         <translation>&lt;b&gt;이 세련 된 컴퓨터는 기기에서 보낸 대역폭을 깅깅합니다&lt;/b&gt;.&lt;br /&gt; 오디오 비트율은 오디오 데이터 ALON의 최대 비트 전송률입니다. 위치 정보는 위치 정보에 사용되는 비트 전송입니다. 오버 헤드는 우리의 프레이밍 및 IP 패킷 헤더 (IP 및 UDP는이 오버 헤드의 75 %)입니다.</translation>
     </message>
+    <message>
+        <source>Automatically connect Mumble&apos;s JACK ports</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;This automatically connects Mumble&apos;s JACK ports to the system&apos;s playback and capture ports.&lt;/b&gt;&lt;br /&gt;Disable this if you manage the connections yourself, e.g. with a session manager. This setting applies to both input and output.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto-connect JACK ports</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>AudioInputDialog</name>
@@ -1657,6 +1669,18 @@ This value allows you to set the maximum number of users allowed in the channel.
     </message>
     <message>
         <source>Attenuate listeners by...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Automatically connect Mumble&apos;s JACK ports</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;This automatically connects Mumble&apos;s JACK ports to the system&apos;s playback and capture ports.&lt;/b&gt;&lt;br /&gt;Disable this if you manage the connections yourself, e.g. with a session manager. This setting applies to both input and output.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto-connect JACK ports</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
