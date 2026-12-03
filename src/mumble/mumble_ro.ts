@@ -1279,10 +1279,6 @@ Această valoare vă permite să setați numărul maxim de utilizatori permis î
         <translation>%1 s</translation>
     </message>
     <message>
-        <source>%1 kb/s</source>
-        <translation>%1 kb/s</translation>
-    </message>
-    <message>
         <source>-%1 dB</source>
         <translation>-%1 dB</translation>
     </message>
@@ -1308,6 +1304,10 @@ Această valoare vă permite să setați numărul maxim de utilizatori permis î
     </message>
     <message>
         <source>seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 kbit/s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

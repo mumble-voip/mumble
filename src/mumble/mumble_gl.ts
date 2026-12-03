@@ -1273,10 +1273,6 @@ This value allows you to set the maximum number of users allowed in the channel.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>%1 kb/s</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>-%1 dB</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1302,6 +1298,10 @@ This value allows you to set the maximum number of users allowed in the channel.
     </message>
     <message>
         <source>seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 kbit/s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
