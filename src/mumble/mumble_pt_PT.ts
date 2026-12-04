@@ -1279,10 +1279,6 @@ Este valor permite definir o número máximo de utilizadores permitido no canal.
         <translation>%1 s</translation>
     </message>
     <message>
-        <source>%1 kb/s</source>
-        <translation>%1 kb/s</translation>
-    </message>
-    <message>
         <source>-%1 dB</source>
         <translation>-%1 dB</translation>
     </message>
@@ -1309,6 +1305,10 @@ Este valor permite definir o número máximo de utilizadores permitido no canal.
     <message>
         <source>seconds</source>
         <translation>segundos</translation>
+    </message>
+    <message>
+        <source>%1 kbit/s</source>
+        <translation type="unfinished">%1 kbit/s</translation>
     </message>
     <message>
         <source>kilobits per second</source>

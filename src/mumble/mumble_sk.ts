@@ -1270,10 +1270,6 @@ Contains the list of members inherited by the current channel. Uncheck &lt;i&gt;
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>%1 kb/s</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>-%1 dB</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1299,6 +1295,10 @@ Contains the list of members inherited by the current channel. Uncheck &lt;i&gt;
     </message>
     <message>
         <source>seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 kbit/s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
