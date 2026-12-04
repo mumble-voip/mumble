@@ -973,8 +973,8 @@ void Server::msgUserState(ServerUser *uSource, MumbleProto::UserState &msg) {
 	// Prevent self-targeting state changes from being applied to others
 	if ((pDstServerUser != uSource)
 		&& (msg.has_self_deaf() || msg.has_self_mute() || msg.has_plugin_context() || msg.has_plugin_identity()
-			|| msg.has_recording() || msg.listening_channel_add_size() > 0
-			|| msg.listening_channel_remove_size() > 0)) {
+			|| msg.has_recording() || msg.listening_channel_add_size() > 0 || msg.listening_channel_remove_size() > 0
+			|| msg.listening_volume_adjustment_size() > 0)) {
 		return;
 	}
 
