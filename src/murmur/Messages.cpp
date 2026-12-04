@@ -803,6 +803,10 @@ void Server::msgUserState(ServerUser *uSource, MumbleProto::UserState &msg) {
 	msg.set_session(pDstServerUser->uiSession);
 	msg.set_actor(uSource->uiSession);
 
+	// These are only ever set by the server
+	msg.clear_comment_hash();
+	msg.clear_texture_hash();
+
 	if (msg.has_name()) {
 		PERM_DENIED_TYPE(UserName);
 		return;
