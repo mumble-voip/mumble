@@ -812,6 +812,7 @@ void Server::msgUserState(ServerUser *uSource, MumbleProto::UserState &msg) {
 	// These are only ever set by the server
 	msg.clear_comment_hash();
 	msg.clear_texture_hash();
+	msg.clear_hash();
 
 	if (msg.has_name()) {
 		PERM_DENIED_TYPE(UserName);
