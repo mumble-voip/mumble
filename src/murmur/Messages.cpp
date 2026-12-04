@@ -823,6 +823,8 @@ void Server::msgUserState(ServerUser *uSource, MumbleProto::UserState &msg) {
 	for (int i = 0; i < msg.temporary_access_tokens_size(); i++) {
 		temporaryAccessTokens << u8(msg.temporary_access_tokens(i));
 	}
+	// The message gets forwarded to other users, who must not learn the tokens
+	msg.clear_temporary_access_tokens();
 	TemporaryAccessTokenHelper tempTokenHelper(uSource, temporaryAccessTokens, this);
 
 	if (msg.has_channel_id()) {
