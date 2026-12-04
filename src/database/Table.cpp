@@ -18,7 +18,10 @@
 
 #include <nlohmann/json.hpp>
 
+#include <algorithm>
 #include <cassert>
+#include <iterator>
+#include <map>
 #include <utility>
 #include <vector>
 
@@ -369,6 +372,85 @@ namespace db {
 		return m_database ? m_database->ensureTransaction() : TransactionHolder(m_sql, true);
 	}
 
+	static std::vector< std::size_t > selfReferenceImportOrder(const Table &table, const nlohmann::json &columnNames,
+															   const nlohmann::json &rows) {
+		const std::vector< ForeignKey > &keys = table.getForeignKeys();
+		const auto isSelfReference            = [&](const ForeignKey &key) {
+            return key.getForeignTableName() == table.getName();
+		};
+		if (rows.size() < 2 || std::none_of(keys.begin(), keys.end(), isSelfReference)) {
+			return {};
+		}
+
+		const auto columnIndices = [&](const std::vector< std::string > &names) {
+			std::vector< std::size_t > indices;
+			for (const std::string &name : names) {
+				auto it = std::find(columnNames.begin(), columnNames.end(), name);
+				if (it == columnNames.end()) {
+					throw FormatException("JSON-import: Missing key column \"" + name + "\" in table \""
+										  + table.getName() + "\"");
+				}
+				indices.push_back(static_cast< std::size_t >(std::distance(columnNames.begin(), it)));
+			}
+			return indices;
+		};
+		using RowKey      = std::vector< std::string >;
+		const auto rowKey = [](const nlohmann::json &row, const std::vector< std::size_t > &columns) {
+			RowKey key;
+			for (std::size_t column : columns) {
+				const nlohmann::json &value = row[column];
+				if (value.is_null()) {
+					return RowKey{};
+				}
+				key.push_back(utils::to_string(value));
+			}
+			return key;
+		};
+
+		const std::vector< std::size_t > primaryColumns = columnIndices(table.getPrimaryKey().getColumnNames());
+		std::map< RowKey, std::size_t > rowsByKey;
+		for (std::size_t i = 0; i < rows.size(); ++i) {
+			rowsByKey.emplace(rowKey(rows[i], primaryColumns), i);
+		}
+
+		std::vector< std::vector< std::size_t > > children(rows.size());
+		std::vector< std::size_t > parentsRemaining(rows.size());
+		for (const ForeignKey &key : keys) {
+			if (!isSelfReference(key)) {
+				continue;
+			}
+			const std::vector< std::size_t > foreignColumns = columnIndices(key.getColumnNames());
+			for (std::size_t child = 0; child < rows.size(); ++child) {
+				const RowKey parentKey = rowKey(rows[child], foreignColumns);
+				auto parent            = rowsByKey.find(parentKey);
+				// A row may reference itself, as the root channel does.
+				if (!parentKey.empty() && parent != rowsByKey.end() && parent->second != child) {
+					children[parent->second].push_back(child);
+					++parentsRemaining[child];
+				}
+			}
+		}
+
+		std::vector< std::size_t > order;
+		order.reserve(rows.size());
+		for (std::size_t i = 0; i < rows.size(); ++i) {
+			if (parentsRemaining[i] == 0) {
+				order.push_back(i);
+			}
+		}
+		for (std::size_t i = 0; i < order.size(); ++i) {
+			for (std::size_t child : children[order[i]]) {
+				if (--parentsRemaining[child] == 0) {
+					order.push_back(child);
+				}
+			}
+		}
+		if (order.size() != rows.size()) {
+			throw FormatException("JSON-import: Circular row references in table \"" + table.getName() + "\"");
+		}
+		return order;
+	}
+
 #define THROW_FORMATERROR(msg) throw FormatException(std::string("JSON-Import (table \"") + m_name + "\"): " + msg)
 	void Table::importFromJSON(const nlohmann::json &json, bool create) {
 		assert(!m_name.empty());
@@ -509,7 +591,9 @@ namespace db {
 		values.reserve(colNames.size());
 		binaryValues.reserve(colNames.size());
 		indicators.reserve(colNames.size());
-		for (const nlohmann::json &currentRow : rows) {
+		const std::vector< std::size_t > rowOrder = selfReferenceImportOrder(*this, colNames, rows);
+		for (std::size_t row = 0; row < rows.size(); ++row) {
+			const nlohmann::json &currentRow = rows[rowOrder.empty() ? row : rowOrder[row]];
 			assert(currentRow.size() == colNames.size());
 
 			// We have to first transfer our values into the values vector in order to guarantee that they
