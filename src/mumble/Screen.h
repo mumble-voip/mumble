@@ -11,7 +11,7 @@ class QScreen;
 class QWidget;
 class QWindow;
 
-namespace Mumble {
+namespace mumble {
 
 namespace Screen {
 	/// Inspired by https://phabricator.kde.org/D22379
@@ -20,6 +20,6 @@ namespace Screen {
 	QScreen *screenAt(const QPoint &point);
 } // namespace Screen
 
-} // namespace Mumble
+} // namespace mumble
 
 #endif

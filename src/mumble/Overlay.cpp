@@ -32,6 +32,8 @@
 #	include <shellapi.h>
 #endif
 
+using namespace mumble;
+
 QString OverlayAppInfo::applicationIdentifierForPath(const QString &path) {
 #ifdef Q_OS_MACOS
 	QString qsIdentifier;
@@ -239,7 +241,7 @@ void Overlay::createPipe() {
 	// Allow anyone to access the pipe in order to communicate with the overlay
 	qlsServer->setSocketOptions(QLocalServer::WorldAccessOption);
 
-	const QString pipepath = QString::fromStdString(Mumble::getOverlayPipePath().string());
+	const QString pipepath = QString::fromStdString(getOverlayPipePath().string());
 
 #ifndef Q_OS_WIN
 	{

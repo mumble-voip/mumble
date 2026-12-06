@@ -18,15 +18,15 @@
 
 class AudioReceiver {
 public:
-	AudioReceiver(ServerUser &receiver, Mumble::Protocol::audio_context_t context,
+	AudioReceiver(ServerUser &receiver, mumble::Protocol::audio_context_t context,
 				  const VolumeAdjustment &volumeAdjustment);
-	AudioReceiver(ServerUser &receiver, Mumble::Protocol::audio_context_t context, VolumeAdjustment &&volumeAdjustment);
+	AudioReceiver(ServerUser &receiver, mumble::Protocol::audio_context_t context, VolumeAdjustment &&volumeAdjustment);
 
 	ServerUser &getReceiver();
 	const ServerUser &getReceiver() const;
 
-	Mumble::Protocol::audio_context_t getContext() const;
-	void setContext(Mumble::Protocol::audio_context_t context);
+	mumble::Protocol::audio_context_t getContext() const;
+	void setContext(mumble::Protocol::audio_context_t context);
 
 	const VolumeAdjustment &getVolumeAdjustment() const;
 	void setVolumeAdjustment(const VolumeAdjustment &adjustment);
@@ -34,7 +34,7 @@ public:
 
 protected:
 	std::reference_wrapper< ServerUser > m_receiver;
-	Mumble::Protocol::audio_context_t m_context = Mumble::Protocol::AudioContext::INVALID;
+	mumble::Protocol::audio_context_t m_context = mumble::Protocol::AudioContext::INVALID;
 	VolumeAdjustment m_volumeAdjustment         = VolumeAdjustment::fromFactor(1.0f);
 };
 
@@ -49,10 +49,10 @@ class AudioReceiverBuffer {
 public:
 	AudioReceiverBuffer();
 
-	void addReceiver(const ServerUser &sender, ServerUser &receiver, Mumble::Protocol::audio_context_t context,
+	void addReceiver(const ServerUser &sender, ServerUser &receiver, mumble::Protocol::audio_context_t context,
 					 bool includePositionalData,
 					 const VolumeAdjustment &volumeAdjustment = VolumeAdjustment::fromFactor(1.0f));
-	void forceAddReceiver(ServerUser &receiver, Mumble::Protocol::audio_context_t context, bool includePositionalData,
+	void forceAddReceiver(ServerUser &receiver, mumble::Protocol::audio_context_t context, bool includePositionalData,
 						  const VolumeAdjustment &volumeAdjustment = VolumeAdjustment::fromFactor(1.0f));
 
 	void preprocessBuffer();
@@ -91,7 +91,7 @@ public:
 		// the exact same audio packet (thus: no re-encoding required between sending the packet to them).
 		range.end = std::lower_bound(begin, end, *begin, [](const AudioReceiver &lhs, const AudioReceiver &rhs) {
 			return lhs.getContext() == rhs.getContext()
-				   && Mumble::Protocol::protocolVersionsAreCompatible(lhs.getReceiver().m_version,
+				   && mumble::Protocol::protocolVersionsAreCompatible(lhs.getReceiver().m_version,
 																	  rhs.getReceiver().m_version)
 				   // The factor difference caps audible differences for high volume adjustments (where 1dB is already a
 				   // big difference). Thus, this is a cap on the absolute loudness difference.

@@ -33,6 +33,8 @@ extern "C" {
 #include <limits>
 #include <span>
 
+using namespace mumble;
+
 #ifdef USE_RNNOISE
 /// Clip the given float value to a range that can be safely converted into a short (without causing integer overflow)
 static short clampFloatSample(float v) {
@@ -229,7 +231,7 @@ AudioInput::AudioInput()
 
 	Global::get().iAudioBandwidth = getNetworkBandwidth(iAudioQuality, iAudioFrames);
 
-	m_codec = Mumble::Protocol::AudioCodec::Opus;
+	m_codec = Protocol::AudioCodec::Opus;
 
 	activityState = ActivityStateActive;
 	opusState     = nullptr;
@@ -796,11 +798,11 @@ void AudioInput::resetAudioProcessor() {
 
 bool AudioInput::selectCodec() {
 	// We only ever use Opus
-	Mumble::Protocol::AudioCodec previousCodec = m_codec;
+	Protocol::AudioCodec previousCodec = m_codec;
 
-	assert(previousCodec == Mumble::Protocol::AudioCodec::Opus);
+	assert(previousCodec == Protocol::AudioCodec::Opus);
 
-	m_codec = Mumble::Protocol::AudioCodec::Opus;
+	m_codec = Protocol::AudioCodec::Opus;
 
 	if (m_codec != previousCodec) {
 		iBufferedFrames = 0;
@@ -1015,7 +1017,7 @@ void AudioInput::encodeAudioFrame(AudioChunk chunk) {
 	if (p) {
 		if (!bIsSpeech)
 			p->setTalking(Settings::Passive);
-		else if (voiceTargetID == Mumble::Protocol::ReservedTargetIDs::REGULAR_SPEECH)
+		else if (voiceTargetID == Protocol::ReservedTargetIDs::REGULAR_SPEECH)
 			p->setTalking(Settings::Talking);
 		else
 			p->setTalking(Settings::Shouting);
@@ -1107,7 +1109,7 @@ void AudioInput::encodeAudioFrame(AudioChunk chunk) {
 	if (!selectCodec())
 		return;
 
-	assert(m_codec == Mumble::Protocol::AudioCodec::Opus);
+	assert(m_codec == Protocol::AudioCodec::Opus);
 
 	// Encode via Opus
 	encoded = false;
@@ -1150,7 +1152,7 @@ void AudioInput::encodeAudioFrame(AudioChunk chunk) {
 	previousPTT    = isPTT;
 }
 
-static void sendAudioFrame(std::span< const Mumble::Protocol::byte > encodedPacket) {
+static void sendAudioFrame(std::span< const Protocol::byte > encodedPacket) {
 	ServerHandlerPtr sh = Global::get().sh;
 	if (sh) {
 		sh->sendMessage(encodedPacket.data(), static_cast< int >(encodedPacket.size()));
@@ -1163,7 +1165,7 @@ void AudioInput::flushCheck(const QByteArray &frame, bool terminator, std::int32
 	if (!terminator && iBufferedFrames < iAudioFrames)
 		return;
 
-	Mumble::Protocol::AudioData audioData;
+	Protocol::AudioData audioData;
 	audioData.targetOrContext = static_cast< std::uint32_t >(voiceTargetID);
 	audioData.isLastFrame     = terminator;
 
@@ -1181,7 +1183,7 @@ void AudioInput::flushCheck(const QByteArray &frame, bool terminator, std::int32
 		Global::get().iPrevTarget = 0;
 	}
 	if (Global::get().s.lmLoopMode == Settings::Server) {
-		audioData.targetOrContext = Mumble::Protocol::ReservedTargetIDs::SERVER_LOOPBACK;
+		audioData.targetOrContext = Protocol::ReservedTargetIDs::SERVER_LOOPBACK;
 	}
 
 	audioData.usedCodec = m_codec;
@@ -1202,12 +1204,12 @@ void AudioInput::flushCheck(const QByteArray &frame, bool terminator, std::int32
 		audioData.containsPositionalData = true;
 	}
 
-	assert(m_codec == Mumble::Protocol::AudioCodec::Opus);
+	assert(m_codec == Protocol::AudioCodec::Opus);
 	// In Opus mode we only expect a single frame per packet
 	assert(qlFrames.size() == 1);
 
-	audioData.payload = std::span< const Mumble::Protocol::byte >(
-		reinterpret_cast< const Mumble::Protocol::byte * >(qlFrames[0].constData()),
+	audioData.payload = std::span< const Protocol::byte >(
+		reinterpret_cast< const Protocol::byte * >(qlFrames[0].constData()),
 		static_cast< std::size_t >(qlFrames[0].size()));
 
 	{
@@ -1227,7 +1229,7 @@ void AudioInput::flushCheck(const QByteArray &frame, bool terminator, std::int32
 		LoopUser::lpLoopy.addFrame(audioData);
 	} else {
 		// Encode audio frame and send out
-		std::span< const Mumble::Protocol::byte > encodedAudioPacket = m_udpEncoder.encodeAudioPacket(audioData);
+		std::span< const Protocol::byte > encodedAudioPacket = m_udpEncoder.encodeAudioPacket(audioData);
 
 		sendAudioFrame(encodedAudioPacket);
 	}

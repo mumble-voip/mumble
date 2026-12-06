@@ -16,7 +16,7 @@
 #include <QWidget>
 #include <QWizard>
 
-namespace Mumble {
+namespace mumble {
 namespace Accessibility {
 
 	enum class SliderMode { NONE, READ_RELATIVE, READ_PERCENT, READ_ABSOLUTE };
@@ -37,6 +37,6 @@ namespace Accessibility {
 	QWidget *getFirstFocusableChild(QObject *object);
 
 } // namespace Accessibility
-} // namespace Mumble
+} // namespace mumble
 
 #endif // MUMBLE_MUMBLE_ACCESSIBILITY_H_

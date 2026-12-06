@@ -45,6 +45,8 @@
 
 #include <nlohmann/json.hpp>
 
+using namespace mumble;
+
 constexpr const char *BACKUP_FILE_EXTENSION = ".back";
 #ifdef Q_OS_WINDOWS
 constexpr const char *REGISTRY_ID = ":::::REGISTRY:::::";
@@ -157,7 +159,7 @@ void Settings::save(const QString &path) const {
 	QFile tmpFile(QString::fromLatin1("%1/mumble_settings.json.tmp")
 					  .arg(QStandardPaths::writableLocation(QStandardPaths::TempLocation)));
 
-	std::ofstream stream(Mumble::QtUtils::qstring_to_path(tmpFile.fileName()));
+	std::ofstream stream(QtUtils::qstring_to_path(tmpFile.fileName()));
 	stream << settingsJSON.dump(4) << std::endl;
 	stream.close();
 
@@ -225,7 +227,7 @@ void Settings::load(const QString &path, bool skipSettingsBackupPrompt) {
 		settingsLocation = path;
 	}
 
-	std::ifstream stream(Mumble::QtUtils::qstring_to_path(path));
+	std::ifstream stream(QtUtils::qstring_to_path(path));
 
 	nlohmann::json settingsJSON;
 	try {
@@ -610,13 +612,13 @@ void OverlaySettings::savePresets(const QString &filename) {
 	settingsJSON.erase(SettingsKeys::OVERLAY_LAUNCHERS_KEY);
 	settingsJSON.erase(SettingsKeys::OVERLAY_LAUNCHERS_EXCLUDE_KEY);
 
-	std::ofstream stream(Mumble::QtUtils::qstring_to_path(filename));
+	std::ofstream stream(QtUtils::qstring_to_path(filename));
 
 	stream << settingsJSON.dump(4) << std::endl;
 }
 
 void OverlaySettings::load(const QString &filename) {
-	std::ifstream stream(Mumble::QtUtils::qstring_to_path(filename));
+	std::ifstream stream(QtUtils::qstring_to_path(filename));
 
 	nlohmann::json settingsJSON;
 	try {

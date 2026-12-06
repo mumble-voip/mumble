@@ -12,7 +12,7 @@
 #	include <unistd.h>
 #endif
 
-namespace Mumble {
+namespace mumble {
 
 std::filesystem::path getRuntimeDirectory() {
 #ifdef _WIN32
@@ -59,4 +59,4 @@ std::filesystem::path getSocketPath(std::string_view basename) {
 #endif
 }
 
-} // namespace Mumble
+} // namespace mumble

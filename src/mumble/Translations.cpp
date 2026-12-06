@@ -11,7 +11,7 @@
 #include <QtCore/QStandardPaths>
 #include <QtCore/QTranslator>
 
-namespace Mumble {
+namespace mumble {
 namespace Translations {
 
 	LifetimeGuard::LifetimeGuard(LifetimeGuard &&old)
@@ -140,4 +140,4 @@ namespace Translations {
 		return guard;
 	}
 } // namespace Translations
-} // namespace Mumble
+} // namespace mumble

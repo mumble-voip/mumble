@@ -31,6 +31,8 @@
 
 namespace mdb = ::mumble::db;
 
+using namespace mumble;
+
 namespace mumble {
 namespace server {
 	namespace db {
@@ -111,7 +113,7 @@ namespace server {
 			// cascades the delete operation to the user table (thereby preventing the user entry from being deleted).
 			std::string resetChannelTriggerBody =
 				std::string("UPDATE \"") + NAME + "\" SET \"" + column::last_channel_id
-				+ "\" = " + std::to_string(Mumble::ROOT_CHANNEL_ID) + " WHERE \"" + column::server_id + "\" = OLD.\""
+				+ "\" = " + std::to_string(ROOT_CHANNEL_ID) + " WHERE \"" + column::server_id + "\" = OLD.\""
 				+ ChannelTable::column::server_id + "\" AND \"" + column::last_channel_id + "\" = OLD.\""
 				+ ChannelTable::column::channel_id + "\";";
 			::mdb::Trigger resetLastChannelOnDelete(std::string(NAME) + "_reset_last_channel_on_delete_trigger",
@@ -132,7 +134,7 @@ namespace server {
 					  << "\", \"" << column::user_name << "\", \"" << column::last_channel_id
 					  << "\") VALUES (:serverID, :userID, :userName, :lastChannel)",
 					soci::use(user.serverID), soci::use(user.registeredUserID), soci::use(name),
-					soci::use(Mumble::ROOT_CHANNEL_ID);
+					soci::use(ROOT_CHANNEL_ID);
 
 				transaction.commit();
 			} catch (const soci::soci_error &) {
@@ -401,7 +403,7 @@ namespace server {
 		void UserTable::clearLastChannelID(const DBUser &user) {
 			// The last channel of a user can't really be cleared, but we can reset it to point to the root channel,
 			// which has the same effect as not having a last channel stored.
-			setLastChannelID(user, Mumble::ROOT_CHANNEL_ID);
+			setLastChannelID(user, ROOT_CHANNEL_ID);
 		}
 
 		void UserTable::setLastChannelID(const DBUser &user, unsigned int channelID) {
@@ -432,7 +434,7 @@ namespace server {
 			try {
 				::mdb::TransactionHolder transaction = ensureTransaction();
 
-				unsigned int last_channel_id = Mumble::ROOT_CHANNEL_ID;
+				unsigned int last_channel_id = ROOT_CHANNEL_ID;
 
 				m_sql << "SELECT \"" << column::last_channel_id << "\" FROM \"" << NAME << "\" WHERE \""
 					  << column::server_id << "\" = :serverID AND \"" << column::user_id << "\" = :userID",

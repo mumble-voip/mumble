@@ -13,10 +13,12 @@
 #include <QtWidgets/QListWidget>
 #include <QtWidgets/QVBoxLayout>
 
+using namespace mumble;
+
 static QStringList processQSslCertificateInfo(QStringList in) {
 	QStringList list;
 	for (const QString &str : in) {
-		list << Mumble::QtUtils::decode_utf8_qssl_string(str);
+		list << QtUtils::decode_utf8_qssl_string(str);
 	}
 	return list;
 }

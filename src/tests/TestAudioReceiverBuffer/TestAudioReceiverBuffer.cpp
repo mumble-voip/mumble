@@ -15,6 +15,8 @@
 
 #include <QDebug>
 
+using namespace mumble;
+
 QDebug &operator<<(QDebug &stream, const ServerUser &user) {
 	return stream.nospace() << "ServerUser{ session: " << user.uiSession
 							<< ", version: " << Version::toString(user.m_version) << ", deaf: " << user.bDeaf
@@ -37,7 +39,7 @@ bool operator<(const AudioReceiver &lhs, const AudioReceiver &rhs) {
 Version::full_t vOld1 = Version::fromComponents(1, 2, 5);
 Version::full_t vOld2 = Version::fromComponents(1, 3, 1);
 Version::full_t vOld3 = Version::fromComponents(1, 4, 0);
-Version::full_t vNew  = Mumble::Protocol::PROTOBUF_INTRODUCTION_VERSION;
+Version::full_t vNew  = Protocol::PROTOBUF_INTRODUCTION_VERSION;
 
 std::array< ServerUser, 6 > users = { ServerUser(0, vOld1), ServerUser(1, vOld2), ServerUser(2, vOld3),
 									  ServerUser(3, vNew),  ServerUser(4, vNew),  ServerUser(5, vNew) };
@@ -60,10 +62,10 @@ class PseudoEncoder {
 public:
 	PseudoEncoder() = default;
 
-	bool checkRequiresEncoding(Version::full_t protocolVersion, Mumble::Protocol::audio_context_t context,
+	bool checkRequiresEncoding(Version::full_t protocolVersion, Protocol::audio_context_t context,
 							   float volumeAdjustment) {
 		bool requiresEncoding = m_encodings == 0
-								|| !Mumble::Protocol::protocolVersionsAreCompatible(m_protocolVersion, protocolVersion)
+								|| !Protocol::protocolVersionsAreCompatible(m_protocolVersion, protocolVersion)
 								|| m_context != context || m_volumeAdjustment != volumeAdjustment;
 
 		if (requiresEncoding) {
@@ -84,7 +86,7 @@ public:
 protected:
 	std::size_t m_encodings                     = 0;
 	Version::full_t m_protocolVersion           = Version::UNKNOWN;
-	Mumble::Protocol::audio_context_t m_context = Mumble::Protocol::AudioContext::INVALID;
+	Protocol::audio_context_t m_context = Protocol::AudioContext::INVALID;
 	float m_volumeAdjustment                    = 0.0f;
 };
 
@@ -93,12 +95,12 @@ class TestAudioReceiverBuffer : public QObject {
 private slots:
 	void test_preconditions() {
 		// Preconditions for these test to make any sense
-		QVERIFY(Mumble::Protocol::protocolVersionsAreCompatible(vOld1, vOld2));
-		QVERIFY(Mumble::Protocol::protocolVersionsAreCompatible(vOld2, vOld3));
-		QVERIFY(Mumble::Protocol::protocolVersionsAreCompatible(vOld1, vOld3));
-		QVERIFY(!Mumble::Protocol::protocolVersionsAreCompatible(vOld1, vNew));
-		QVERIFY(!Mumble::Protocol::protocolVersionsAreCompatible(vOld2, vNew));
-		QVERIFY(!Mumble::Protocol::protocolVersionsAreCompatible(vOld3, vNew));
+		QVERIFY(Protocol::protocolVersionsAreCompatible(vOld1, vOld2));
+		QVERIFY(Protocol::protocolVersionsAreCompatible(vOld2, vOld3));
+		QVERIFY(Protocol::protocolVersionsAreCompatible(vOld1, vOld3));
+		QVERIFY(!Protocol::protocolVersionsAreCompatible(vOld1, vNew));
+		QVERIFY(!Protocol::protocolVersionsAreCompatible(vOld2, vNew));
+		QVERIFY(!Protocol::protocolVersionsAreCompatible(vOld3, vNew));
 
 		// Make sure we are not accidentally using duplicate IDs for our dummy users
 		std::unordered_set< unsigned int > usedIDs;
@@ -111,9 +113,9 @@ private slots:
 			usedIDs.insert(current.uiSession);
 		}
 
-		QVERIFY(Mumble::Protocol::AudioContext::NORMAL < Mumble::Protocol::AudioContext::WHISPER);
-		QVERIFY(Mumble::Protocol::AudioContext::NORMAL < Mumble::Protocol::AudioContext::SHOUT);
-		QVERIFY(Mumble::Protocol::AudioContext::NORMAL < Mumble::Protocol::AudioContext::LISTEN);
+		QVERIFY(Protocol::AudioContext::NORMAL < Protocol::AudioContext::WHISPER);
+		QVERIFY(Protocol::AudioContext::NORMAL < Protocol::AudioContext::SHOUT);
+		QVERIFY(Protocol::AudioContext::NORMAL < Protocol::AudioContext::LISTEN);
 
 		QVERIFY(contextUser1.ssContext == contextUser3.ssContext);
 		QVERIFY(contextUser1.ssContext != contextUser2.ssContext);
@@ -124,12 +126,12 @@ private slots:
 
 		ServerUser &sender = users[0];
 
-		buffer.addReceiver(sender, sender, Mumble::Protocol::AudioContext::LISTEN, false);
-		buffer.addReceiver(sender, users[1], Mumble::Protocol::AudioContext::WHISPER, false);
-		buffer.addReceiver(sender, users[2], Mumble::Protocol::AudioContext::SHOUT, false);
-		buffer.addReceiver(sender, contextUser1, Mumble::Protocol::AudioContext::SHOUT, false);
-		buffer.addReceiver(sender, selfDeafUser, Mumble::Protocol::AudioContext::SHOUT, false);
-		buffer.addReceiver(sender, deafUser, Mumble::Protocol::AudioContext::SHOUT, false);
+		buffer.addReceiver(sender, sender, Protocol::AudioContext::LISTEN, false);
+		buffer.addReceiver(sender, users[1], Protocol::AudioContext::WHISPER, false);
+		buffer.addReceiver(sender, users[2], Protocol::AudioContext::SHOUT, false);
+		buffer.addReceiver(sender, contextUser1, Protocol::AudioContext::SHOUT, false);
+		buffer.addReceiver(sender, selfDeafUser, Protocol::AudioContext::SHOUT, false);
+		buffer.addReceiver(sender, deafUser, Protocol::AudioContext::SHOUT, false);
 
 		QCOMPARE(buffer.getReceivers(false).size(), static_cast< std::size_t >(3));
 		QVERIFY(buffer.getReceivers(true).empty());
@@ -140,10 +142,10 @@ private slots:
 
 		ServerUser &sender = contextUser1;
 
-		buffer.addReceiver(sender, users[0], Mumble::Protocol::AudioContext::NORMAL, true);
-		buffer.addReceiver(sender, users[1], Mumble::Protocol::AudioContext::NORMAL, true);
-		buffer.addReceiver(sender, contextUser2, Mumble::Protocol::AudioContext::NORMAL, true);
-		buffer.addReceiver(sender, contextUser3, Mumble::Protocol::AudioContext::NORMAL, true);
+		buffer.addReceiver(sender, users[0], Protocol::AudioContext::NORMAL, true);
+		buffer.addReceiver(sender, users[1], Protocol::AudioContext::NORMAL, true);
+		buffer.addReceiver(sender, contextUser2, Protocol::AudioContext::NORMAL, true);
+		buffer.addReceiver(sender, contextUser3, Protocol::AudioContext::NORMAL, true);
 
 		// There is only one receiver whose context matches that of the sender
 		QCOMPARE(buffer.getReceivers(true).size(), static_cast< std::size_t >(1));
@@ -156,7 +158,7 @@ private slots:
 
 		ServerUser &sender = users[0];
 
-		buffer.forceAddReceiver(sender, Mumble::Protocol::AudioContext::NORMAL, false);
+		buffer.forceAddReceiver(sender, Protocol::AudioContext::NORMAL, false);
 
 		QCOMPARE(buffer.getReceivers(false).size(), static_cast< std::size_t >(1));
 		QVERIFY(buffer.getReceivers(true).empty());
@@ -167,16 +169,16 @@ private slots:
 
 		ServerUser &sender = users[0];
 
-		buffer.addReceiver(sender, users[3], Mumble::Protocol::AudioContext::LISTEN, false,
+		buffer.addReceiver(sender, users[3], Protocol::AudioContext::LISTEN, false,
 						   VolumeAdjustment::fromFactor(1.2f));
-		buffer.addReceiver(sender, users[1], Mumble::Protocol::AudioContext::WHISPER, false);
-		buffer.addReceiver(sender, users[1], Mumble::Protocol::AudioContext::NORMAL, false);
-		buffer.addReceiver(sender, users[2], Mumble::Protocol::AudioContext::SHOUT, false);
-		buffer.addReceiver(sender, users[1], Mumble::Protocol::AudioContext::LISTEN, false);
-		buffer.addReceiver(sender, users[1], Mumble::Protocol::AudioContext::SHOUT, false);
-		buffer.addReceiver(sender, users[3], Mumble::Protocol::AudioContext::LISTEN, false,
+		buffer.addReceiver(sender, users[1], Protocol::AudioContext::WHISPER, false);
+		buffer.addReceiver(sender, users[1], Protocol::AudioContext::NORMAL, false);
+		buffer.addReceiver(sender, users[2], Protocol::AudioContext::SHOUT, false);
+		buffer.addReceiver(sender, users[1], Protocol::AudioContext::LISTEN, false);
+		buffer.addReceiver(sender, users[1], Protocol::AudioContext::SHOUT, false);
+		buffer.addReceiver(sender, users[3], Protocol::AudioContext::LISTEN, false,
 						   VolumeAdjustment::fromFactor(1.4f));
-		buffer.addReceiver(sender, contextUser1, Mumble::Protocol::AudioContext::SHOUT, false);
+		buffer.addReceiver(sender, contextUser1, Protocol::AudioContext::SHOUT, false);
 
 		buffer.preprocessBuffer();
 
@@ -198,7 +200,7 @@ private slots:
 		QVERIFY(volumeReceiver != nullptr);
 
 		// Verify that the "Normal" speech receiver has survived (instead of one of the other contexts)
-		QCOMPARE(duplicateReceiver->getContext(), Mumble::Protocol::AudioContext::NORMAL);
+		QCOMPARE(duplicateReceiver->getContext(), Protocol::AudioContext::NORMAL);
 		// Verify that the highest volume adjustment has survived
 		QCOMPARE(volumeReceiver->getVolumeAdjustment().factor, 1.4f);
 	}
@@ -208,17 +210,17 @@ private slots:
 
 		ServerUser &sender = contextUser2;
 
-		buffer.addReceiver(sender, users[0], Mumble::Protocol::AudioContext::NORMAL, false,
+		buffer.addReceiver(sender, users[0], Protocol::AudioContext::NORMAL, false,
 						   VolumeAdjustment::fromFactor(1.22f));
-		buffer.addReceiver(sender, users[1], Mumble::Protocol::AudioContext::NORMAL, false,
+		buffer.addReceiver(sender, users[1], Protocol::AudioContext::NORMAL, false,
 						   VolumeAdjustment::fromFactor(1.22f + 0.6f * AudioReceiverBuffer::maxFactorDiff));
-		buffer.addReceiver(sender, users[2], Mumble::Protocol::AudioContext::NORMAL, false,
+		buffer.addReceiver(sender, users[2], Protocol::AudioContext::NORMAL, false,
 						   VolumeAdjustment::fromFactor(1.22f + 1.1f * AudioReceiverBuffer::maxFactorDiff));
-		buffer.addReceiver(sender, users[3], Mumble::Protocol::AudioContext::NORMAL, false,
+		buffer.addReceiver(sender, users[3], Protocol::AudioContext::NORMAL, false,
 						   VolumeAdjustment::fromDBAdjustment(-60));
-		buffer.addReceiver(sender, users[4], Mumble::Protocol::AudioContext::NORMAL, false,
+		buffer.addReceiver(sender, users[4], Protocol::AudioContext::NORMAL, false,
 						   VolumeAdjustment::fromDBAdjustment(-60 + AudioReceiverBuffer::maxDecibelDiff - 1));
-		buffer.addReceiver(sender, users[5], Mumble::Protocol::AudioContext::NORMAL, false,
+		buffer.addReceiver(sender, users[5], Protocol::AudioContext::NORMAL, false,
 						   VolumeAdjustment::fromDBAdjustment(-60 + AudioReceiverBuffer::maxDecibelDiff));
 
 		buffer.preprocessBuffer();
@@ -243,16 +245,16 @@ private slots:
 
 		ServerUser &sender = contextUser2;
 
-		buffer.addReceiver(sender, users[3], Mumble::Protocol::AudioContext::SHOUT, false);
-		buffer.addReceiver(sender, users[1], Mumble::Protocol::AudioContext::LISTEN, false);
-		buffer.addReceiver(sender, users[4], Mumble::Protocol::AudioContext::SHOUT, false);
-		buffer.addReceiver(sender, users[2], Mumble::Protocol::AudioContext::NORMAL, false);
-		buffer.addReceiver(sender, users[0], Mumble::Protocol::AudioContext::NORMAL, false);
-		buffer.addReceiver(sender, contextUser1, Mumble::Protocol::AudioContext::SHOUT, false,
+		buffer.addReceiver(sender, users[3], Protocol::AudioContext::SHOUT, false);
+		buffer.addReceiver(sender, users[1], Protocol::AudioContext::LISTEN, false);
+		buffer.addReceiver(sender, users[4], Protocol::AudioContext::SHOUT, false);
+		buffer.addReceiver(sender, users[2], Protocol::AudioContext::NORMAL, false);
+		buffer.addReceiver(sender, users[0], Protocol::AudioContext::NORMAL, false);
+		buffer.addReceiver(sender, contextUser1, Protocol::AudioContext::SHOUT, false,
 						   VolumeAdjustment::fromFactor(1.4f));
-		buffer.addReceiver(sender, contextUser2, Mumble::Protocol::AudioContext::SHOUT, false,
+		buffer.addReceiver(sender, contextUser2, Protocol::AudioContext::SHOUT, false,
 						   VolumeAdjustment::fromFactor(1.2f));
-		buffer.addReceiver(sender, contextUser3, Mumble::Protocol::AudioContext::SHOUT, false,
+		buffer.addReceiver(sender, contextUser3, Protocol::AudioContext::SHOUT, false,
 						   VolumeAdjustment::fromFactor(1.2f));
 
 		buffer.preprocessBuffer();

@@ -15,6 +15,8 @@
 #include <QTextOption>
 #include <QTreeWidget>
 
+using namespace mumble;
+
 SearchDialogItemDelegate::SearchDialogItemDelegate(QObject *parent) : QStyledItemDelegate(parent) {
 }
 
@@ -81,7 +83,7 @@ void SearchDialogItemDelegate::paint(QPainter *painter, const QStyleOptionViewIt
 	const QRect textRect = style->subElementRect(QStyle::SE_ItemViewItemText, &option);
 
 	if (resultDoc.size().width() > textRect.width()) {
-		Mumble::QtUtils::elideText(resultDoc, static_cast< unsigned int >(textRect.width()));
+		QtUtils::elideText(resultDoc, static_cast< unsigned int >(textRect.width()));
 	}
 
 	// Figure out where to render the text in order to follow the requested alignment

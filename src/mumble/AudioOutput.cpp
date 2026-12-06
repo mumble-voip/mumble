@@ -25,6 +25,8 @@
 #include <cmath>
 #include <memory>
 
+using namespace mumble;
+
 // Remember that we cannot use static member classes that are not pointers, as the constructor
 // for AudioOutputRegistrar() might be called before they are initialized, as the constructor
 // is called from global initialization.
@@ -169,7 +171,7 @@ const float *AudioOutput::getSpeakerPos(unsigned int &speakers) {
 	return nullptr;
 }
 
-void AudioOutput::addFrameToBuffer(ClientUser *sender, const Mumble::Protocol::AudioData &audioData) {
+void AudioOutput::addFrameToBuffer(ClientUser *sender, const Protocol::AudioData &audioData) {
 	if (iChannels == 0) {
 		return;
 	}
@@ -638,16 +640,16 @@ bool AudioOutput::mix(void *outbuff, unsigned int frameCount) {
 
 					volumeAdjustment *= user->getLocalVolumeAdjustments();
 
-					const bool receivingViaListener = speech->m_audioContext == Mumble::Protocol::AudioContext::LISTEN;
+					const bool receivingViaListener = speech->m_audioContext == Protocol::AudioContext::LISTEN;
 
-					if (sh && sh->m_version >= Mumble::Protocol::PROTOBUF_INTRODUCTION_VERSION) {
+					if (sh && sh->m_version >= Protocol::PROTOBUF_INTRODUCTION_VERSION) {
 						// The new protocol supports sending volume adjustments which is used to figure out the correct
 						// volume adjustment for listeners on the server. Thus, we only have to apply that here.
 						volumeAdjustment *= speech->m_suggestedVolumeAdjustment;
 					} else if (user->cChannel
 							   && Global::get().channelListenerManager->isListening(Global::get().uiSession,
 																					user->cChannel->iId)
-							   && (speech->m_audioContext == Mumble::Protocol::AudioContext::LISTEN)) {
+							   && (speech->m_audioContext == Protocol::AudioContext::LISTEN)) {
 						// We are receiving this audio packet only because we are listening to the channel
 						// the speaking user is in. Thus we receive the audio via our "listener proxy".
 						// Thus we'll apply the volume adjustment for our listener proxy as well

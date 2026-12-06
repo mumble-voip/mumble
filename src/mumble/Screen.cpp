@@ -11,7 +11,7 @@
 #include <QWidget>
 #include <QWindow>
 
-namespace Mumble {
+namespace mumble {
 namespace Screen {
 
 	QWindow *windowFromWidget(const QWidget &widget) {
@@ -40,4 +40,4 @@ namespace Screen {
 	QScreen *screenAt(const QPoint &point) { return qApp->screenAt(point); }
 
 } // namespace Screen
-} // namespace Mumble
+} // namespace mumble

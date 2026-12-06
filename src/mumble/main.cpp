@@ -162,7 +162,7 @@ void prepareLogForShutdown() {
 QPoint getTalkingUIPosition() {
 	QPoint talkingUIPos = QPoint(0, 0);
 	if (Global::get().s.qpTalkingUI_Position != Settings::UNSPECIFIED_POSITION
-		&& Mumble::QtUtils::positionIsOnScreen(Global::get().s.qpTalkingUI_Position)) {
+		&& QtUtils::positionIsOnScreen(Global::get().s.qpTalkingUI_Position)) {
 		// Restore last position
 		talkingUIPos = Global::get().s.qpTalkingUI_Position;
 	} else {
@@ -172,7 +172,7 @@ QPoint getTalkingUIPosition() {
 		const QPoint defaultPos =
 			QPoint(mainWindowPos.x() + Global::get().mw->size().width() + horizontalBuffer, mainWindowPos.y());
 
-		if (Mumble::QtUtils::positionIsOnScreen(defaultPos)) {
+		if (QtUtils::positionIsOnScreen(defaultPos)) {
 			talkingUIPos = defaultPos;
 		}
 	}
@@ -183,18 +183,18 @@ QPoint getTalkingUIPosition() {
 	const QSize talkingUISize = Global::get().talkingUI->size();
 
 	// The screen should always be found at this point as we have chosen to pos to be on a screen
-	const QScreen *screen  = Mumble::QtUtils::screenAt(talkingUIPos);
+	const QScreen *screen  = QtUtils::screenAt(talkingUIPos);
 	const QRect screenGeom = screen ? screen->availableGeometry() : QRect(0, 0, 0, 0);
 
 	// Check whether the TalkingUI fits on the screen in x-direction
-	if (!Mumble::QtUtils::positionIsOnScreen(talkingUIPos + QPoint(talkingUISize.width(), 0))) {
+	if (!QtUtils::positionIsOnScreen(talkingUIPos + QPoint(talkingUISize.width(), 0))) {
 		int overlap = talkingUIPos.x() + talkingUISize.width() - screenGeom.x() - screenGeom.width();
 
 		// Correct the x coordinate but don't move it below 0
 		talkingUIPos.setX(std::max(talkingUIPos.x() - overlap, 0));
 	}
 	// Check whether the TalkingUI fits on the screen in y-direction
-	if (!Mumble::QtUtils::positionIsOnScreen(talkingUIPos + QPoint(0, talkingUISize.height()))) {
+	if (!QtUtils::positionIsOnScreen(talkingUIPos + QPoint(0, talkingUISize.height()))) {
 		int overlap = talkingUIPos.y() + talkingUISize.height() - screenGeom.y() - screenGeom.height();
 
 		// Correct the x coordinate but don't move it below 0
@@ -530,7 +530,7 @@ int main(int argc, char **argv) {
 
 		int counter = 1;
 		for (const QString &currentTranslationDir :
-			 Mumble::Translations::getTranslationDirectories(a, extraTranslationDirs)) {
+			 Translations::getTranslationDirectories(a, extraTranslationDirs)) {
 			infoString += QString::fromLatin1("%1. ").arg(counter) + currentTranslationDir + "\n";
 			counter++;
 		}
@@ -746,8 +746,8 @@ int main(int argc, char **argv) {
 	qWarning("Locale is \"%s\" (System: \"%s\")", qUtf8Printable(settingsLocale.name()),
 			 qUtf8Printable(systemLocale.name()));
 
-	Mumble::Translations::LifetimeGuard translationGuard =
-		Mumble::Translations::installTranslators(settingsLocale, a, extraTranslationDirs);
+	Translations::LifetimeGuard translationGuard =
+		Translations::installTranslators(settingsLocale, a, extraTranslationDirs);
 
 	// Initialize proxy settings
 	NetworkConfig::SetupProxy();

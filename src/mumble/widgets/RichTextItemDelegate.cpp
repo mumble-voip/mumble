@@ -18,6 +18,8 @@
 
 #include <cmath>
 
+using namespace mumble;
+
 void RichTextItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &inOption,
 								 const QModelIndex &index) const {
 	QStyleOptionViewItem option = inOption;
@@ -46,7 +48,7 @@ void RichTextItemDelegate::paint(QPainter *painter, const QStyleOptionViewItem &
 	doc.adjustSize();
 
 	if (doc.size().width() > option.rect.width()) {
-		Mumble::QtUtils::elideText(doc, static_cast< std::uint32_t >(option.rect.width()));
+		QtUtils::elideText(doc, static_cast< std::uint32_t >(option.rect.width()));
 	}
 
 	// Painting item without text (this takes care of painting e.g. the highlighted for selected

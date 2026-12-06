@@ -59,7 +59,7 @@ struct Shortcut {
 };
 
 struct ChannelTarget {
-	unsigned int channelID = Mumble::ROOT_CHANNEL_ID;
+	unsigned int channelID = mumble::ROOT_CHANNEL_ID;
 
 	ChannelTarget() = default;
 	ChannelTarget(unsigned int id) : channelID(id) {}

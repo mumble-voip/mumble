@@ -35,8 +35,8 @@ private:
 	Q_DISABLE_COPY(LoopUser)
 protected:
 	struct AudioPacket {
-		std::vector< Mumble::Protocol::byte > payload;
-		Mumble::Protocol::AudioData audioData;
+		std::vector< mumble::Protocol::byte > payload;
+		mumble::Protocol::AudioData audioData;
 	};
 	QMutex qmLock;
 	QElapsedTimer qetTicker;
@@ -46,7 +46,7 @@ protected:
 
 public:
 	static LoopUser lpLoopy;
-	void addFrame(const Mumble::Protocol::AudioData &audioData);
+	void addFrame(const mumble::Protocol::AudioData &audioData);
 	void fetchFrames();
 };
 
@@ -57,7 +57,7 @@ private:
 public:
 	RecordUser();
 	~RecordUser() Q_DECL_OVERRIDE;
-	void addFrame(const Mumble::Protocol::AudioData &audioData);
+	void addFrame(const mumble::Protocol::AudioData &audioData);
 };
 
 namespace Audio {

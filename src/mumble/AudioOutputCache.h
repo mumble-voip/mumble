@@ -17,7 +17,7 @@ public:
 	AudioOutputCache(std::size_t initialCapacity = 512);
 	AudioOutputCache(AudioOutputCache &&) = default;
 
-	std::span< const Mumble::Protocol::byte > getAudioData() const;
+	std::span< const mumble::Protocol::byte > getAudioData() const;
 	bool isLastFrame() const;
 
 	float getVolumeAdjustment() const;
@@ -25,11 +25,11 @@ public:
 	bool containsPositionalInformation() const;
 	const std::array< float, 3 > &getPositionalInformation() const;
 
-	Mumble::Protocol::audio_context_t getContext() const;
+	mumble::Protocol::audio_context_t getContext() const;
 
 	void setCapacity(std::size_t capacity);
 
-	void loadFrom(const Mumble::Protocol::AudioData &audioData);
+	void loadFrom(const mumble::Protocol::AudioData &audioData);
 
 	void clear();
 
@@ -38,9 +38,9 @@ public:
 	operator bool() const;
 
 private:
-	std::vector< Mumble::Protocol::byte > m_audioData;
+	std::vector< mumble::Protocol::byte > m_audioData;
 	bool m_isLastFrame                               = false;
-	Mumble::Protocol::audio_context_t m_audioContext = Mumble::Protocol::AudioContext::INVALID;
+	mumble::Protocol::audio_context_t m_audioContext = mumble::Protocol::AudioContext::INVALID;
 	float m_volumeAdjustment                         = 1.0f;
 	bool m_containsPosition                          = false;
 	std::array< float, 3 > m_position;

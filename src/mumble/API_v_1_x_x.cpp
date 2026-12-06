@@ -63,6 +63,8 @@
 
 #define UNUSED(var) (void) var;
 
+using namespace mumble;
+
 namespace API {
 
 void APIPromise::set_value(mumble_error_t value) {
@@ -1543,10 +1545,10 @@ void MumbleAPI::sendData_v_1_0_x(mumble_plugin_id_t callerID, mumble_connection_
 	VERIFY_CONNECTION(connection);
 	ENSURE_CONNECTION_SYNCHRONIZED(connection);
 
-	if (dataLength > Mumble::Plugins::PluginMessage::MAX_DATA_LENGTH) {
+	if (dataLength > Plugins::PluginMessage::MAX_DATA_LENGTH) {
 		EXIT_WITH(MUMBLE_EC_DATA_TOO_BIG);
 	}
-	if (std::strlen(dataID) > Mumble::Plugins::PluginMessage::MAX_DATA_ID_LENGTH) {
+	if (std::strlen(dataID) > Plugins::PluginMessage::MAX_DATA_ID_LENGTH) {
 		EXIT_WITH(MUMBLE_EC_DATA_ID_TOO_LONG);
 	}
 
