@@ -189,6 +189,8 @@ struct OverlaySettings {
 };
 
 struct Settings {
+	static constexpr int VERSION = 1;
+
 	enum AudioTransmit { Continuous, VAD, PushToTalk };
 	enum VADSource { Amplitude, SignalToNoise };
 	enum LoopMode { None, Local, Server };
