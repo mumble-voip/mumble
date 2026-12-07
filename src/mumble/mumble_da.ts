@@ -1279,10 +1279,6 @@ Denne værdi tillader dig at indstille det maksimale antal brugere tilladt på k
         <translation>%1 s</translation>
     </message>
     <message>
-        <source>%1 kb/s</source>
-        <translation>%1 kb/s</translation>
-    </message>
-    <message>
         <source>-%1 dB</source>
         <translation>-%1 dB</translation>
     </message>
@@ -1309,6 +1305,10 @@ Denne værdi tillader dig at indstille det maksimale antal brugere tilladt på k
     <message>
         <source>seconds</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 kbit/s</source>
+        <translation type="unfinished">%1 kbit/s</translation>
     </message>
     <message>
         <source>kilobits per second</source>

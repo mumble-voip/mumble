@@ -1276,10 +1276,6 @@ This value allows you to set the maximum number of users allowed in the channel.
         <translation>%1 s</translation>
     </message>
     <message>
-        <source>%1 kb/s</source>
-        <translation>%1 kb/s</translation>
-    </message>
-    <message>
         <source>-%1 dB</source>
         <translation>-%1 dB</translation>
     </message>
@@ -1306,6 +1302,10 @@ This value allows you to set the maximum number of users allowed in the channel.
     <message>
         <source>seconds</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 kbit/s</source>
+        <translation type="unfinished">%1 kbit/s</translation>
     </message>
     <message>
         <source>kilobits per second</source>
@@ -2214,7 +2214,7 @@ Speak loudly, as when you are annoyed or excited. Decrease the volume in the sou
     </message>
     <message>
         <source>&lt;b&gt;This is the input method to use for audio.&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;b&gt;Ez az audióhoz használandó bevitelmódszer.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;This is the Output method to use for audio.&lt;/b&gt;</source>

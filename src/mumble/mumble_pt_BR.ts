@@ -1279,10 +1279,6 @@ Este valor permite especificar o número máximo de usuários que são permitido
         <translation>%1 s</translation>
     </message>
     <message>
-        <source>%1 kb/s</source>
-        <translation>%1 kb/s</translation>
-    </message>
-    <message>
         <source>-%1 dB</source>
         <translation>-%1 dB</translation>
     </message>
@@ -1309,6 +1305,10 @@ Este valor permite especificar o número máximo de usuários que são permitido
     <message>
         <source>seconds</source>
         <translation>segundos</translation>
+    </message>
+    <message>
+        <source>%1 kbit/s</source>
+        <translation type="unfinished">%1 kbit/s</translation>
     </message>
     <message>
         <source>kilobits per second</source>
@@ -8609,7 +8609,7 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>Access to the microphone was denied. Please allow Mumble to use the microphone by changing the settings in System Settings -&gt; Privacy &amp; Security -&gt; Microphone.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">O acesso ao microfone foi negado. Por favor, permita que o Mumble utilize o microfone modificando as configurações nas opções dos Ajustes do sistema -&gt; Privacidade e segurança -&gt; Microfone.</translation>
     </message>
     <message>
         <source>If enabled this tries to cancel out echo from the audio stream.</source>
