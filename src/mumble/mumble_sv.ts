@@ -1308,7 +1308,7 @@ Anger hur många användare som högst får finnas i kanalen. Ett värde över n
     </message>
     <message>
         <source>%1 kbit/s</source>
-        <translation type="unfinished">%1 kbit/s</translation>
+        <translation>%1 kbit/s</translation>
     </message>
     <message>
         <source>kilobits per second</source>
