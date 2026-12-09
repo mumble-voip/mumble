@@ -9,7 +9,7 @@
 #include <QObject>
 #include <QTest>
 
-using namespace Mumble::QtUtils;
+using namespace mumble::QtUtils;
 
 class TestCaseInsensitiveQString : public QObject {
 	Q_OBJECT

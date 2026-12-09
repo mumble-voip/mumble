@@ -19,6 +19,8 @@
 
 #define DOUBLE_RAND (rand() / static_cast< double >(RAND_MAX))
 
+using namespace mumble;
+
 LoopUser LoopUser::lpLoopy;
 
 LoopUser::LoopUser() {
@@ -33,7 +35,7 @@ LoopUser::LoopUser() {
 	qetLastFetch.start();
 }
 
-void LoopUser::addFrame(const Mumble::Protocol::AudioData &audioData) {
+void LoopUser::addFrame(const Protocol::AudioData &audioData) {
 	if (DOUBLE_RAND < Global::get().s.dPacketLoss) {
 		qWarning("Drop");
 		return;
@@ -72,7 +74,7 @@ void LoopUser::addFrame(const Mumble::Protocol::AudioData &audioData) {
 	if (qetLastFetch.elapsed() > 100) {
 		AudioOutputPtr ao = Global::get().ao;
 		if (ao) {
-			Mumble::Protocol::AudioData empty;
+			Protocol::AudioData empty;
 			empty.usedCodec = audioData.usedCodec;
 			ao->addFrameToBuffer(this, empty);
 		}
@@ -113,7 +115,7 @@ RecordUser::~RecordUser() {
 		ao->removeUser(this);
 }
 
-void RecordUser::addFrame(const Mumble::Protocol::AudioData &audioData) {
+void RecordUser::addFrame(const Protocol::AudioData &audioData) {
 	AudioOutputPtr ao(Global::get().ao);
 	if (!ao)
 		return;

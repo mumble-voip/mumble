@@ -17,6 +17,8 @@
 #include <QtNetwork/QLocalServer>
 #include <QtXml/QDomDocument>
 
+using namespace mumble;
+
 SocketRPCClient::SocketRPCClient(QLocalSocket *s, QObject *p) : QObject(p), qlsSocket(s), qbBuffer(nullptr) {
 	qlsSocket->setParent(this);
 
@@ -234,7 +236,7 @@ void SocketRPCClient::processXml() {
 SocketRPC::SocketRPC(const QString &basename, QObject *p) : QObject(p) {
 	qlsServer = new QLocalServer(this);
 
-	const QString pipepath = QString::fromStdString(Mumble::getSocketPath(basename.toStdString()).string());
+	const QString pipepath = QString::fromStdString(getSocketPath(basename.toStdString()).string());
 
 #ifndef Q_OS_WIN
 	{
@@ -265,7 +267,7 @@ void SocketRPC::newConnection() {
 }
 
 bool SocketRPC::send(const QString &basename, const QString &request, const QMap< QString, QVariant > &param) {
-	const QString pipepath = QString::fromStdString(Mumble::getSocketPath(basename.toStdString()).string());
+	const QString pipepath = QString::fromStdString(getSocketPath(basename.toStdString()).string());
 
 	QLocalSocket qls;
 	qls.connectToServer(pipepath);

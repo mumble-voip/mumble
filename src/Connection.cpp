@@ -135,7 +135,7 @@ void Connection::socketRead() {
 			unsigned char a_ucBuffer[6];
 
 			qtsSocket->read(reinterpret_cast< char * >(a_ucBuffer), 6);
-			m_type        = static_cast< Mumble::Protocol::TCPMessageType >(qFromBigEndian< quint16 >(&a_ucBuffer[0]));
+			m_type        = static_cast< Protocol::TCPMessageType >(qFromBigEndian< quint16 >(&a_ucBuffer[0]));
 			iPacketLength = qFromBigEndian< int >(&a_ucBuffer[2]);
 			iAvailable -= 6;
 
@@ -176,7 +176,7 @@ void Connection::socketDisconnected() {
 }
 
 [[nodiscard]] bool Connection::messageToNetwork(const ::google::protobuf::Message &msg,
-												Mumble::Protocol::TCPMessageType msgType, QByteArray &cache) {
+												Protocol::TCPMessageType msgType, QByteArray &cache) {
 #if GOOGLE_PROTOBUF_VERSION >= 3004000
 	std::size_t len = msg.ByteSizeLong();
 #else

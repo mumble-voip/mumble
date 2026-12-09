@@ -11,6 +11,8 @@
 #include <QLabel>
 #include <QLayoutItem>
 
+using namespace mumble;
+
 AccessibleQGroupBox::AccessibleQGroupBox(QWidget *parent) : QGroupBox(parent) {
 	setFocusPolicy(Qt::TabFocus);
 	updateAccessibleText();
@@ -32,7 +34,7 @@ QString AccessibleQGroupBox::textAtPosition(QGridLayout *gridLayout, int y, int 
 		return accessibleName;
 	}
 
-	QString content = Mumble::Accessibility::removeHTMLTags(label->text());
+	QString content = Accessibility::removeHTMLTags(label->text());
 	if (content.trimmed().isEmpty()) {
 		content = tr("empty");
 	}
@@ -83,7 +85,7 @@ void AccessibleQGroupBox::updateAccessibleText() {
 			if (item) {
 				label = qobject_cast< QLabel * >(item->widget());
 				if (label && label->isVisible()) {
-					text += Mumble::Accessibility::removeHTMLTags(label->text()) + ", ";
+					text += Accessibility::removeHTMLTags(label->text()) + ", ";
 					continue;
 				}
 			}
@@ -92,7 +94,7 @@ void AccessibleQGroupBox::updateAccessibleText() {
 			if (item) {
 				label = qobject_cast< QLabel * >(item->widget());
 				if (label && label->isVisible()) {
-					text += Mumble::Accessibility::removeHTMLTags(label->text());
+					text += Accessibility::removeHTMLTags(label->text());
 				}
 			}
 
@@ -100,7 +102,7 @@ void AccessibleQGroupBox::updateAccessibleText() {
 			if (item) {
 				label = qobject_cast< QLabel * >(item->widget());
 				if (label && label->isVisible()) {
-					QString content = Mumble::Accessibility::removeHTMLTags(label->text());
+					QString content = Accessibility::removeHTMLTags(label->text());
 					if (content.trimmed().isEmpty()) {
 						content = "empty";
 					}

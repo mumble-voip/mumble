@@ -16,7 +16,7 @@
 #include <optional>
 #include <span>
 
-namespace Mumble {
+namespace mumble {
 namespace Protocol {
 
 	std::string messageTypeName(TCPMessageType type) {
@@ -979,4 +979,4 @@ namespace Protocol {
 #undef PROCESS_CLASS
 
 } // namespace Protocol
-} // namespace Mumble
+} // namespace mumble

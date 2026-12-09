@@ -17,6 +17,8 @@
 #include <cassert>
 #include <cmath>
 
+using namespace mumble;
+
 std::mutex AudioOutputSpeech::s_audioCachesMutex;
 std::vector< AudioOutputCache > AudioOutputSpeech::s_audioCaches(100);
 
@@ -31,7 +33,7 @@ void AudioOutputSpeech::invalidateAudioOutputCache(void *maskedIndex) {
 	}
 }
 
-std::size_t AudioOutputSpeech::storeAudioOutputCache(const Mumble::Protocol::AudioData &audioData) {
+std::size_t AudioOutputSpeech::storeAudioOutputCache(const Protocol::AudioData &audioData) {
 	std::lock_guard< std::mutex > lock(s_audioCachesMutex);
 
 	// Find free spot in s_audioCaches
@@ -55,7 +57,7 @@ std::size_t AudioOutputSpeech::storeAudioOutputCache(const Mumble::Protocol::Aud
 }
 
 
-AudioOutputSpeech::AudioOutputSpeech(ClientUser *user, unsigned int freq, Mumble::Protocol::AudioCodec codec,
+AudioOutputSpeech::AudioOutputSpeech(ClientUser *user, unsigned int freq, Protocol::AudioCodec codec,
 									 unsigned int systemMaxBufferSize)
 	: iMixerFreq(freq), m_codec(codec), p(user) {
 	int err;
@@ -76,7 +78,7 @@ AudioOutputSpeech::AudioOutputSpeech(ClientUser *user, unsigned int freq, Mumble
 	// sample rate / 100 means 10ms (0.01s) mono audio data points (samples) per frame.
 	iFrameSizePerChannel = iFrameSize = iSampleRate / 100; // for mono stream
 
-	assert(m_codec == Mumble::Protocol::AudioCodec::Opus);
+	assert(m_codec == Protocol::AudioCodec::Opus);
 
 	// Always pretend Stereo mode is true by default. since opus will convert mono stream to stereo stream.
 	// https://tools.ietf.org/html/rfc6716#section-2.1.2
@@ -129,7 +131,7 @@ AudioOutputSpeech::AudioOutputSpeech(ClientUser *user, unsigned int freq, Mumble
 	iMissCount    = 0;
 	iMissedFrames = 0;
 
-	m_audioContext = Mumble::Protocol::AudioContext::INVALID;
+	m_audioContext = Protocol::AudioContext::INVALID;
 
 	jbJitter   = jitter_buffer_init(static_cast< int >(iFrameSize));
 	int margin = Global::get().s.iJitterBufferSize * static_cast< int >(iFrameSize);
@@ -172,7 +174,7 @@ AudioOutputSpeech::~AudioOutputSpeech() {
 	delete[] fResamplerBuffer;
 }
 
-void AudioOutputSpeech::addFrameToBuffer(const Mumble::Protocol::AudioData &audioData) {
+void AudioOutputSpeech::addFrameToBuffer(const Protocol::AudioData &audioData) {
 	QMutexLocker lock(&qmJitter);
 
 	if (audioData.payload.empty()) {
@@ -181,7 +183,7 @@ void AudioOutputSpeech::addFrameToBuffer(const Mumble::Protocol::AudioData &audi
 
 	int samples = 0;
 
-	assert(m_codec == Mumble::Protocol::AudioCodec::Opus);
+	assert(m_codec == Protocol::AudioCodec::Opus);
 	assert(audioData.usedCodec == m_codec);
 
 	samples = opus_decoder_get_nb_samples(
@@ -293,7 +295,7 @@ bool AudioOutputSpeech::prepareSampleBuffer(unsigned int frameCount) {
 
 					bHasTerminator = cache.isLastFrame();
 
-					assert(m_codec == Mumble::Protocol::AudioCodec::Opus);
+					assert(m_codec == Protocol::AudioCodec::Opus);
 
 					// Copy audio data into qlFrames
 					qlFrames << QByteArray(reinterpret_cast< const char * >(cache.getAudioData().data()),
@@ -339,7 +341,7 @@ bool AudioOutputSpeech::prepareSampleBuffer(unsigned int frameCount) {
 			if (!qlFrames.isEmpty()) {
 				QByteArray qba = qlFrames.takeFirst();
 
-				assert(m_codec == Mumble::Protocol::AudioCodec::Opus);
+				assert(m_codec == Protocol::AudioCodec::Opus);
 
 				if (qba.isEmpty() || !(p && p->bLocalMute)) {
 					// If qba is empty, we have to let Opus know about the packet loss
@@ -399,7 +401,7 @@ bool AudioOutputSpeech::prepareSampleBuffer(unsigned int frameCount) {
 					nextalive = false;
 				}
 			} else {
-				assert(m_codec == Mumble::Protocol::AudioCodec::Opus);
+				assert(m_codec == Protocol::AudioCodec::Opus);
 				decodedSamples =
 					opus_decode_float(opusState, nullptr, 0, pOut, static_cast< int >(iFrameSizePerChannel), 0);
 				decodedSamples *= static_cast< int >(channels);
@@ -453,22 +455,22 @@ bool AudioOutputSpeech::prepareSampleBuffer(unsigned int frameCount) {
 	if (p) {
 		Settings::TalkState ts;
 		if (!nextalive) {
-			m_audioContext = Mumble::Protocol::AudioContext::INVALID;
+			m_audioContext = Protocol::AudioContext::INVALID;
 		}
 
 		switch (m_audioContext) {
-			case Mumble::Protocol::AudioContext::LISTEN:
+			case Protocol::AudioContext::LISTEN:
 				// Fallthrough
-			case Mumble::Protocol::AudioContext::NORMAL:
+			case Protocol::AudioContext::NORMAL:
 				ts = Settings::Talking;
 				break;
-			case Mumble::Protocol::AudioContext::SHOUT:
+			case Protocol::AudioContext::SHOUT:
 				ts = Settings::Shouting;
 				break;
-			case Mumble::Protocol::AudioContext::INVALID:
+			case Protocol::AudioContext::INVALID:
 				ts = Settings::Passive;
 				break;
-			case Mumble::Protocol::AudioContext::WHISPER:
+			case Protocol::AudioContext::WHISPER:
 				ts = Settings::Whispering;
 				break;
 			default:
