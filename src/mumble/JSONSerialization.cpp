@@ -94,7 +94,7 @@ void load(const nlohmann::json &json, const char *category, const SettingsKey &k
 
 
 void to_json(nlohmann::json &j, const Settings &settings) {
-	j[SettingsKeys::SETTINGS_VERSION_KEY] = 1;
+	j[SettingsKeys::SETTINGS_VERSION_KEY] = Settings::VERSION;
 
 	const Settings defaultValues;
 
@@ -172,7 +172,10 @@ void migrateSettings(nlohmann::json &json, int settingsVersion) {
 }
 
 void from_json(const nlohmann::json &j, Settings &settings) {
-	int settingsVersion = j.at(SettingsKeys::SETTINGS_VERSION_KEY).get< int >();
+	// Older/hand-modified files may lack the version key;
+	// Treat that as the latest version, as we do not want to do migration steps
+	// on possibly broken input.
+	int settingsVersion = j.value(static_cast< const char * >(SettingsKeys::SETTINGS_VERSION_KEY), Settings::VERSION);
 
 	// Copy since we might have to make modifications
 	nlohmann::json json = j;
