@@ -125,7 +125,11 @@ public:
 	bool dropMimeData(const QMimeData *data, Qt::DropAction action, int row, int column,
 					  const QModelIndex &parent) Q_DECL_OVERRIDE;
 
-	ClientUser *addUser(unsigned int id, const QString &name);
+	/// Adds a new user to the model and emits userAdded.
+	///
+	/// @param hash The user's certificate hash (empty if the user has none). It is set before userAdded
+	/// 	is emitted, so that event handlers (e.g. plugins) can already query it.
+	ClientUser *addUser(unsigned int id, const QString &name, const QString &hash);
 	ClientUser *getUser(const QModelIndex &idx) const;
 	ClientUser *getUser(const QString &hash) const;
 	/// @returns A pointer to the currently selected User or nullptr if there is none
