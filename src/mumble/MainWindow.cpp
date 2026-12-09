@@ -463,6 +463,16 @@ void MainWindow::createActions() {
 	gsAdaptivePush->qsToolTip = tr("When using the push-to-talk transmission mode, this will act as the push-to-talk "
 								   "action. Otherwise, it will act as a push-to-mute action.",
 								   "Global Shortcut");
+
+	gsToggleAttenuateOthers = new GlobalShortcut(this, GlobalShortcutType::ToggleAttenuateOthers,
+												 tr("Toggle attenuation (others talk)", "Global Shortcut"));
+	gsToggleAttenuateOthers->setObjectName("gsToggleAttenuateOthers");
+	gsToggleAttenuateOthers->qsWhatsThis = tr("Toggle attenuating applications while other users talk");
+
+	gsToggleAttenuateOthersOnTalk = new GlobalShortcut(this, GlobalShortcutType::ToggleAttenuateOthersOnTalk,
+													   tr("Toggle attenuation (you talk)", "Global Shortcut"));
+	gsToggleAttenuateOthersOnTalk->setObjectName("gsToggleAttenuateOthersOnTalk");
+	gsToggleAttenuateOthersOnTalk->qsWhatsThis = tr("Toggle attenuating applications while you talk");
 }
 
 void MainWindow::setupGui() {
@@ -3524,6 +3534,22 @@ void MainWindow::on_gsAdaptivePush_triggered(bool down, QVariant variant) {
 	} else {
 		on_PushToMute_triggered(down, std::move(variant));
 	}
+}
+
+void MainWindow::on_gsToggleAttenuateOthers_triggered(bool down, QVariant) {
+	if (!down) {
+		return;
+	}
+	Global::get().s.bAttenuateOthers = !Global::get().s.bAttenuateOthers;
+}
+
+void MainWindow::on_gsToggleAttenuateOthersOnTalk_triggered(bool down, QVariant) {
+	if (!down) {
+		return;
+	}
+	Global::get().s.bAttenuateOthersOnTalk = !Global::get().s.bAttenuateOthersOnTalk;
+
+	userStateChanged();
 }
 
 void MainWindow::whisperReleased(QVariant scdata) {

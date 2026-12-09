@@ -6976,6 +6976,24 @@ kanały mają być filtrowane.</translation>
         <translation>Sprawdza, czy program Mumble jest aktualny</translation>
     </message>
     <message>
+        <source>Toggle attenuation (others talk)</source>
+        <comment>Global Shortcut</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuating applications while other users talk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuation (you talk)</source>
+        <comment>Global Shortcut</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuating applications while you talk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>That sound was the mute cue. It activates when you speak while muted. Would you like to keep it enabled?</source>
         <translation>Ten dźwięk był niemym sygnałem. Włącza się, gdy mówisz po wyciszeniu. Czy chcesz, aby była on włączony?</translation>
     </message>
