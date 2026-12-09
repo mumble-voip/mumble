@@ -254,6 +254,7 @@ private slots:
 	void banTable_general();
 	void channelListenerTable_general();
 
+	void database_json_import();
 	void database_schema_migration();
 	void database_future_schema_migration();
 };
@@ -1613,6 +1614,76 @@ void ServerDatabaseTest::channelListenerTable_general() {
 	invalid.userID    = nonExistingUserID;
 	QVERIFY_THROWS_EXCEPTION(::mdb::AccessException, table.addListener(invalid));
 
+
+	MUMBLE_END_TEST_CASE
+}
+
+void ServerDatabaseTest::database_json_import() {
+	MUMBLE_BEGIN_TEST_CASE
+
+	constexpr unsigned int serverID           = 1;
+	constexpr unsigned int targetOnlyServerID = 2;
+	const ::msdb::DBChannel root{ serverID, Mumble::ROOT_CHANNEL_ID, Mumble::ROOT_CHANNEL_ID, "Root", false };
+	const ::msdb::DBChannel parent{ serverID, 20, root.channelID, "Parent", true };
+	const ::msdb::DBChannel child{ serverID, 10, parent.channelID, "Child", true };
+	const ::msdb::DBUser user(serverID, 1);
+
+	db.getServerTable().addServer(serverID);
+	db.getChannelTable().addChannel(root);
+	db.getChannelTable().addChannel(parent);
+	db.getChannelTable().addChannel(child);
+	db.getUserTable().addUser(user, "User");
+
+	::msdb::DBGroup group;
+	group.serverID  = serverID;
+	group.groupID   = 1;
+	group.channelID = child.channelID;
+	group.name      = "Group";
+	db.getGroupTable().addGroup(group);
+	db.getGroupMemberTable().addEntry(::msdb::DBGroupMember(serverID, group.groupID, user.registeredUserID));
+
+	::msdb::DBAcl acl;
+	acl.serverID        = serverID;
+	acl.channelID       = child.channelID;
+	acl.affectedGroupID = group.groupID;
+	db.getACLTable().addACL(acl);
+
+	nlohmann::json dump = nlohmann::json::parse(db.exportToJSON().dump());
+	QVERIFY(dump.at("tables").is_object());
+	nlohmann::json &channels = dump.at("tables").at(::msdb::ChannelTable::NAME);
+	const nlohmann::json::array_t &columnNames =
+		channels.at("column_names").get_ref< const nlohmann::json::array_t & >();
+	auto channelID = std::find(columnNames.begin(), columnNames.end(), ::msdb::ChannelTable::column::channel_id);
+	QVERIFY(channelID != columnNames.end());
+	const std::size_t channelIDColumn = static_cast< std::size_t >(channelID - columnNames.begin());
+	nlohmann::json::array_t &rows     = channels.at("rows").get_ref< nlohmann::json::array_t & >();
+	// A channel moved under a newer parent can appear before that parent in the dump.
+	std::sort(rows.begin(), rows.end(), [channelIDColumn](const nlohmann::json &left, const nlohmann::json &right) {
+		return left.at(channelIDColumn).get< unsigned int >() < right.at(channelIDColumn).get< unsigned int >();
+	});
+
+	db.getServerTable().removeServer(serverID);
+	QVERIFY(db.getServerTable().getAllServerIDs().empty());
+	db.importFromJSON(dump, true);
+	nlohmann::json restored = db.exportToJSON();
+	mdb::test::utils::alignRowOrder(dump, restored);
+	QCOMPARE(restored, dump);
+
+	db.getServerTable().addServer(targetOnlyServerID);
+	const nlohmann::json populatedTarget = db.exportToJSON();
+	nlohmann::json invalidDump           = dump;
+	nlohmann::json &members              = invalidDump.at("tables").at(::msdb::GroupMemberTable::NAME).at("rows");
+	const nlohmann::json duplicateMember = members.front();
+	members.push_back(duplicateMember);
+	QVERIFY_THROWS_EXCEPTION(soci::soci_error, db.importFromJSON(invalidDump, true));
+	restored = db.exportToJSON();
+	mdb::test::utils::alignRowOrder(populatedTarget, restored);
+	QCOMPARE(restored, populatedTarget);
+
+	db.importFromJSON(dump, true);
+	restored = db.exportToJSON();
+	mdb::test::utils::alignRowOrder(dump, restored);
+	QCOMPARE(restored, dump);
 
 	MUMBLE_END_TEST_CASE
 }
