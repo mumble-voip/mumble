@@ -1046,9 +1046,13 @@ void UserModel::recheckLinks() {
 		updateOverlay();
 }
 
-ClientUser *UserModel::addUser(unsigned int id, const QString &name) {
+ClientUser *UserModel::addUser(unsigned int id, const QString &name, const QString &hash) {
 	ClientUser *p = ClientUser::add(id, this);
 	p->qsName     = name;
+
+	if (!hash.isEmpty()) {
+		setHash(p, hash);
+	}
 
 	ModelItem *item = new ModelItem(p);
 

@@ -363,17 +363,13 @@ void MainWindow::msgUserState(const MumbleProto::UserState &msg) {
 			return;
 		}
 
-		pDst = pmModel->addUser(msg.session(), u8(msg.name()));
+		pDst = pmModel->addUser(msg.session(), u8(msg.name()), u8(msg.hash()));
 
 		connect(pDst, &ClientUser::talkingStateChanged, Global::get().talkingUI, &TalkingUI::on_talkingStateChanged);
 		connect(pDst, &ClientUser::muteDeafStateChanged, Global::get().talkingUI, &TalkingUI::on_muteDeafStateChanged);
 
 		if (channel && channel != pDst->cChannel) {
 			pmModel->moveUser(pDst, channel);
-		}
-
-		if (msg.has_hash()) {
-			pmModel->setHash(pDst, u8(msg.hash()));
 		}
 
 		if (pSelf) {
