@@ -54,6 +54,11 @@ protected:
 	///
 	/// @throws PluginInstallException If something isn't right or goes wrong
 	void init();
+	/// Loads the plugin library (which runs the plugin's code) to check that it is a valid plugin.
+	/// Does nothing if it has already been loaded.
+	///
+	/// @throws PluginInstallException If the plugin can't be loaded
+	void loadPlugin();
 
 public:
 	/// The "special" file-extension associated with Mumble plugins
@@ -76,7 +81,7 @@ public:
 	/// Destructor
 	~PluginInstaller();
 
-	/// Performs the actual installation (moving/copying of the library) of the plugin
+	/// Loads the plugin and performs the actual installation (moving/copying of the library) of the plugin
 	///
 	/// @returns Whether the installation was successful. If it was unsuccessful either an exception
 	/// is being thrown or (if the user willfully aborted) this function returns false.

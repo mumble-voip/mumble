@@ -8347,6 +8347,10 @@ Paina alapuolen napista päivittääksesi Overlayn tiedostot viimeisimpään ver
         <translation>Ei voitu paikantaa liitännäiskirjastoa, joka on määritelty nipussa olevassa luettelossa (&quot;%1&quot;)</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>Korvataanko liitännäinen?</translation>
     </message>

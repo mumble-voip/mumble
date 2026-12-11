@@ -8348,6 +8348,10 @@ Para actualizar estos ficheros a la última versión, haga clic en el botón inf
         <translation>No se ha podido localizar la biblioteca de los complementos especificada en el manifiesto (&quot;%1&quot;) en el paquete</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>¿Sobreescribir el plugin?</translation>
     </message>

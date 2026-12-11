@@ -8347,6 +8347,10 @@ To upgrade these files to their latest versions, click the button below.</source
         <translation>Δεν είναι δυνατός ο εντοπισμός της βιβλιοθήκης προσθετών που καθορίζεται στο μανιφέστο (&quot;%1&quot;) στη δέσμη</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>Αντικατάσταση προσθέτου;</translation>
     </message>

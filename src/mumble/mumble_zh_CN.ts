@@ -8346,6 +8346,10 @@ To upgrade these files to their latest versions, click the button below.</source
         <translation>无法在插件包中定位到清单文件所指定的插件库（“%1”）</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>覆盖插件？</translation>
     </message>

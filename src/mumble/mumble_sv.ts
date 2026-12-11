@@ -8347,6 +8347,10 @@ Tryck på knappen nedan för att uppgradera dessa filer till de senaste versione
         <translation>Det gick inte att hitta biblioteket för insticksmodulen som anges i manifestet (”%1”) i paketet</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>Skriv över insticksmodulen?</translation>
     </message>

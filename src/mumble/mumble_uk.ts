@@ -8348,6 +8348,10 @@ To upgrade these files to their latest versions, click the button below.</source
         <translation>Не вдається знайти бібліотеку плагінів, указану в маніфесті (&quot;%1&quot;) у пакеті</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>Перезаписати плагін?</translation>
     </message>

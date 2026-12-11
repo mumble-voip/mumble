@@ -8346,6 +8346,10 @@ Bu dosyaları son sürümlerine güncellemek için aşağıdaki düğmeyi tıkla
         <translation>Pakette bildirimde (&quot;%1&quot;) belirtilen eklenti kitaplığı bulunamıyor</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>Eklentinin üzerine yazılsın mı?</translation>
     </message>

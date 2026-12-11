@@ -8312,6 +8312,10 @@ Norėdami naujinti šiuos failus į naujausią versiją, spustelėkite mygtuką 
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation type="unfinished"></translation>
     </message>

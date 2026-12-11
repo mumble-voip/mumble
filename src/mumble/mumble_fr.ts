@@ -8347,6 +8347,10 @@ Pour mettre à jour l&apos;overlay, cliquez sur le bouton ci-dessous.</translati
         <translation>Impossible de localiser la bibliothèque de plug-ins spécifiée dans le manifeste (&quot;%1&quot;) dans le bundle</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>Écraser le plug-in ?</translation>
     </message>

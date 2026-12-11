@@ -8346,6 +8346,10 @@ To upgrade these files to their latest versions, click the button below.</source
         <translation>번들에서 매니페스트에 (&quot;%1&quot;) 지정된 플러그인 라이브러리를 찾을 수 없습니다</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>플러그인 덮어쓰기를 하시겠습니까?</translation>
     </message>

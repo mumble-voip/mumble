@@ -8347,6 +8347,10 @@ Para atualizar estes ficheiros para suas últimas versões, clique no botão aba
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation type="unfinished"></translation>
     </message>
