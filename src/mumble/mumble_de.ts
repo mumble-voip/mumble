@@ -8347,6 +8347,10 @@ Um diese Dateien zu aktualisieren, klicken Sie unten den Button.</translation>
         <translation>Das Plugin, welches im Manifest des Bundles referenziert wurde („%1“), konnte nicht gefunden werden</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>Überschreibe Plugin?</translation>
     </message>

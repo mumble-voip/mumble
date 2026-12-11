@@ -8347,6 +8347,10 @@ Klik op de onderstaande knop om deze bestanden naar de laatste versie bij te wer
         <translation>Kon plug-in-softwarebibliotheek uit manifest (&quot;%1&quot;) niet vinden in de (plug-in)bundel</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>Plug-in overschrijven?</translation>
     </message>

@@ -8347,6 +8347,10 @@ Per aggiornare questi file all&apos;ultima versione, premi il pulsante sottostan
         <translation>Impossibile localizzare la libreria dei plugin specificata nel manifest (&quot;%1&quot;) nel bundle</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>Sovrascrivere plugin?</translation>
     </message>

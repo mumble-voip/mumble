@@ -8347,6 +8347,10 @@ Per actualitzar aquests fitxers a la darrera versió, feu clic al botó de sota.
         <translation>No ha estat possible localitzar la biblioteca de connectors especificada al manifest (&quot;%1&quot;) del paquet</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>Voleu sobreescriure el connector?</translation>
     </message>

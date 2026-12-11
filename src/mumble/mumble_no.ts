@@ -8362,6 +8362,10 @@ Trykk på knappen nedefor for å oppgradere.</translation>
         <translation type="unfinished">Fant ikke programtilleggsbiblioteket spesifisert i manifestet («%1») i programknippet</translation>
     </message>
     <message>
+        <source>Unknown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Overwrite plugin?</source>
         <translation>Overskriv programtillegg?</translation>
     </message>
