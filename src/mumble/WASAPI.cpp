@@ -48,6 +48,10 @@ static ERole WASAPIRoleFromSettings() {
 	return eCommunications;
 }
 
+/// Delay before reopening a device that was invalidated. Devices usually stay invalid for a while
+/// (e.g. until a KVM switch has finished), so retrying immediately would only spin.
+static constexpr unsigned long deviceRetryDelayMs = 100;
+
 /// Logs the results of waiting on a stream's event. Consecutive timeouts are only logged at the start and
 /// then periodically, so that a stream that delivers no data shows up in the log without flooding it.
 class WASAPIWaitLogger {
@@ -832,7 +836,7 @@ void WASAPIInput::run() {
 		}
 
 	cleanup:
-		doOuterRetry = (hr == AUDCLNT_E_DEVICE_INVALIDATED);
+		doOuterRetry = bRunning && (hr == AUDCLNT_E_DEVICE_INVALIDATED);
 		if (!doOuterRetry || retries.count()) {
 			qWarning("WASAPIInput: Closing stream: hr=0x%08lx, running=%d, retries=%u", hr, bRunning,
 					 retries.occurrences());
@@ -887,6 +891,10 @@ void WASAPIInput::run() {
 		if (sbuff) {
 			delete[] sbuff;
 			sbuff = nullptr;
+		}
+
+		if (doOuterRetry) {
+			msleep(deviceRetryDelayMs);
 		}
 	}
 
@@ -1352,7 +1360,7 @@ void WASAPIOutput::run() {
 		}
 
 	cleanup:
-		doOuterRetry = (hr == AUDCLNT_E_DEVICE_INVALIDATED);
+		doOuterRetry = bRunning && (hr == AUDCLNT_E_DEVICE_INVALIDATED);
 		if (!doOuterRetry || retries.count()) {
 			qWarning("WASAPIOutput: Closing stream: hr=0x%08lx, running=%d, retries=%u", hr, bRunning,
 					 retries.occurrences());
@@ -1385,6 +1393,10 @@ void WASAPIOutput::run() {
 		if (hEvent) {
 			CloseHandle(hEvent);
 			hEvent = nullptr;
+		}
+
+		if (doOuterRetry) {
+			msleep(deviceRetryDelayMs);
 		}
 	}
 
