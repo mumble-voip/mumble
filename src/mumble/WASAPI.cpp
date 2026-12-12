@@ -471,6 +471,8 @@ void WASAPIDevice::OpenNamedOrDefaultDevice(const QString &name, EDataFlow dataF
 		hr = pEnumerator->GetDefaultAudioEndpoint(dataFlow, role, &pDevice);
 		if (FAILED(hr)) {
 			qWarning("WASAPI: Failed to open device: df=%d, e=%d, hr=0x%08lx", dataFlow, role, hr);
+			wantDefault = true;
+			WASAPINotificationClient::get().incrementWantDefault();
 			goto cleanup;
 		}
 		wchar_t *defdevname = nullptr;
