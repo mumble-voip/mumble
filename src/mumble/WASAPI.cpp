@@ -14,6 +14,7 @@
 #	endif
 #endif
 
+#include "LogThrottle.h"
 #include "MainWindow.h"
 #include "Utils.h"
 #include "Global.h"
@@ -46,6 +47,36 @@ static ERole WASAPIRoleFromSettings() {
 
 	return eCommunications;
 }
+
+/// Logs the results of waiting on a stream's event. Consecutive timeouts are only logged at the start and
+/// then periodically, so that a stream that delivers no data shows up in the log without flooding it.
+class WASAPIWaitLogger {
+public:
+	explicit WASAPIWaitLogger(const char *name) : m_name(name) {}
+
+	void reset() { m_timeouts.reset(); }
+
+	void log(DWORD waitResult) {
+		if (waitResult == WAIT_TIMEOUT) {
+			if (m_timeouts.count()) {
+				qWarning("%s: Timed out waiting for audio event (%u consecutive)", m_name, m_timeouts.occurrences());
+			}
+			return;
+		}
+
+		if (waitResult == WAIT_FAILED) {
+			qWarning("%s: Waiting for audio event failed: error=%lu", m_name, GetLastError());
+		}
+		const unsigned int timeouts = m_timeouts.reset();
+		if (timeouts > 0) {
+			qWarning("%s: Audio events resumed after %u timeouts", m_name, timeouts);
+		}
+	}
+
+private:
+	const char *m_name;
+	LogThrottle m_timeouts{ 30 };
+};
 
 class WASAPIInputRegistrar : public AudioInputRegistrar {
 public:
@@ -461,6 +492,22 @@ void WASAPIDevice::OpenNamedOrDefaultDevice(const QString &name, EDataFlow dataF
 		CoTaskMemFree(defdevname);
 	}
 
+	{
+		DWORD state = 0;
+		if (pDevice && FAILED(pDevice->GetState(&state))) {
+			state = 0;
+		}
+		const QString selection = QString::asprintf(
+			"df=%d, e=%d: selected=%ls (used=%d, wanted=%d), default=%ls (used=%d, wanted=%d), opened=%d, state=0x%lx",
+			dataFlow, role, reinterpret_cast< const ushort * >(devName.utf16()), used, wanted,
+			reinterpret_cast< const ushort * >(defaultDevName.utf16()), usedDefault, wantDefault, pDevice != nullptr,
+			state);
+		if (selection != m_lastLoggedSelection) {
+			qWarning("WASAPI: Device selection %s", qPrintable(selection));
+			m_lastLoggedSelection = selection;
+		}
+	}
+
 cleanup:
 	if (pEnumerator)
 		pEnumerator->Release();
@@ -476,7 +523,7 @@ WASAPIInput::~WASAPIInput() {
 }
 
 void WASAPIInput::run() {
-	HRESULT hr;
+	HRESULT hr = S_OK;
 	WASAPIDevice pMicDevice;
 	IAudioClient *pMicAudioClient          = nullptr;
 	IAudioCaptureClient *pMicCaptureClient = nullptr;
@@ -503,12 +550,17 @@ void WASAPIInput::run() {
 	REFERENCE_TIME def, min, latency, want;
 	bool exclusive;
 
+	qWarning("WASAPIInput: Thread started");
+
 	CoInitialize(nullptr);
 
 	hMmThread = AvSetMmThreadCharacteristics(L"Pro Audio", &dwTaskIndex);
 	if (!hMmThread) {
 		qWarning("WASAPIInput: Failed to set Pro Audio thread priority");
 	}
+
+	WASAPIWaitLogger waitLogger("WASAPIInput");
+	LogThrottle retries(100);
 
 	// Outer retry loop - For handling AUDCLNT_E_DEVICE_INVALIDATED which requires complete cleanup and then re-creation
 	// of audio endpoint.
@@ -517,6 +569,9 @@ void WASAPIInput::run() {
 		hr        = 0;
 		doecho    = Global::get().s.doEcho();
 		exclusive = false;
+
+		bool receivedMicData = false;
+		waitLogger.reset();
 
 		hEvent = CreateEvent(nullptr, FALSE, FALSE, nullptr);
 
@@ -601,6 +656,9 @@ void WASAPIInput::run() {
 
 		pMicAudioClient->GetStreamLatency(&latency);
 		hr = pMicAudioClient->GetBufferSize(&bufferFrameCount);
+		if (FAILED(hr)) {
+			qWarning("WASAPIInput: Mic GetBufferSize failed: hr=0x%08lx", hr);
+		}
 		qWarning("WASAPIInput: Stream Latency %lld (%d)", latency, bufferFrameCount);
 
 		hr = pMicAudioClient->GetService(__uuidof(IAudioCaptureClient), (void **) &pMicCaptureClient);
@@ -644,6 +702,9 @@ void WASAPIInput::run() {
 			}
 
 			hr = pEchoAudioClient->GetBufferSize(&bufferFrameCount);
+			if (FAILED(hr)) {
+				qWarning("WASAPIInput: Echo GetBufferSize failed: hr=0x%08lx", hr);
+			}
 			hr = pEchoAudioClient->GetService(__uuidof(IAudioCaptureClient), (void **) &pEchoCaptureClient);
 			if (FAILED(hr)) {
 				qWarning("WASAPIInput: Echo GetService failed: hr=0x%08lx", hr);
@@ -691,10 +752,15 @@ void WASAPIInput::run() {
 					hr = pMicCaptureClient->ReleaseBuffer(numFramesAvailable);
 					if (FAILED(hr))
 						goto cleanup;
+					if (!receivedMicData) {
+						qWarning("WASAPIInput: Received first mic data");
+						receivedMicData = true;
+						retries.reset();
+					}
 					addMic(sbuff, numFramesAvailable);
 				}
 				if (!FAILED(hr))
-					WaitForSingleObject(hEvent, 100);
+					waitLogger.log(WaitForSingleObject(hEvent, 100));
 			}
 		} else {
 			tbuff = new float[allocLength];
@@ -749,6 +815,11 @@ void WASAPIInput::run() {
 							qWarning("WASAPIInput: ReleaseBuffer failed: hr=0x%08lx", hr);
 							goto cleanup;
 						}
+						if (!receivedMicData) {
+							qWarning("WASAPIInput: Received first mic data");
+							receivedMicData = true;
+							retries.reset();
+						}
 						addMic(tbuff, numFramesAvailable);
 					}
 					hr = pMicCaptureClient->GetNextPacketSize(&micPacketLength);
@@ -756,12 +827,16 @@ void WASAPIInput::run() {
 						hr = pEchoCaptureClient->GetNextPacketSize(&echoPacketLength);
 				}
 				if (!FAILED(hr))
-					WaitForSingleObject(hEvent, 2000);
+					waitLogger.log(WaitForSingleObject(hEvent, 2000));
 			}
 		}
 
 	cleanup:
 		doOuterRetry = (hr == AUDCLNT_E_DEVICE_INVALIDATED);
+		if (!doOuterRetry || retries.count()) {
+			qWarning("WASAPIInput: Closing stream: hr=0x%08lx, running=%d, retries=%u", hr, bRunning,
+					 retries.occurrences());
+		}
 		if (doOuterRetry) {
 			qWarning("WASAPIInput: Got AUDCLNT_E_DEVICE_INVALIDATED. Reinitializing");
 		}
@@ -817,6 +892,8 @@ void WASAPIInput::run() {
 
 	if (hMmThread)
 		AvRevertMmThreadCharacteristics(hMmThread);
+
+	qWarning("WASAPIInput: Thread exiting: hr=0x%08lx, running=%d", hr, bRunning);
 }
 
 WASAPIOutput::WASAPIOutput() {
@@ -999,7 +1076,7 @@ cleanup:
 }
 
 void WASAPIOutput::run() {
-	HRESULT hr;
+	HRESULT hr = S_OK;
 	WASAPIDevice pDevice;
 	IAudioClient *pAudioClient        = nullptr;
 	IAudioRenderClient *pRenderClient = nullptr;
@@ -1020,12 +1097,17 @@ void WASAPIOutput::run() {
 	bool exclusive;
 	bool mixed;
 
+	qWarning("WASAPIOutput: Thread started");
+
 	CoInitialize(nullptr);
 
 	hMmThread = AvSetMmThreadCharacteristics(L"Pro Audio", &dwTaskIndex);
 	if (!hMmThread) {
 		qWarning("WASAPIOutput: Failed to set Pro Audio thread priority");
 	}
+
+	WASAPIWaitLogger waitLogger("WASAPIOutput");
+	LogThrottle retries(100);
 
 	// Outer retry loop - For handling AUDCLNT_E_DEVICE_INVALIDATED which requires complete cleanup and then re-creation
 	// of audio endpoint.
@@ -1036,6 +1118,9 @@ void WASAPIOutput::run() {
 		lastspoke = false;
 		exclusive = false;
 		mixed     = false;
+
+		bool renderedData = false;
+		waitLogger.reset();
 
 		hEvent = CreateEvent(nullptr, FALSE, FALSE, nullptr);
 
@@ -1149,7 +1234,10 @@ void WASAPIOutput::run() {
 		qWarning() << "WASAPIOutput: Output stream format" << eSampleFormat;
 
 		pAudioClient->GetStreamLatency(&latency);
-		pAudioClient->GetBufferSize(&bufferFrameCount);
+		hr = pAudioClient->GetBufferSize(&bufferFrameCount);
+		if (FAILED(hr)) {
+			qWarning("WASAPIOutput: GetBufferSize failed: hr=0x%08lx", hr);
+		}
 		qWarning("WASAPIOutput: Stream Latency %lld (%d)", latency, bufferFrameCount);
 
 		iMixerFreq = pwfx->nSamplesPerSec;
@@ -1232,6 +1320,11 @@ void WASAPIOutput::run() {
 					qWarning("WASAPIOutput: ReleaseBuffer failed: hr=0x%08lx", hr);
 					goto cleanup;
 				}
+				if (!renderedData) {
+					qWarning("WASAPIOutput: Rendered first buffer");
+					renderedData = true;
+					retries.reset();
+				}
 
 				// Exclusive mode rendering ends here.
 				if (exclusive)
@@ -1255,11 +1348,15 @@ void WASAPIOutput::run() {
 				packetLength = bufferFrameCount - numFramesAvailable;
 			}
 			if (!FAILED(hr))
-				WaitForSingleObject(hEvent, exclusive ? 100 : 2000);
+				waitLogger.log(WaitForSingleObject(hEvent, exclusive ? 100 : 2000));
 		}
 
 	cleanup:
 		doOuterRetry = (hr == AUDCLNT_E_DEVICE_INVALIDATED);
+		if (!doOuterRetry || retries.count()) {
+			qWarning("WASAPIOutput: Closing stream: hr=0x%08lx, running=%d, retries=%u", hr, bRunning,
+					 retries.occurrences());
+		}
 		if (doOuterRetry) {
 			qWarning("WASAPIOutput: Got AUDCLNT_E_DEVICE_INVALIDATED. Reinitializing");
 		}
@@ -1293,4 +1390,6 @@ void WASAPIOutput::run() {
 
 	if (hMmThread)
 		AvRevertMmThreadCharacteristics(hMmThread);
+
+	qWarning("WASAPIOutput: Thread exiting: hr=0x%08lx, running=%d", hr, bRunning);
 }

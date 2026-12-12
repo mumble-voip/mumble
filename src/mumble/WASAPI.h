@@ -68,6 +68,9 @@ private:
 	QString defaultDevName;
 	bool usedDefault = false;
 	bool wantDefault = false;
+
+	/// Last device selection that was logged, so that repeated identical selections are not logged again.
+	QString m_lastLoggedSelection;
 };
 
 
