@@ -16,12 +16,15 @@ HRESULT STDMETHODCALLTYPE WASAPINotificationClient::OnDefaultDeviceChanged(EData
 																		   LPCWSTR pwstrDefaultDevice) {
 	const QString device = QString::fromWCharArray(pwstrDefaultDevice);
 
-	qDebug() << "WASAPINotificationClient: Default device changed flow=" << flow << "role=" << role << "device"
-			 << device;
+	qInfo() << "WASAPINotificationClient: Default device changed flow=" << flow << "role=" << role << "device"
+			<< device;
 
 	QMutexLocker lock(&listsMutex);
 	if (((wantDefaultCount > 0) || !usedDefaultDevices.empty()) && role == eCommunications) {
 		restartAudio();
+	} else {
+		qInfo() << "WASAPINotificationClient: Ignoring default device change: wantDefaultCount="
+				<< wantDefaultCount.load() << "usedDefaultDevices=" << usedDefaultDevices;
 	}
 	return S_OK;
 }
@@ -46,11 +49,13 @@ HRESULT STDMETHODCALLTYPE WASAPINotificationClient::OnPropertyValueChanged(LPCWS
 
 HRESULT STDMETHODCALLTYPE WASAPINotificationClient::OnDeviceAdded(LPCWSTR pwstrDeviceId) {
 	const QString device = QString::fromWCharArray(pwstrDeviceId);
-	qDebug() << "WASAPINotificationClient: Device added=" << device;
+	qInfo() << "WASAPINotificationClient: Device added=" << device;
 
 	QMutexLocker lock(&listsMutex);
 	if (wantedDevices.contains(device)) {
 		restartAudio();
+	} else {
+		qInfo() << "WASAPINotificationClient: Ignoring added device, wantedDevices=" << wantedDevices;
 	}
 
 	return S_OK;
@@ -58,11 +63,14 @@ HRESULT STDMETHODCALLTYPE WASAPINotificationClient::OnDeviceAdded(LPCWSTR pwstrD
 
 HRESULT STDMETHODCALLTYPE WASAPINotificationClient::OnDeviceRemoved(LPCWSTR pwstrDeviceId) {
 	const QString device = QString::fromWCharArray(pwstrDeviceId);
-	qDebug() << "WASAPINotificationClient: Device removed=" << device;
+	qInfo() << "WASAPINotificationClient: Device removed=" << device;
 
 	QMutexLocker lock(&listsMutex);
 	if (usedDefaultDevices.contains(device) || usedDevices.contains(device)) {
 		restartAudio();
+	} else {
+		qInfo() << "WASAPINotificationClient: Ignoring removed device, usedDefaultDevices=" << usedDefaultDevices
+				<< "usedDevices=" << usedDevices;
 	}
 	return S_OK;
 }
@@ -70,7 +78,7 @@ HRESULT STDMETHODCALLTYPE WASAPINotificationClient::OnDeviceRemoved(LPCWSTR pwst
 HRESULT STDMETHODCALLTYPE WASAPINotificationClient::OnDeviceStateChanged(LPCWSTR pwstrDeviceId, DWORD dwNewState) {
 	const QString device = QString::fromWCharArray(pwstrDeviceId);
 
-	qDebug() << "WASAPINotificationClient: Device state changed newState=" << dwNewState << "device=" << device;
+	qInfo() << "WASAPINotificationClient: Device state changed newState=" << dwNewState << "device=" << device;
 
 	switch (dwNewState) {
 		case DEVICE_STATE_ACTIVE:
@@ -237,7 +245,9 @@ WASAPINotificationClient::~WASAPINotificationClient() {
 }
 
 void WASAPINotificationClient::restartAudio() {
-	qWarning("WASAPINotificationClient: Triggering audio reset");
+	qWarning() << "WASAPINotificationClient: Triggering audio reset: usedDefaultDevices=" << usedDefaultDevices
+			   << "wantDefaultCount=" << wantDefaultCount.load() << "usedDevices=" << usedDevices
+			   << "wantedDevices=" << wantedDevices;
 	_clearUsedDefaultDeviceList();
 	_clearWantDefaultDeviceCount();
 	_clearUsedDeviceList();
