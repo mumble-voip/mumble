@@ -301,7 +301,8 @@ bool processPlainLink(QString &str, qsizetype &offset) {
 	// The last part of the regex matches percent encoded characters in the url
 	// See also https://stackoverflow.com/a/1547940/3907364
 	static const QRegularExpression s_regex(
-		QLatin1String("([a-zA-Z]+://|[wW][wW][wW]\\.)([A-Za-z0-9-._~:/?#\\[\\]@!$&'()*+,;=]|%[a-fA-F0-9]{2})+"));
+		QLatin1String("([a-zA-Z]+://|[wW][wW][wW]\\.)([\\w\\-._~:/?#\\[\\]@!$&'()*+,;=]|%[a-fA-F0-9]{2})+"),
+		QRegularExpression::UseUnicodePropertiesOption);
 
 	const QRegularExpressionMatch match = regexMatch(s_regex, str, offset);
 	if (match.hasMatch()) {
