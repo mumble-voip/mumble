@@ -62,6 +62,8 @@
 namespace mdb  = ::mumble::db;
 namespace msdb = ::mumble::server::db;
 
+using namespace mumble;
+
 namespace QTest {
 // Provide an overload of toString for JSON objects so that Qt's macros can properly display
 // these objects to report failing tests
@@ -448,12 +450,12 @@ void ServerDatabaseTest::channelTable_general() {
 
 	::msdb::ChannelTable &channelTable = db.getChannelTable();
 
-	QVERIFY(channelTable.getChildrenOf(existingServerID, Mumble::ROOT_CHANNEL_ID).empty());
+	QVERIFY(channelTable.getChildrenOf(existingServerID, ROOT_CHANNEL_ID).empty());
 	QVERIFY(!channelTable.channelExists(existingServerID, 5));
 
 	::msdb::DBChannel rootChannel;
 	rootChannel.serverID   = existingServerID;
-	rootChannel.channelID  = Mumble::ROOT_CHANNEL_ID;
+	rootChannel.channelID  = ROOT_CHANNEL_ID;
 	rootChannel.parentID   = rootChannel.channelID;
 	rootChannel.name       = "Root";
 	rootChannel.inheritACL = false;
@@ -463,14 +465,14 @@ void ServerDatabaseTest::channelTable_general() {
 	channelTable.addChannel(rootChannel);
 
 	QVERIFY(channelTable.channelExists(rootChannel));
-	QVERIFY(channelTable.getChildrenOf(existingServerID, Mumble::ROOT_CHANNEL_ID).empty());
+	QVERIFY(channelTable.getChildrenOf(existingServerID, ROOT_CHANNEL_ID).empty());
 
-	::msdb::DBChannel fetchedData = channelTable.getChannelData(existingServerID, Mumble::ROOT_CHANNEL_ID);
+	::msdb::DBChannel fetchedData = channelTable.getChannelData(existingServerID, ROOT_CHANNEL_ID);
 	QCOMPARE(fetchedData, rootChannel);
 
 	// Referencing a non-existing server ID should throw an exception (as should using an invalid channel ID)
 	QVERIFY_THROWS_EXCEPTION(::mdb::NoDataException,
-							 channelTable.getChannelData(nonExistingServerID, Mumble::ROOT_CHANNEL_ID));
+							 channelTable.getChannelData(nonExistingServerID, ROOT_CHANNEL_ID));
 	QVERIFY_THROWS_EXCEPTION(::mdb::NoDataException, channelTable.getChannelData(existingServerID, 5));
 
 	QCOMPARE(channelTable.getFreeChannelID(existingServerID), static_cast< unsigned int >(1));
@@ -618,7 +620,7 @@ void ServerDatabaseTest::userTable_general() {
 	const unsigned int nonExistingChannelID = 5;
 	::msdb::DBChannel rootChannel;
 	rootChannel.serverID  = existingServerID;
-	rootChannel.channelID = Mumble::ROOT_CHANNEL_ID;
+	rootChannel.channelID = ROOT_CHANNEL_ID;
 	rootChannel.parentID  = rootChannel.channelID;
 	rootChannel.name      = "Root";
 
@@ -708,7 +710,7 @@ void ServerDatabaseTest::userTable_general() {
 
 	// "Clearing" the last channel really means resetting it to the root channel ID
 	table.clearLastChannelID(testUser);
-	QCOMPARE(table.getLastChannelID(testUser), static_cast< unsigned int >(Mumble::ROOT_CHANNEL_ID));
+	QCOMPARE(table.getLastChannelID(testUser), static_cast< unsigned int >(ROOT_CHANNEL_ID));
 
 	table.clearTexture(testUser);
 	QCOMPARE(table.getTexture(testUser), std::vector< std::uint8_t >());
@@ -781,11 +783,11 @@ void ServerDatabaseTest::userTable_general() {
 
 
 	// Test that a user's last channel is reset to the root channel, if the referenced channel gets deleted
-	QVERIFY(channel.channelID != Mumble::ROOT_CHANNEL_ID);
+	QVERIFY(channel.channelID != ROOT_CHANNEL_ID);
 	table.setLastChannelID(testUser, channel.channelID);
 	QCOMPARE(table.getLastChannelID(testUser), channel.channelID);
 	db.getChannelTable().removeChannel(channel);
-	QCOMPARE(table.getLastChannelID(testUser), static_cast< unsigned int >(Mumble::ROOT_CHANNEL_ID));
+	QCOMPARE(table.getLastChannelID(testUser), static_cast< unsigned int >(ROOT_CHANNEL_ID));
 
 
 	// Test that changing a user's last channel automatically updates the last_active stats as well
@@ -793,7 +795,7 @@ void ServerDatabaseTest::userTable_general() {
 	QVERIFY(toSeconds(lastActive) < toSeconds(std::chrono::system_clock::now()));
 	table.setLastActive(testUser, lastActive);
 	QCOMPARE(toSeconds(table.getLastActive(testUser)), toSeconds(lastActive));
-	table.setLastChannelID(testUser, Mumble::ROOT_CHANNEL_ID);
+	table.setLastChannelID(testUser, ROOT_CHANNEL_ID);
 	QVERIFY(toSeconds(table.getLastActive(testUser)) > toSeconds(lastActive));
 
 
@@ -813,7 +815,7 @@ void ServerDatabaseTest::userPropertyTable_general() {
 	::msdb::DBUser user(existingServerID, existingUserID);
 
 	::msdb::DBChannel rootChannel;
-	rootChannel.channelID = Mumble::ROOT_CHANNEL_ID;
+	rootChannel.channelID = ROOT_CHANNEL_ID;
 	rootChannel.parentID  = rootChannel.channelID;
 	rootChannel.serverID  = existingServerID;
 	rootChannel.name      = "Root";
@@ -900,7 +902,7 @@ void ServerDatabaseTest::groupTable_general() {
 	unsigned int nonExistingChannelID = 5;
 
 	::msdb::DBChannel rootChannel;
-	rootChannel.channelID = Mumble::ROOT_CHANNEL_ID;
+	rootChannel.channelID = ROOT_CHANNEL_ID;
 	rootChannel.parentID  = rootChannel.channelID;
 	rootChannel.serverID  = existingServerID;
 	rootChannel.name      = "Root";
@@ -1023,7 +1025,7 @@ void ServerDatabaseTest::groupMemberTable_general() {
 	unsigned int nonExistingGroupID   = 45;
 
 	::msdb::DBChannel rootChannel;
-	rootChannel.channelID = Mumble::ROOT_CHANNEL_ID;
+	rootChannel.channelID = ROOT_CHANNEL_ID;
 	rootChannel.parentID  = rootChannel.channelID;
 	rootChannel.serverID  = existingServerID;
 	rootChannel.name      = "Root";
@@ -1139,7 +1141,7 @@ void ServerDatabaseTest::aclTable_general() {
 	unsigned int nonExistingGroupID   = 45;
 
 	::msdb::DBChannel rootChannel;
-	rootChannel.channelID = Mumble::ROOT_CHANNEL_ID;
+	rootChannel.channelID = ROOT_CHANNEL_ID;
 	rootChannel.parentID  = rootChannel.channelID;
 	rootChannel.serverID  = existingServerID;
 	rootChannel.name      = "Root";
@@ -1274,7 +1276,7 @@ void ServerDatabaseTest::channelLinkTable_general() {
 	unsigned int nonExistingChannelID = 5;
 
 	::msdb::DBChannel rootChannel;
-	rootChannel.channelID = Mumble::ROOT_CHANNEL_ID;
+	rootChannel.channelID = ROOT_CHANNEL_ID;
 	rootChannel.parentID  = rootChannel.channelID;
 	rootChannel.serverID  = existingServerID;
 	rootChannel.name      = "Root";
@@ -1507,7 +1509,7 @@ void ServerDatabaseTest::channelListenerTable_general() {
 	::msdb::DBUser user2(existingServerID, 3);
 
 	::msdb::DBChannel rootChannel;
-	rootChannel.channelID = Mumble::ROOT_CHANNEL_ID;
+	rootChannel.channelID = ROOT_CHANNEL_ID;
 	rootChannel.parentID  = rootChannel.channelID;
 	rootChannel.serverID  = existingServerID;
 	rootChannel.name      = "Root";

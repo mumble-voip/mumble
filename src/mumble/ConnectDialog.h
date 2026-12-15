@@ -271,8 +271,8 @@ protected:
 	bool bIPv4;
 	bool bIPv6;
 	int iPingIndex;
-	Mumble::Protocol::UDPPingEncoder< Mumble::Protocol::Role::Client > m_udpPingEncoder;
-	Mumble::Protocol::UDPDecoder< Mumble::Protocol::Role::Client > m_udpDecoder;
+	mumble::Protocol::UDPPingEncoder< mumble::Protocol::Role::Client > m_udpPingEncoder;
+	mumble::Protocol::UDPDecoder< mumble::Protocol::Role::Client > m_udpDecoder;
 
 	bool bLastFound;
 
@@ -295,7 +295,7 @@ protected:
 
 	void sendPing(const QHostAddress &, unsigned short port, Version::full_t protocolVersion);
 	bool writePing(const QHostAddress &host, unsigned short port, Version::full_t protocolVersion,
-				   const Mumble::Protocol::PingData &pingData);
+				   const mumble::Protocol::PingData &pingData);
 
 	void initList();
 	void fillList();

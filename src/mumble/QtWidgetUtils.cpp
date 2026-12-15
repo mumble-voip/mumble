@@ -13,7 +13,7 @@
 
 #include <cstdint>
 
-namespace Mumble {
+namespace mumble {
 namespace QtUtils {
 	QScreen *screenAt(QPoint point) { return QGuiApplication::screenAt(point); }
 
@@ -39,4 +39,4 @@ namespace QtUtils {
 	}
 
 } // namespace QtUtils
-} // namespace Mumble
+} // namespace mumble

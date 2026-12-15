@@ -71,6 +71,8 @@
 namespace mdb  = ::mumble::db;
 namespace msdb = ::mumble::server::db;
 
+using namespace mumble;
+
 DBWrapper::DBWrapper(const ::mdb::ConnectionParameter &connectionParams)
 	: m_serverDB(connectionParams.applicability()) {
 	// Immediately initialize the database connection
@@ -155,12 +157,12 @@ unsigned int DBWrapper::addServer() {
 	// Ensure that the root channel exists
 	::msdb::DBChannel rootChannel;
 	rootChannel.serverID  = serverID;
-	rootChannel.channelID = Mumble::ROOT_CHANNEL_ID;
+	rootChannel.channelID = ROOT_CHANNEL_ID;
 	rootChannel.name      = "Root";
 	createChannel(rootChannel);
 
 	// Ensure that a SuperUser entry exists
-	::msdb::DBUser superUser(serverID, Mumble::SUPERUSER_ID);
+	::msdb::DBUser superUser(serverID, SUPERUSER_ID);
 	m_serverDB.getUserTable().addUser(superUser, "SuperUser");
 
 	// Generate a new, default password for the SuperUser
@@ -187,7 +189,7 @@ unsigned int DBWrapper::addServer() {
 	acl.serverID              = serverID;
 	acl.applyInCurrentChannel = true;
 	acl.applyInSubChannels    = true;
-	acl.channelID             = Mumble::ROOT_CHANNEL_ID;
+	acl.channelID             = ROOT_CHANNEL_ID;
 	acl.priority              = 1;
 
 	// Add ACL granting "Write" privilege to server admin
@@ -273,7 +275,7 @@ void DBWrapper::storePBKDF2IterationCount(unsigned int count) {
 void DBWrapper::setSuperUserPassword(unsigned int serverID, const std::string &password) {
 	assertValidID(serverID);
 
-	storeRegisteredUserPassword(serverID, Mumble::SUPERUSER_ID, password);
+	storeRegisteredUserPassword(serverID, SUPERUSER_ID, password);
 }
 
 void DBWrapper::disableSuperUser(unsigned int serverID) {
@@ -281,7 +283,7 @@ void DBWrapper::disableSuperUser(unsigned int serverID) {
 
 	assertValidID(serverID);
 
-	const ::msdb::DBUser superUser(serverID, Mumble::SUPERUSER_ID);
+	const ::msdb::DBUser superUser(serverID, SUPERUSER_ID);
 
 	m_serverDB.getUserTable().clearPassword(superUser);
 
@@ -403,9 +405,9 @@ void readChildren(::msdb::ServerDatabase &db, Channel *parent, Server &server) {
 void DBWrapper::initializeChannels(Server &server) {
 	WRAPPER_BEGIN
 
-	::msdb::DBChannel root = m_serverDB.getChannelTable().getChannelData(server.iServerNum, Mumble::ROOT_CHANNEL_ID);
+	::msdb::DBChannel root = m_serverDB.getChannelTable().getChannelData(server.iServerNum, ROOT_CHANNEL_ID);
 
-	Channel *rootChannel     = new Channel(Mumble::ROOT_CHANNEL_ID, QString::fromStdString(root.name), &server);
+	Channel *rootChannel     = new Channel(ROOT_CHANNEL_ID, QString::fromStdString(root.name), &server);
 	rootChannel->bInheritACL = root.inheritACL;
 
 	server.qhChannels.insert(rootChannel->iId, rootChannel);
@@ -1137,7 +1139,7 @@ unsigned int DBWrapper::registerUser(unsigned int serverID, const ServerUserInfo
 
 	::msdb::DBUserData data;
 	data.name          = userInfo.qsName.toStdString();
-	data.lastChannelID = userInfo.cChannel ? userInfo.cChannel->iId : Mumble::ROOT_CHANNEL_ID;
+	data.lastChannelID = userInfo.cChannel ? userInfo.cChannel->iId : ROOT_CHANNEL_ID;
 	if (!userInfo.qbaTexture.isEmpty()) {
 		data.texture.resize(static_cast< std::size_t >(userInfo.qbaTexture.size()));
 
@@ -1416,7 +1418,7 @@ unsigned int DBWrapper::getLastChannelID(unsigned int serverID, unsigned int use
 	assert(inactiveSeconds >= 0);
 
 	return maxRememberDuration >= static_cast< unsigned long >(inactiveSeconds) ? userData.lastChannelID
-																				: Mumble::ROOT_CHANNEL_ID;
+																				: ROOT_CHANNEL_ID;
 
 	WRAPPER_END
 }

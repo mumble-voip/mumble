@@ -11,7 +11,7 @@
 
 #include <filesystem>
 
-namespace Mumble {
+namespace mumble {
 namespace QtUtils {
 	void deleteQObject(QObject *object) { object->deleteLater(); }
 
@@ -106,4 +106,4 @@ namespace QtUtils {
 	}
 
 } // namespace QtUtils
-} // namespace Mumble
+} // namespace mumble

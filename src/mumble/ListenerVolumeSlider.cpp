@@ -9,6 +9,8 @@
 #include "ServerHandler.h"
 #include "Global.h"
 
+using namespace mumble;
+
 ListenerVolumeSlider::ListenerVolumeSlider(QWidget *parent) : VolumeSliderWidgetAction(parent), m_currentSendDelay(0) {
 	connect(&m_sendTimer, &QTimer::timeout, this, &ListenerVolumeSlider::sendToServer);
 	connect(&m_resetTimer, &QTimer::timeout, this, [this]() { m_currentSendDelay = 0; });
@@ -42,7 +44,7 @@ void ListenerVolumeSlider::on_VolumeSlider_changeCompleted() {
 	VolumeAdjustment adjustment = VolumeAdjustment::fromDBAdjustment(m_volumeSlider->value());
 	updateLabelValue();
 
-	if (handler->m_version >= Mumble::Protocol::PROTOBUF_INTRODUCTION_VERSION) {
+	if (handler->m_version >= Protocol::PROTOBUF_INTRODUCTION_VERSION) {
 		// With the new audio protocol, volume adjustments for listeners are handled on the server and thus we want
 		// to avoid spamming updates to the adjustments, which is why we only update them with a delay.
 

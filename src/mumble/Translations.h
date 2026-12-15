@@ -12,7 +12,7 @@ class QApplication;
 class QLocale;
 class QTranslator;
 
-namespace Mumble {
+namespace mumble {
 namespace Translations {
 
 	/**
@@ -43,6 +43,6 @@ namespace Translations {
 	LifetimeGuard installTranslators(const QLocale &locale, QApplication &app, const QStringList &extraDirectories);
 
 } // namespace Translations
-} // namespace Mumble
+} // namespace mumble
 
 #endif // MUMBLE_MUMBLE_TRANSLATIONS_H_

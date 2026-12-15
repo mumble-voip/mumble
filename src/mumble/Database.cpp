@@ -18,6 +18,8 @@
 #include <QtSql/QSqlQuery>
 #include <QtWidgets/QMessageBox>
 
+using namespace mumble;
+
 static void logSQLError(const QSqlQuery &query) {
 	const QSqlError error(query.lastQuery());
 	qWarning() << "SQL Query failed" << query.lastQuery();
@@ -158,7 +160,7 @@ Database::Database(const QString &dbname) {
 
 	execQueryAndLogFailure(query, QLatin1String("CREATE TABLE IF NOT EXISTS `servers` (`id` INTEGER PRIMARY KEY "
 												"AUTOINCREMENT, `name` TEXT, `hostname` TEXT, `port` INTEGER DEFAULT ")
-									  + QString::number(Mumble::DEFAULT_PORT)
+									  + QString::number(DEFAULT_PORT)
 									  + QLatin1String(", `username` TEXT, `password` TEXT)"));
 
 	query.exec(QLatin1String(

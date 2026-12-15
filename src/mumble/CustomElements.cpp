@@ -20,6 +20,8 @@
 #include <QtGui/QKeyEvent>
 #include <QtWidgets/QScrollBar>
 
+using namespace mumble;
+
 LogTextBrowser::LogTextBrowser(QWidget *p) : QTextBrowser(p) {
 }
 
@@ -167,7 +169,7 @@ void ChatbarTextEdit::applyPlaceholder() {
 	setWordWrapMode(QTextOption::NoWrap);
 	setHtml(qsDefaultText);
 
-	Mumble::QtUtils::elideText(*document(), static_cast< uint32_t >(size().width()));
+	QtUtils::elideText(*document(), static_cast< uint32_t >(size().width()));
 
 	bDefaultVisible = true;
 }

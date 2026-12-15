@@ -20,6 +20,8 @@
 
 #include <cmath>
 
+using namespace mumble;
+
 AudioWizard::AudioWizard(QWidget *p) : QWizard(p) {
 	bInit                        = true;
 	bLastActive                  = false;
@@ -30,15 +32,15 @@ AudioWizard::AudioWizard(QWidget *p) : QWizard(p) {
 
 	setupUi(this);
 
-	Mumble::Accessibility::fixWizardButtonLabels(this);
+	Accessibility::fixWizardButtonLabels(this);
 
-	Mumble::Accessibility::setDescriptionFromLabel(qgbInput, qliInputText);
-	Mumble::Accessibility::setDescriptionFromLabel(qgbOutput, qliOutputText);
+	Accessibility::setDescriptionFromLabel(qgbInput, qliInputText);
+	Accessibility::setDescriptionFromLabel(qgbOutput, qliOutputText);
 
-	Mumble::Accessibility::setDescriptionFromLabel(qrbQualityLow, qlQualityLow);
-	Mumble::Accessibility::setDescriptionFromLabel(qrbQualityBalanced, qlQualityBalanced);
-	Mumble::Accessibility::setDescriptionFromLabel(qrbQualityUltra, qlQualityUltra);
-	Mumble::Accessibility::setDescriptionFromLabel(qrbQualityCustom, qlQualityCustom);
+	Accessibility::setDescriptionFromLabel(qrbQualityLow, qlQualityLow);
+	Accessibility::setDescriptionFromLabel(qrbQualityBalanced, qlQualityBalanced);
+	Accessibility::setDescriptionFromLabel(qrbQualityUltra, qlQualityUltra);
+	Accessibility::setDescriptionFromLabel(qrbQualityCustom, qlQualityCustom);
 
 	// Done
 	qcbUsage->setChecked(Global::get().s.bUsage);
@@ -293,13 +295,13 @@ void AudioWizard::on_qsOutputDelay_valueChanged(int v) {
 	Global::get().s.iOutputDelay = v;
 	restartAudio(true);
 
-	Mumble::Accessibility::setSliderSemanticValue(qsOutputDelay, QString("%1 %2").arg(v * 10).arg("milliseconds"));
+	Accessibility::setSliderSemanticValue(qsOutputDelay, QString("%1 %2").arg(v * 10).arg("milliseconds"));
 }
 
 void AudioWizard::on_qsMaxAmp_valueChanged(int v) {
 	Global::get().s.iMinLoudness = qMin(v, 30000);
 
-	Mumble::Accessibility::setSliderSemanticValue(qsMaxAmp, Mumble::Accessibility::SliderMode::READ_PERCENT, "%");
+	Accessibility::setSliderSemanticValue(qsMaxAmp, Accessibility::SliderMode::READ_PERCENT, "%");
 }
 
 void AudioWizard::showPage(int pageid) {
@@ -349,7 +351,7 @@ void AudioWizard::showPage(int pageid) {
 
 	setFocus(Qt::ActiveWindowFocusReason);
 
-	QWidget *selectedWidget = Mumble::Accessibility::getFirstFocusableChild(currentPage());
+	QWidget *selectedWidget = Accessibility::getFirstFocusableChild(currentPage());
 
 	if (selectedWidget) {
 		m_overrideFilter->focusTarget = selectedWidget;
@@ -598,7 +600,7 @@ void AudioWizard::on_qsVAD_valueChanged(int v) {
 		Global::get().s.fVADmin = Global::get().s.fVADmax * 0.9f;
 	}
 
-	Mumble::Accessibility::setSliderSemanticValue(qsVAD, QString("%2 - %3")
+	Accessibility::setSliderSemanticValue(qsVAD, QString("%2 - %3")
 															 .arg(QString::number(Global::get().s.fVADmin, 'f', 2))
 															 .arg(QString::number(Global::get().s.fVADmax, 'f', 2)));
 }
