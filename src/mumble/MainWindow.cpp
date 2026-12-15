@@ -663,6 +663,17 @@ bool MainWindow::nativeEvent(const QByteArray &, void *message, qintptr *) {
 	if (msg->message == WM_DEVICECHANGE && msg->wParam == DBT_DEVNODES_CHANGED)
 		uiNewHardware++;
 
+	if (msg->message == WM_POWERBROADCAST) {
+		switch (msg->wParam) {
+			case PBT_APMSUSPEND:
+				qWarning("MainWindow: System is suspending");
+				break;
+			case PBT_APMRESUMEAUTOMATIC:
+				qWarning("MainWindow: System resumed from suspend");
+				break;
+		}
+	}
+
 	return false;
 }
 #endif

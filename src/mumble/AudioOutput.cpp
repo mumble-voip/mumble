@@ -11,6 +11,7 @@
 #include "Channel.h"
 #include "ChannelListenerManager.h"
 #include "Log.h"
+#include "LogThrottle.h"
 #include "PluginManager.h"
 #include "ServerHandler.h"
 #include "Timer.h"
@@ -29,6 +30,18 @@
 // for AudioOutputRegistrar() might be called before they are initialized, as the constructor
 // is called from global initialization.
 // Hence, we allocate upon first call.
+
+namespace {
+/// Logs that received audio is discarded because the output is not running. Called for every received
+/// packet, so only the first drop and then every 500th are logged.
+void logDroppedAudio(const char *reason) {
+	static LogThrottle s_droppedPackets(500);
+	if (s_droppedPackets.count()) {
+		qWarning("AudioOutput: Dropping received audio (%s), %u packets dropped so far", reason,
+				 s_droppedPackets.occurrences());
+	}
+}
+} // namespace
 
 QMap< QString, AudioOutputRegistrar * > *AudioOutputRegistrar::qmNew;
 QString AudioOutputRegistrar::current = QString();
@@ -171,6 +184,7 @@ const float *AudioOutput::getSpeakerPos(unsigned int &speakers) {
 
 void AudioOutput::addFrameToBuffer(ClientUser *sender, const Mumble::Protocol::AudioData &audioData) {
 	if (iChannels == 0) {
+		logDroppedAudio("mixer not initialized");
 		return;
 	}
 
@@ -198,6 +212,7 @@ void AudioOutput::addFrameToBuffer(ClientUser *sender, const Mumble::Protocol::A
 		}
 
 		if (!iMixerFreq) {
+			logDroppedAudio("output thread stopped before initializing");
 			return;
 		}
 
