@@ -40,6 +40,7 @@
 #include "NetworkConfig.h"
 #include "PluginInstaller.h"
 #include "PluginManager.h"
+#include "QtUtils.h"
 #include "QtWidgetUtils.h"
 #include "SSL.h"
 #include "SocketRPC.h"
@@ -63,6 +64,7 @@
 #include <QtWidgets/QTextBrowser>
 
 #include <algorithm>
+#include <exception>
 #include <iostream>
 #include <map>
 #include <memory>
@@ -110,8 +112,14 @@ void initLog(QTextBrowser *textBox = nullptr) {
 	static constexpr std::size_t maxFiles = 3;
 
 #ifndef Q_OS_MACOS
-	const auto filePath = Global::get().qdBasePath.filePath(QLatin1String("Console.txt")).toStdString();
-	log::addSink(std::make_shared< FileSink >(filePath, maxSize, maxFiles));
+	try {
+		// spdlog expects the file name in the native narrow encoding, which isn't UTF-8 on Windows.
+		const std::string filePath =
+			Mumble::QtUtils::qstring_to_path(Global::get().qdBasePath.filePath(QLatin1String("Console.txt"))).string();
+		log::addSink(std::make_shared< FileSink >(filePath, maxSize, maxFiles));
+	} catch (const std::exception &e) {
+		log::warn("Failed to set up file log: {}", e.what());
+	}
 #else
 	std::string filePath = "/Library/Logs/Mumble.log";
 	if (const char *homePath = std::getenv("HOME")) {
