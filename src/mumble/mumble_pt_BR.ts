@@ -1243,6 +1243,18 @@ Este valor permite especificar o número máximo de usuários que são permitido
         <source>&lt;b&gt;This shows peak outgoing bandwidth used.&lt;/b&gt;&lt;br /&gt;This shows the peak amount of bandwidth sent out from your machine. Audio bitrate is the maximum bitrate for the audio data alone. Position is the bitrate used for positional information. Overhead is our framing and the IP packet headers (IP and UDP is 75% of this overhead).</source>
         <translation>&lt;b&gt;Esta opção permite exibir a largura de banda máxima que é utilizada na saída.&lt;/b&gt;&lt;br /&gt;Permite exibir também a quantidade máxima da largura de banda que é enviada a partir da sua máquina. A taxa de bits do áudio refere-se à taxa máxima de bits apenas para os dados do áudio. A posição corresponde à taxa de bits que é utilizada para as informações de posicionamento. A sobrecarga refere-se a nossa estruturação e aos cabeçalhos dos pacotes de IP (onde o IP e o UDP representam 75% desta sobrecarga).</translation>
     </message>
+    <message>
+        <source>Automatically connect Mumble&apos;s JACK ports</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;This automatically connects Mumble&apos;s JACK ports to the system&apos;s playback and capture ports.&lt;/b&gt;&lt;br /&gt;Disable this if you manage the connections yourself, e.g. with a session manager. This setting applies to both input and output.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto-connect JACK ports</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>AudioInputDialog</name>
@@ -1658,6 +1670,18 @@ Este valor permite especificar o número máximo de usuários que são permitido
     <message>
         <source>Attenuate listeners by...</source>
         <translation>Atenuar os ouvintes por meio de...</translation>
+    </message>
+    <message>
+        <source>Automatically connect Mumble&apos;s JACK ports</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;This automatically connects Mumble&apos;s JACK ports to the system&apos;s playback and capture ports.&lt;/b&gt;&lt;br /&gt;Disable this if you manage the connections yourself, e.g. with a session manager. This setting applies to both input and output.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto-connect JACK ports</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
