@@ -1308,7 +1308,7 @@ This value allows you to set the maximum number of users allowed in the channel.
     </message>
     <message>
         <source>%1 kbit/s</source>
-        <translation type="unfinished">%1 千比特/秒</translation>
+        <translation>%1 千比特/秒</translation>
     </message>
     <message>
         <source>kilobits per second</source>
