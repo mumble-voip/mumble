@@ -1073,7 +1073,7 @@ Cette valeur vous permet de définir un nombre maximum d&apos;utilisateurs autor
     </message>
     <message>
         <source>Mute cue</source>
-        <translation>Indiquer si muet</translation>
+        <translation>Jouer un son si vous êtes muet</translation>
     </message>
     <message>
         <source>Br&amp;owse...</source>
@@ -1308,7 +1308,7 @@ Cette valeur vous permet de définir un nombre maximum d&apos;utilisateurs autor
     </message>
     <message>
         <source>%1 kbit/s</source>
-        <translation type="unfinished">%1 kbits/s</translation>
+        <translation>%1 kbits/s</translation>
     </message>
     <message>
         <source>kilobits per second</source>
@@ -5724,7 +5724,7 @@ Le paramètre ne s&apos;applique qu&apos;aux nouveaux messages, ceux déjà affi
     </message>
     <message>
         <source>Open the server connection dialog</source>
-        <translation>Ouvrir la fenêtre de connexion du serveur</translation>
+        <translation>Ouvrir la fenêtre de connexion au serveur</translation>
     </message>
     <message>
         <source>&amp;Disconnect</source>
@@ -5740,11 +5740,11 @@ Le paramètre ne s&apos;applique qu&apos;aux nouveaux messages, ceux déjà affi
     </message>
     <message>
         <source>Show information about the server connection</source>
-        <translation>Afficher des informations sur la connexion avec le serveur</translation>
+        <translation>Afficher les informations sur la connexion au serveur</translation>
     </message>
     <message>
         <source>This will show extended information about the connection to the server.</source>
-        <translation>Ceci affiche des informations supplémentaires sur la connexion avec le serveur.</translation>
+        <translation>Ceci affiche des informations supplémentaires sur la connexion au serveur.</translation>
     </message>
     <message>
         <source>&amp;Mute</source>
