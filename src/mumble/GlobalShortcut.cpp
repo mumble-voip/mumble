@@ -29,6 +29,8 @@
 #include <cassert>
 #include <chrono>
 
+using namespace mumble;
+
 const QString GlobalShortcutConfig::name = QLatin1String("GlobalShortcutConfig");
 
 /**
@@ -272,7 +274,7 @@ ShortcutTargetDialog::ShortcutTargetDialog(const ShortcutTarget &st, QWidget *pw
 
 	// And if we are connected add the channels on the current server
 	if (Global::get().uiSession) {
-		Channel *c             = Channel::get(Mumble::ROOT_CHANNEL_ID);
+		Channel *c             = Channel::get(ROOT_CHANNEL_ID);
 		QTreeWidgetItem *sroot = new QTreeWidgetItem(qtwChannels, QStringList(c->qsName));
 		qmTree.insert(0, sroot);
 		iterateChannelChildren(sroot, c, qmTree);

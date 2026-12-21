@@ -28,6 +28,7 @@
 #include <QMainWindow>
 #include <QWidget>
 
+using namespace mumble;
 
 class OverlayWidget : public QWidget {
 	Q_OBJECT
@@ -100,7 +101,7 @@ void OverlayWidget::paintEvent(QPaintEvent *) {
 		connect(qlsSocket, SIGNAL(readyRead()), this, SLOT(readyRead()));
 		connect(qlsSocket, SIGNAL(errorOccurred(QLocalSocket::LocalSocketError)), this,
 				SLOT(error(QLocalSocket::LocalSocketError)));
-		const QString pipepath = QString::fromStdString(Mumble::getOverlayPipePath().string());
+		const QString pipepath = QString::fromStdString(getOverlayPipePath().string());
 		qWarning() << "connectToServer(" << pipepath << ")";
 		qlsSocket->connectToServer(pipepath);
 	}

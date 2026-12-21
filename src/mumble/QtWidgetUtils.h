@@ -13,7 +13,7 @@
 class QScreen;
 class QTextDocument;
 
-namespace Mumble {
+namespace mumble {
 namespace QtUtils {
 
 	/**
@@ -29,6 +29,6 @@ namespace QtUtils {
 	void elideText(QTextDocument &doc, uint32_t width);
 
 } // namespace QtUtils
-} // namespace Mumble
+} // namespace mumble
 
 #endif // MUMBLE_MUMBLE_QTWIDGETUTILS_H_

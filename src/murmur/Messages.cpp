@@ -95,6 +95,8 @@
 		sendMessage(uSource, mppd);                                               \
 	}
 
+using namespace mumble;
+
 /// A helper class for managing temporary access tokens.
 /// It will add the tokens in the comstructor and remove them again in the destructor effectively
 /// turning the tokens into a scope-based property.
@@ -2271,7 +2273,7 @@ void Server::msgUserList(ServerUser *uSource, MumbleProto::UserList &msg) {
 		std::vector< UserInfo > users = getAllRegisteredUserProperties();
 		for (const UserInfo &info : users) {
 			// Skip the SuperUser
-			if (info.user_id > 0 && static_cast< unsigned int >(info.user_id) != Mumble::SUPERUSER_ID) {
+			if (info.user_id > 0 && static_cast< unsigned int >(info.user_id) != SUPERUSER_ID) {
 				::MumbleProto::UserList_User *user = msg.add_users();
 				user->set_user_id(static_cast< unsigned int >(info.user_id));
 				user->set_name(u8(info.name));
@@ -2585,12 +2587,12 @@ void Server::msgPluginDataTransmission(ServerUser *uSource, MumbleProto::PluginD
 		return;
 	}
 
-	if (msg.data().size() > Mumble::Plugins::PluginMessage::MAX_DATA_LENGTH) {
+	if (msg.data().size() > Plugins::PluginMessage::MAX_DATA_LENGTH) {
 		qWarning("Dropping plugin message sent from \"%s\" (%u) - data too large", qUtf8Printable(uSource->qsName),
 				 uSource->uiSession);
 		return;
 	}
-	if (msg.dataid().size() > Mumble::Plugins::PluginMessage::MAX_DATA_ID_LENGTH) {
+	if (msg.dataid().size() > Plugins::PluginMessage::MAX_DATA_ID_LENGTH) {
 		qWarning("Dropping plugin message sent from \"%s\" (%u) - data ID too long", qUtf8Printable(uSource->qsName),
 				 uSource->uiSession);
 		return;

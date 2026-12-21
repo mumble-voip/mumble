@@ -49,10 +49,10 @@ class VoiceRecorder;
 
 class ServerHandlerMessageEvent : public QEvent {
 public:
-	Mumble::Protocol::TCPMessageType type;
+	mumble::Protocol::TCPMessageType type;
 	QByteArray qbaMsg;
 	bool bFlush;
-	ServerHandlerMessageEvent(const QByteArray &msg, Mumble::Protocol::TCPMessageType type, bool flush = false);
+	ServerHandlerMessageEvent(const QByteArray &msg, mumble::Protocol::TCPMessageType type, bool flush = false);
 };
 
 enum class ServerHandlerState {
@@ -94,9 +94,9 @@ protected:
 	bool bUdp;
 	bool bStrong;
 	int connectionID;
-	Mumble::Protocol::UDPPingEncoder< Mumble::Protocol::Role::Client > m_udpPingEncoder;
-	Mumble::Protocol::UDPDecoder< Mumble::Protocol::Role::Client > m_udpDecoder;
-	Mumble::Protocol::UDPDecoder< Mumble::Protocol::Role::Client > m_tcpTunnelDecoder;
+	mumble::Protocol::UDPPingEncoder< mumble::Protocol::Role::Client > m_udpPingEncoder;
+	mumble::Protocol::UDPDecoder< mumble::Protocol::Role::Client > m_udpDecoder;
+	mumble::Protocol::UDPDecoder< mumble::Protocol::Role::Client > m_tcpTunnelDecoder;
 
 	/// Flag indicating whether the server we are currently connected to has
 	/// finished synchronizing already.
@@ -111,7 +111,7 @@ protected:
 	HostAddress qhaLocal;
 	QUdpSocket *qusUdp;
 
-	void handleVoicePacket(const Mumble::Protocol::AudioData &audioData);
+	void handleVoicePacket(const mumble::Protocol::AudioData &audioData);
 
 public:
 	Timer tTimestamp;
@@ -156,7 +156,7 @@ public:
 
 	void setProtocolVersion(Version::full_t version);
 
-	void sendProtoMessage(const ::google::protobuf::Message &msg, Mumble::Protocol::TCPMessageType type);
+	void sendProtoMessage(const ::google::protobuf::Message &msg, mumble::Protocol::TCPMessageType type);
 	void sendMessage(const unsigned char *data, int len, bool force = false);
 
 	/// @returns Whether this handler is currently connected to a server.
@@ -170,7 +170,7 @@ public:
 	void setServerSynchronized(bool synchronized);
 
 #define PROCESS_MUMBLE_TCP_MESSAGE(name, value) \
-	void sendMessage(const MumbleProto::name &msg) { sendProtoMessage(msg, Mumble::Protocol::TCPMessageType::name); }
+	void sendMessage(const MumbleProto::name &msg) { sendProtoMessage(msg, mumble::Protocol::TCPMessageType::name); }
 	MUMBLE_ALL_TCP_MESSAGES
 #undef PROCESS_MUMBLE_TCP_MESSAGE
 
@@ -218,7 +218,7 @@ signals:
 	void pingRequested();
 	void abortRequested();
 protected slots:
-	void message(Mumble::Protocol::TCPMessageType type, const QByteArray &);
+	void message(mumble::Protocol::TCPMessageType type, const QByteArray &);
 	void serverConnectionConnected();
 	void serverConnectionTimeoutOnConnect();
 	void serverConnectionStateChanged(QAbstractSocket::SocketState);

@@ -30,6 +30,8 @@
 #include <QtWidgets/QToolTip>
 #include <QtWidgets/QWhatsThis>
 
+using namespace mumble;
+
 QHash< const Channel *, ModelItem * > ModelItem::c_qhChannels;
 QHash< const ClientUser *, ModelItem * > ModelItem::c_qhUsers;
 QHash< const ClientUser *, QList< ModelItem * > > ModelItem::s_userProxies;
@@ -267,7 +269,7 @@ UserModel::UserModel(QObject *p) : QAbstractItemModel(p) {
 	iChannelDescription = -1;
 	bClicked            = false;
 
-	miRoot = new ModelItem(Channel::get(Mumble::ROOT_CHANNEL_ID));
+	miRoot = new ModelItem(Channel::get(ROOT_CHANNEL_ID));
 }
 
 UserModel::~UserModel() {
@@ -520,12 +522,12 @@ QVariant UserModel::data(const QModelIndex &idx, int role) const {
 				if (item->isListener) {
 					return tr("Channel Listener");
 				}
-				return Mumble::Accessibility::userToText(p);
+				return Accessibility::userToText(p);
 			case Qt::AccessibleDescriptionRole:
 				if (item->isListener) {
-					return tr("This channel listener belongs to %1").arg(Mumble::Accessibility::userToText(p));
+					return tr("This channel listener belongs to %1").arg(Accessibility::userToText(p));
 				}
-				return Mumble::Accessibility::userToDescription(p);
+				return Accessibility::userToDescription(p);
 			default:
 				break;
 		}
@@ -595,9 +597,9 @@ QVariant UserModel::data(const QModelIndex &idx, int role) const {
 				}
 				break;
 			case Qt::AccessibleTextRole:
-				return Mumble::Accessibility::channelToText(c);
+				return Accessibility::channelToText(c);
 			case Qt::AccessibleDescriptionRole:
-				return Mumble::Accessibility::channelToDescription(c);
+				return Accessibility::channelToDescription(c);
 			default:
 				break;
 		}
@@ -1059,7 +1061,7 @@ ClientUser *UserModel::addUser(unsigned int id, const QString &name) {
 	connect(p, &ClientUser::localVolumeAdjustmentsChanged, this, &UserModel::userStateChanged);
 	connect(p, &ClientUser::localNicknameChanged, this, &UserModel::userStateChanged);
 
-	Channel *c       = Channel::get(Mumble::ROOT_CHANNEL_ID);
+	Channel *c       = Channel::get(ROOT_CHANNEL_ID);
 	ModelItem *citem = ModelItem::c_qhChannels.value(c);
 
 	item->parent = citem;
@@ -1802,7 +1804,7 @@ bool UserModel::dropMimeData(const QMimeData *md, Qt::DropAction, int row, int c
 
 	Channel *c;
 	if (!p.isValid()) {
-		c = Channel::get(Mumble::ROOT_CHANNEL_ID);
+		c = Channel::get(ROOT_CHANNEL_ID);
 	} else {
 		c = getChannel(p);
 	}

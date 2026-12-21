@@ -187,15 +187,15 @@ public:
 	ChannelListenerManager m_channelListenerManager;
 
 
-	Mumble::Protocol::UDPDecoder< Mumble::Protocol::Role::Server > m_udpDecoder;
-	Mumble::Protocol::UDPDecoder< Mumble::Protocol::Role::Server > m_tcpTunnelDecoder;
-	Mumble::Protocol::UDPPingEncoder< Mumble::Protocol::Role::Server > m_udpPingEncoder;
-	Mumble::Protocol::UDPAudioEncoder< Mumble::Protocol::Role::Server > m_udpAudioEncoder;
-	Mumble::Protocol::UDPAudioEncoder< Mumble::Protocol::Role::Server > m_tcpAudioEncoder;
+	mumble::Protocol::UDPDecoder< mumble::Protocol::Role::Server > m_udpDecoder;
+	mumble::Protocol::UDPDecoder< mumble::Protocol::Role::Server > m_tcpTunnelDecoder;
+	mumble::Protocol::UDPPingEncoder< mumble::Protocol::Role::Server > m_udpPingEncoder;
+	mumble::Protocol::UDPAudioEncoder< mumble::Protocol::Role::Server > m_udpAudioEncoder;
+	mumble::Protocol::UDPAudioEncoder< mumble::Protocol::Role::Server > m_tcpAudioEncoder;
 
-	std::span< const Mumble::Protocol::byte >
-		handlePing(const Mumble::Protocol::UDPDecoder< Mumble::Protocol::Role::Server > &decoder,
-				   Mumble::Protocol::UDPPingEncoder< Mumble::Protocol::Role::Server > &encoder, bool expectExtended);
+	std::span< const mumble::Protocol::byte >
+		handlePing(const mumble::Protocol::UDPDecoder< mumble::Protocol::Role::Server > &decoder,
+				   mumble::Protocol::UDPPingEncoder< mumble::Protocol::Role::Server > &encoder, bool expectExtended);
 
 	void readParams();
 
@@ -242,7 +242,7 @@ public slots:
 	void newClient();
 	void connectionClosed(QAbstractSocket::SocketError, const QString &);
 	void sslError(const QList< QSslError > &);
-	void message(Mumble::Protocol::TCPMessageType, const QByteArray &, ServerUser *cCon = nullptr);
+	void message(mumble::Protocol::TCPMessageType, const QByteArray &, ServerUser *cCon = nullptr);
 	void checkTimeout();
 	void checkHandshakeTimeout();
 	void tcpTransmitData(QByteArray, unsigned int);
@@ -332,15 +332,15 @@ public:
 	ChanACL::ACLCache acCache;
 
 	QHash< int, QString > qhUserNameCache;
-	QHash< Mumble::QtUtils::CaseInsensitiveQString, int > qhUserIDCache;
+	QHash< mumble::QtUtils::CaseInsensitiveQString, int > qhUserIDCache;
 
 	std::vector< Ban > m_bans;
 
 	DBWrapper m_dbWrapper;
 
 	void addListener(QHash< ServerUser *, VolumeAdjustment > &listeners, ServerUser &user, const Channel &channel);
-	void processMsg(ServerUser *u, Mumble::Protocol::AudioData audioData, AudioReceiverBuffer &buffer,
-					Mumble::Protocol::UDPAudioEncoder< Mumble::Protocol::Role::Server > &encoder);
+	void processMsg(ServerUser *u, mumble::Protocol::AudioData audioData, AudioReceiverBuffer &buffer,
+					mumble::Protocol::UDPAudioEncoder< mumble::Protocol::Role::Server > &encoder);
 	void sendMessage(ServerUser &u, const unsigned char *data, int len, QByteArray &cache, bool force = false);
 	void run();
 
@@ -358,9 +358,9 @@ public:
 	void clearACLCache(User *p = nullptr);
 	void clearWhisperTargetCache();
 
-	void sendProtoAll(const ::google::protobuf::Message &msg, Mumble::Protocol::TCPMessageType type,
+	void sendProtoAll(const ::google::protobuf::Message &msg, mumble::Protocol::TCPMessageType type,
 					  Version::full_t version, Version::CompareMode mode);
-	void sendProtoExcept(ServerUser *, const ::google::protobuf::Message &msg, Mumble::Protocol::TCPMessageType type,
+	void sendProtoExcept(ServerUser *, const ::google::protobuf::Message &msg, mumble::Protocol::TCPMessageType type,
 						 Version::full_t version, Version::CompareMode mode);
 
 	// sendAll sends a protobuf message to all users on the server whose version is either bigger than v or
@@ -368,14 +368,14 @@ public:
 #define PROCESS_MUMBLE_TCP_MESSAGE(name, value)                                                        \
 	void sendAll(const MumbleProto::name &msg, Version::full_t v = Version::UNKNOWN,                   \
 				 Version::CompareMode mode = Version::CompareMode::AtLeast) {                          \
-		sendProtoAll(msg, Mumble::Protocol::TCPMessageType::name, v, mode);                            \
+		sendProtoAll(msg, mumble::Protocol::TCPMessageType::name, v, mode);                            \
 	}                                                                                                  \
 	void sendExcept(ServerUser *u, const MumbleProto::name &msg, Version::full_t v = Version::UNKNOWN, \
 					Version::CompareMode mode = Version::CompareMode::AtLeast) {                       \
-		sendProtoExcept(u, msg, Mumble::Protocol::TCPMessageType::name, v, mode);                      \
+		sendProtoExcept(u, msg, mumble::Protocol::TCPMessageType::name, v, mode);                      \
 	}                                                                                                  \
 	void sendMessage(ServerUser *u, const MumbleProto::name &msg) {                                    \
-		u->sendMessage(msg, Mumble::Protocol::TCPMessageType::name);                                   \
+		u->sendMessage(msg, mumble::Protocol::TCPMessageType::name);                                   \
 	}
 
 	MUMBLE_ALL_TCP_MESSAGES

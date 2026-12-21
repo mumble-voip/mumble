@@ -27,6 +27,8 @@
 
 #include <stack>
 
+using namespace mumble;
+
 namespace Search {
 
 QString SearchDialog::toString(UserAction action) {
@@ -228,7 +230,7 @@ void SearchDialog::on_searchResultTree_currentItemChanged(QTreeWidgetItem *c, QT
 		if (user) {
 			// Only try to select the user if (s)he still exists
 			Global::get().mw->pmModel->setSelectedUser(user->uiSession);
-			item.setData(1, Qt::AccessibleTextRole, Mumble::Accessibility::userToText(user));
+			item.setData(1, Qt::AccessibleTextRole, Accessibility::userToText(user));
 		}
 	} else {
 		const Channel *channel = Channel::get(item.getID());
@@ -236,7 +238,7 @@ void SearchDialog::on_searchResultTree_currentItemChanged(QTreeWidgetItem *c, QT
 		if (channel) {
 			// Only try to select the channel if it still exists
 			Global::get().mw->pmModel->setSelectedChannel(channel->iId);
-			item.setData(1, Qt::AccessibleTextRole, Mumble::Accessibility::channelToText(channel));
+			item.setData(1, Qt::AccessibleTextRole, Accessibility::channelToText(channel));
 		}
 	}
 

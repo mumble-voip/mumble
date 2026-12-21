@@ -16,7 +16,7 @@
 
 #include <queue>
 
-namespace Mumble {
+namespace mumble {
 namespace Accessibility {
 
 	QString removeHTMLTags(QString value) { return value.remove(QRegularExpression("<[^>]*>")); }
@@ -215,4 +215,4 @@ namespace Accessibility {
 	}
 
 } // namespace Accessibility
-} // namespace Mumble
+} // namespace mumble

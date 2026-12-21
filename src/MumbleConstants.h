@@ -6,7 +6,7 @@
 #ifndef MUMBLE_MUMBLECONSTANTS_H_
 #define MUMBLE_MUMBLECONSTANTS_H_
 
-namespace Mumble {
+namespace mumble {
 #ifdef DEFAULT_MUMBLE_PORT
 constexpr unsigned short DEFAULT_PORT = DEFAULT_MUMBLE_PORT;
 #else
@@ -24,6 +24,6 @@ namespace Plugins {
 
 	} // namespace PluginMessage
 } // namespace Plugins
-} // namespace Mumble
+} // namespace mumble
 
 #endif // MUMBLE_MUMBLECONSTANTS_H_

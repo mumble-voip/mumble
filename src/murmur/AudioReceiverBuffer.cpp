@@ -10,12 +10,14 @@
 
 #include <tracy/Tracy.hpp>
 
-AudioReceiver::AudioReceiver(ServerUser &receiver, Mumble::Protocol::audio_context_t context,
+using namespace mumble;
+
+AudioReceiver::AudioReceiver(ServerUser &receiver, Protocol::audio_context_t context,
 							 const VolumeAdjustment &volumeAdjustment)
 	: m_receiver(receiver), m_context(context), m_volumeAdjustment(volumeAdjustment) {
 }
 
-AudioReceiver::AudioReceiver(ServerUser &receiver, Mumble::Protocol::audio_context_t context,
+AudioReceiver::AudioReceiver(ServerUser &receiver, Protocol::audio_context_t context,
 							 VolumeAdjustment &&volumeAdjustment)
 	: m_receiver(receiver), m_context(context), m_volumeAdjustment(std::move(volumeAdjustment)) {
 }
@@ -28,11 +30,11 @@ const ServerUser &AudioReceiver::getReceiver() const {
 	return m_receiver;
 }
 
-Mumble::Protocol::audio_context_t AudioReceiver::getContext() const {
+Protocol::audio_context_t AudioReceiver::getContext() const {
 	return m_context;
 }
 
-void AudioReceiver::setContext(Mumble::Protocol::audio_context_t context) {
+void AudioReceiver::setContext(Protocol::audio_context_t context) {
 	m_context = context;
 }
 
@@ -54,9 +56,8 @@ AudioReceiverBuffer::AudioReceiverBuffer() {
 	m_positionalReceivers.reserve(10);
 }
 
-void AudioReceiverBuffer::addReceiver(const ServerUser &sender, ServerUser &receiver,
-									  Mumble::Protocol::audio_context_t context, bool positionalDataAvailable,
-									  const VolumeAdjustment &volumeAdjustment) {
+void AudioReceiverBuffer::addReceiver(const ServerUser &sender, ServerUser &receiver, Protocol::audio_context_t context,
+									  bool positionalDataAvailable, const VolumeAdjustment &volumeAdjustment) {
 	if (sender.uiSession == receiver.uiSession || receiver.bDeaf || receiver.bSelfDeaf) {
 		return;
 	}
@@ -65,7 +66,7 @@ void AudioReceiverBuffer::addReceiver(const ServerUser &sender, ServerUser &rece
 					 volumeAdjustment);
 }
 
-void AudioReceiverBuffer::forceAddReceiver(ServerUser &receiver, Mumble::Protocol::audio_context_t context,
+void AudioReceiverBuffer::forceAddReceiver(ServerUser &receiver, Protocol::audio_context_t context,
 										   bool includePositionalData, const VolumeAdjustment &volumeAdjustment) {
 	ZoneScoped;
 
@@ -135,8 +136,7 @@ void AudioReceiverBuffer::preprocessBuffer(std::vector< AudioReceiver > &receive
 	// Note: The list doesn't contains any duplicate receivers
 	std::sort(receiverList.begin(), receiverList.end(), [](const AudioReceiver &lhs, const AudioReceiver &rhs) {
 		// 1. Sort into block of compatible protocol versions
-		if (!Mumble::Protocol::protocolVersionsAreCompatible(lhs.getReceiver().m_version,
-															 rhs.getReceiver().m_version)) {
+		if (!Protocol::protocolVersionsAreCompatible(lhs.getReceiver().m_version, rhs.getReceiver().m_version)) {
 			return lhs.getReceiver().m_version < rhs.getReceiver().m_version;
 		}
 

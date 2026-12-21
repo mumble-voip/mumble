@@ -62,6 +62,8 @@
 		return;                                                                                         \
 	}
 
+using namespace mumble;
+
 /// The authenticate message is being used by the client to send the authentication credentials to the server. Therefore
 /// the server won't send this message type to the client which is why this implementation does nothing.
 void MainWindow::msgAuthenticate(const MumbleProto::Authenticate &) {
@@ -353,7 +355,7 @@ void MainWindow::msgUserState(const MumbleProto::UserState &msg) {
 		channel = Channel::get(msg.channel_id());
 		if (!channel) {
 			qWarning("msgUserState(): unknown channel.");
-			channel = Channel::get(Mumble::ROOT_CHANNEL_ID);
+			channel = Channel::get(ROOT_CHANNEL_ID);
 		}
 	}
 

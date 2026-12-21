@@ -17,6 +17,8 @@
 
 #include <chrono>
 
+using namespace mumble;
+
 ServerUser::ServerUser(Server *p, QSslSocket *socket)
 	: Connection(p, socket), ServerUserInfo(), s(nullptr), leakyBucket(p->iMessageLimit, p->iMessageBurst),
 	  m_pluginMessageBucket(p->iPluginMessageLimit, p->iPluginMessageBurst) {
@@ -57,12 +59,12 @@ void ServerUser::resetActivityTime() {
 	m_lastActivityTimer.restart();
 }
 
-void ServerUser::sendMessage(const ::google::protobuf::Message &msg, const Mumble::Protocol::TCPMessageType msgType) {
+void ServerUser::sendMessage(const ::google::protobuf::Message &msg, const Protocol::TCPMessageType msgType) {
 	QByteArray cache;
 	sendMessage(msg, msgType, cache);
 }
 
-void ServerUser::sendMessage(const ::google::protobuf::Message &msg, Mumble::Protocol::TCPMessageType msgType,
+void ServerUser::sendMessage(const ::google::protobuf::Message &msg, Protocol::TCPMessageType msgType,
 							 QByteArray &cache) {
 	if (cache.isEmpty()) {
 		if (!Connection::messageToNetwork(msg, msgType, cache)) {

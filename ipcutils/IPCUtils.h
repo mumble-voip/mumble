@@ -10,7 +10,7 @@
 #include <string>
 #include <string_view>
 
-namespace Mumble {
+namespace mumble {
 
 /// The directory Mumble places its IPC endpoints in. It is created if it doesn't exist yet.
 /// Since on Windows named pipes aren't part of the fs, it returns an empty path.
@@ -31,6 +31,6 @@ std::wstring getOverlayPipeDevicePath();
 /// for connections. It is identified by the given basename.
 std::filesystem::path getSocketPath(std::string_view basename);
 
-} // namespace Mumble
+} // namespace mumble
 
 #endif

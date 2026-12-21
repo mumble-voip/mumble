@@ -16,7 +16,7 @@
 
 class QObject;
 
-namespace Mumble {
+namespace mumble {
 namespace QtUtils {
 
 	/**
@@ -87,20 +87,20 @@ namespace QtUtils {
 	std::filesystem::path qstring_to_path(const QString &input);
 
 } // namespace QtUtils
-} // namespace Mumble
+} // namespace mumble
 
-inline std::size_t qHash(const Mumble::QtUtils::CaseInsensitiveQString &str, std::size_t seed = 0) {
+inline std::size_t qHash(const mumble::QtUtils::CaseInsensitiveQString &str, std::size_t seed = 0) {
 	const QString &lower = static_cast< const QString & >(str).toLower();
 	return static_cast< std::size_t (*)(const QString &, std::size_t) >(&qHash)(lower, seed);
 }
 
-template< typename T > using qt_unique_ptr = std::unique_ptr< T, decltype(&Mumble::QtUtils::deleteQObject) >;
+template< typename T > using qt_unique_ptr = std::unique_ptr< T, decltype(&mumble::QtUtils::deleteQObject) >;
 
 /// Creates a new unique_ptr with custom deleter for any given QObject*
 template< typename T, typename... Args > qt_unique_ptr< T > make_qt_unique(Args &&... args) {
 	static_assert(std::is_base_of< QObject, T >::value, "");
 
-	return qt_unique_ptr< T >{ new T(std::forward< Args >(args)...), Mumble::QtUtils::deleteQObject };
+	return qt_unique_ptr< T >{ new T(std::forward< Args >(args)...), mumble::QtUtils::deleteQObject };
 }
 
 // For backwards compatibility we have to keep these functions in the global namespace
