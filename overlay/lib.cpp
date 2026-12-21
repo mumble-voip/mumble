@@ -10,6 +10,8 @@
 
 #include "overlay_exe/overlay_exe.h"
 
+using namespace mumble;
+
 static HANDLE hMapObject = nullptr;
 static HANDLE hHookMutex = nullptr;
 static HHOOK hhookWnd    = 0;
@@ -121,7 +123,7 @@ void Pipe::checkMessage(unsigned int width, unsigned int height) {
 		return;
 
 	if (hSocket == INVALID_HANDLE_VALUE) {
-		hSocket = CreateFileW(Mumble::getOverlayPipeDevicePath().c_str(), GENERIC_READ | GENERIC_WRITE, 0, nullptr,
+		hSocket = CreateFileW(getOverlayPipeDevicePath().c_str(), GENERIC_READ | GENERIC_WRITE, 0, nullptr,
 							  OPEN_EXISTING, 0, nullptr);
 		if (hSocket == INVALID_HANDLE_VALUE) {
 			ods("Pipe: Connection failed");

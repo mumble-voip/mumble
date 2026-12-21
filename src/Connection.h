@@ -36,7 +36,7 @@ private:
 	Q_DISABLE_COPY(Connection)
 protected:
 	QSslSocket *qtsSocket;
-	Mumble::Protocol::TCPMessageType m_type;
+	mumble::Protocol::TCPMessageType m_type;
 	int iPacketLength;
 #ifdef Q_OS_WIN
 	static HANDLE hQoS;
@@ -52,7 +52,7 @@ public slots:
 signals:
 	void encrypted();
 	void connectionClosed(QAbstractSocket::SocketError, const QString &reason);
-	void message(Mumble::Protocol::TCPMessageType type, const QByteArray &);
+	void message(mumble::Protocol::TCPMessageType type, const QByteArray &);
 	void handleSslErrors(const QList< QSslError > &);
 
 public:
@@ -64,7 +64,7 @@ public:
 						  spdlog::fmt_lib::format(fmt, std::forward< Args >(args)...));
 	}
 
-	static bool messageToNetwork(const ::google::protobuf::Message &msg, Mumble::Protocol::TCPMessageType msgType,
+	static bool messageToNetwork(const ::google::protobuf::Message &msg, mumble::Protocol::TCPMessageType msgType,
 								 QByteArray &cache);
 	void sendMessage(const QByteArray &qbaMsg);
 	void disconnectSocket(bool force = false);

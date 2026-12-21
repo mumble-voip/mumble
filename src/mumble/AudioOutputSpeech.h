@@ -30,7 +30,7 @@ protected:
 	static std::vector< AudioOutputCache > s_audioCaches;
 
 	static void invalidateAudioOutputCache(void *maskedIndex);
-	static std::size_t storeAudioOutputCache(const Mumble::Protocol::AudioData &audioData);
+	static std::size_t storeAudioOutputCache(const mumble::Protocol::AudioData &audioData);
 
 	unsigned int iAudioBufferSize;
 	unsigned int iBufferOffset;
@@ -59,8 +59,8 @@ protected:
 	QList< QByteArray > qlFrames;
 
 public:
-	Mumble::Protocol::audio_context_t m_audioContext;
-	Mumble::Protocol::AudioCodec m_codec;
+	mumble::Protocol::audio_context_t m_audioContext;
+	mumble::Protocol::AudioCodec m_codec;
 	int iMissedFrames;
 	ClientUser *p;
 
@@ -69,10 +69,10 @@ public:
 	/// @param frameCount Number of frames to decode. frame means a bundle of one sample from each channel.
 	virtual bool prepareSampleBuffer(unsigned int frameCount) Q_DECL_OVERRIDE;
 
-	void addFrameToBuffer(const Mumble::Protocol::AudioData &audioData);
+	void addFrameToBuffer(const mumble::Protocol::AudioData &audioData);
 
 	/// @param systemMaxBufferSize maximum number of samples the system audio play back may request each time
-	AudioOutputSpeech(ClientUser *, unsigned int freq, Mumble::Protocol::AudioCodec codec,
+	AudioOutputSpeech(ClientUser *, unsigned int freq, mumble::Protocol::AudioCodec codec,
 					  unsigned int systemMaxBufferSize);
 	~AudioOutputSpeech() Q_DECL_OVERRIDE;
 };

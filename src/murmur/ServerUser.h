@@ -128,8 +128,8 @@ public:
 	std::int64_t activityTime() const;
 	void resetActivityTime();
 
-	void sendMessage(const ::google::protobuf::Message &msg, Mumble::Protocol::TCPMessageType msgType);
-	void sendMessage(const ::google::protobuf::Message &msg, Mumble::Protocol::TCPMessageType msgType,
+	void sendMessage(const ::google::protobuf::Message &msg, mumble::Protocol::TCPMessageType msgType);
+	void sendMessage(const ::google::protobuf::Message &msg, mumble::Protocol::TCPMessageType msgType,
 					 QByteArray &cache);
 
 	float dUDPPingAvg, dUDPPingVar;
