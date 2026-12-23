@@ -71,6 +71,13 @@
 			"license": "GPL-2.0-only"
 		},
 		{
+			"name": "ipxx",
+			"license": "MIT",
+			"source_code": "https://github.com/davidebeatrici/ipxx.git",
+			"tracked_version": "v1.0.1",
+			"cmake_target": "ipxx::ipxx"
+		},
+		{
 			"name": "MariaDB",
 			"website": "https://mariadb.org",
 			"license": "LGPL-2.1-or-later"

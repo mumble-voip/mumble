@@ -14,6 +14,10 @@ option(zeroconf "Build support for zeroconf (mDNS/DNS-SD)." ON)
 
 option(tracy "Enable the tracy profiler." OFF)
 
+find_package("ipxx"
+	REQUIRED
+)
+
 find_package("Qt6" 6.2
 	COMPONENTS
 		Core
@@ -179,6 +183,7 @@ target_include_directories(shared
 
 target_link_libraries(shared
 	PUBLIC
+		ipxx::ipxx
 		protobuf::libprotobuf
 		OpenSSL::Crypto
 		OpenSSL::SSL
