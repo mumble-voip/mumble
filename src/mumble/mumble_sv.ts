@@ -6975,6 +6975,24 @@ kanalens innehållsmeny.</translation>
         <translation>Detta kontrollerar om mumble är uppdaterat</translation>
     </message>
     <message>
+        <source>Toggle attenuation (others talk)</source>
+        <comment>Global Shortcut</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuating applications while other users talk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuation (you talk)</source>
+        <comment>Global Shortcut</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle attenuating applications while you talk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>That sound was the mute cue. It activates when you speak while muted. Would you like to keep it enabled?</source>
         <translation>Det ljudet var den tysta signalen. Den aktiveras när du talar medan ljudet är tyst. Vill du behålla det aktiverat?</translation>
     </message>
