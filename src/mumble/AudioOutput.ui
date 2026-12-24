@@ -100,6 +100,22 @@
         </property>
        </widget>
       </item>
+      <item row="2" column="1">
+       <widget class="QCheckBox" name="qcbJackAutoConnect">
+        <property name="visible">
+         <bool>false</bool>
+        </property>
+        <property name="toolTip">
+         <string>Automatically connect Mumble's JACK ports</string>
+        </property>
+        <property name="whatsThis">
+         <string>&lt;b&gt;This automatically connects Mumble's JACK ports to the system's playback and capture ports.&lt;/b&gt;&lt;br /&gt;Disable this if you manage the connections yourself, e.g. with a session manager. This setting applies to both input and output.</string>
+        </property>
+        <property name="text">
+         <string>Auto-connect JACK ports</string>
+        </property>
+       </widget>
+      </item>
       <item row="1" column="1">
        <widget class="QCheckBox" name="qcbExclusive">
         <property name="enabled">
@@ -868,6 +884,7 @@
   <tabstop>qcbSystem</tabstop>
   <tabstop>qcbDevice</tabstop>
   <tabstop>qcbExclusive</tabstop>
+  <tabstop>qcbJackAutoConnect</tabstop>
   <tabstop>qsJitter</tabstop>
   <tabstop>qsVolume</tabstop>
   <tabstop>qsDelay</tabstop>

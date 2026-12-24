@@ -67,6 +67,7 @@ public slots:
 	void on_qcbIdleAction_currentIndexChanged(int v);
 	void on_qrbNoiseSupSpeex_toggled(bool checked);
 	void on_qrbNoiseSupBoth_toggled(bool checked);
+	void on_qcbJackAutoConnect_toggled(bool checked);
 };
 
 class AudioOutputDialog : public ConfigWidget, public Ui::AudioOutput {
@@ -108,6 +109,7 @@ public slots:
 	void on_qcbAttenuateOthersOnTalk_clicked(bool checked);
 	void on_qcbAttenuateOthers_clicked(bool checked);
 	void on_qcbOnlyAttenuateSameOutput_clicked(bool checked);
+	void on_qcbJackAutoConnect_toggled(bool checked);
 };
 
 #endif

@@ -35,6 +35,31 @@ static ConfigWidget *AudioOutputDialogNew(Settings &st) {
 static ConfigRegistrar registrarAudioInputDialog(1000, AudioInputDialogNew);
 static ConfigRegistrar registrarAudioOutputDialog(1010, AudioOutputDialogNew);
 
+static bool isJackSelected(const QComboBox *system) {
+	return system->currentText() == QLatin1String("JACK");
+}
+
+/// Both audio dialogs expose the same JACK auto-connect setting, but only a dialog with JACK selected may change it.
+/// Mirror the state into the other dialog so that whichever dialog is saved last does not overwrite the user's choice
+/// with a stale value.
+template< typename Dialog > static void syncJackAutoConnectCheckBox(bool checked) {
+	Dialog *dialog = static_cast< Dialog * >(ConfigDialog::getConfigWidget(Dialog::name));
+	if (dialog) {
+		const QSignalBlocker blocker(dialog->qcbJackAutoConnect);
+		dialog->qcbJackAutoConnect->setChecked(checked);
+	}
+}
+
+/// Called when a dialog switches to JACK: if the other dialog already uses JACK, its checkbox holds the current choice,
+/// so adopt it.
+template< typename Other > static void adoptJackAutoConnectCheckBox(QCheckBox *checkBox) {
+	const Other *other = static_cast< Other * >(ConfigDialog::getConfigWidget(Other::name));
+	if (other && isJackSelected(other->qcbSystem)) {
+		const QSignalBlocker blocker(checkBox);
+		checkBox->setChecked(other->qcbJackAutoConnect->isChecked());
+	}
+}
+
 void AudioInputDialog::hideEvent(QHideEvent *) {
 	qtTick->stop();
 }
@@ -114,6 +139,7 @@ void AudioInputDialog::load(const Settings &r) {
 	verifyMicrophonePermission();
 
 	loadCheckBox(qcbExclusive, r.bExclusiveInput);
+	loadCheckBox(qcbJackAutoConnect, r.bJackAutoConnect);
 
 	qlePushClickPathOn->setText(r.qsTxAudioCueOn);
 	qlePushClickPathOff->setText(r.qsTxAudioCueOff);
@@ -270,6 +296,9 @@ void AudioInputDialog::save() const {
 	s.qsAudioInput    = qcbSystem->currentText();
 	s.echoOption      = static_cast< EchoCancelOptionID >(qcbEcho->currentData().toInt());
 	s.bExclusiveInput = qcbExclusive->isChecked();
+	if (isJackSelected(qcbSystem)) {
+		s.bJackAutoConnect = qcbJackAutoConnect->isChecked();
+	}
 
 	if (AudioInputRegistrar::qmNew) {
 		AudioInputRegistrar *air = AudioInputRegistrar::qmNew->value(qcbSystem->currentText());
@@ -527,6 +556,10 @@ void AudioInputDialog::on_qcbSystem_currentIndexChanged(int) {
 	}
 
 	qcbDevice->setEnabled(!choices.isEmpty());
+	qcbJackAutoConnect->setVisible(isJackSelected(qcbSystem));
+	if (isJackSelected(qcbSystem)) {
+		adoptJackAutoConnectCheckBox< AudioOutputDialog >(qcbJackAutoConnect);
+	}
 	verifyMicrophonePermission();
 }
 
@@ -619,6 +652,12 @@ void AudioInputDialog::on_qrbNoiseSupSpeex_toggled(bool checked) {
 
 void AudioInputDialog::on_qrbNoiseSupBoth_toggled(bool checked) {
 	showSpeexNoiseSuppressionSlider(checked);
+}
+
+void AudioInputDialog::on_qcbJackAutoConnect_toggled(bool checked) {
+	if (isJackSelected(qcbSystem)) {
+		syncJackAutoConnectCheckBox< AudioOutputDialog >(checked);
+	}
 }
 
 void AudioOutputDialog::enablePulseAudioAttenuationOptionsFor(const QString &outputName) {
@@ -716,6 +755,7 @@ void AudioOutputDialog::load(const Settings &r) {
 		loadComboBox(qcbSystem, static_cast< int >(index));
 
 	loadCheckBox(qcbExclusive, r.bExclusiveOutput);
+	loadCheckBox(qcbJackAutoConnect, r.bJackAutoConnect);
 	loadSlider(qsDelay, r.iOutputDelay);
 	loadSlider(qsVolume, static_cast< int >(r.fVolume * 100.0f + 0.5f));
 	loadSlider(qsOtherVolume, static_cast< int >((1.0f - r.fOtherVolume) * 100.0f + 0.5f));
@@ -777,6 +817,9 @@ void AudioOutputDialog::save() const {
 	s.bPositionalAudio               = qcbPositional->isChecked();
 	s.bPositionalHeadphone           = qcbHeadphones->isChecked();
 	s.bExclusiveOutput               = qcbExclusive->isChecked();
+	if (isJackSelected(qcbSystem)) {
+		s.bJackAutoConnect = qcbJackAutoConnect->isChecked();
+	}
 
 
 	if (AudioOutputRegistrar::qmNew) {
@@ -825,6 +868,10 @@ void AudioOutputDialog::on_qcbSystem_currentIndexChanged(int) {
 	}
 
 	qcbDevice->setEnabled(!choices.isEmpty());
+	qcbJackAutoConnect->setVisible(isJackSelected(qcbSystem));
+	if (isJackSelected(qcbSystem)) {
+		adoptJackAutoConnectCheckBox< AudioInputDialog >(qcbJackAutoConnect);
+	}
 }
 
 void AudioOutputDialog::on_qsJitter_valueChanged(int v) {
@@ -955,4 +1002,10 @@ void AudioOutputDialog::on_qcbAttenuateOthers_clicked(bool checked) {
 
 void AudioOutputDialog::on_qcbOnlyAttenuateSameOutput_clicked(bool checked) {
 	qcbAttenuateLoopbacks->setEnabled(checked);
+}
+
+void AudioOutputDialog::on_qcbJackAutoConnect_toggled(bool checked) {
+	if (isJackSelected(qcbSystem)) {
+		syncJackAutoConnectCheckBox< AudioInputDialog >(checked);
+	}
 }
