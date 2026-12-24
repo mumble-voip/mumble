@@ -242,7 +242,7 @@ public slots:
 	void newClient();
 	void connectionClosed(QAbstractSocket::SocketError, const QString &);
 	void sslError(const QList< QSslError > &);
-	void message(mumble::Protocol::TCPMessageType, const QByteArray &, ServerUser *cCon = nullptr);
+	void message(mumble::Protocol::TCPMessageType, const QByteArray &);
 	void checkTimeout();
 	void checkHandshakeTimeout();
 	void tcpTransmitData(QByteArray, unsigned int);
