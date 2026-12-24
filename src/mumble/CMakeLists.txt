@@ -171,6 +171,7 @@ set(MUMBLE_SOURCES
 	"Log.cpp"
 	"Log.h"
 	"Log.ui"
+	"LogThrottle.h"
 	"LookConfig.cpp"
 	"LookConfig.h"
 	"LookConfig.ui"
