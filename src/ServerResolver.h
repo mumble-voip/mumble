@@ -6,7 +6,6 @@
 #ifndef MUMBLE_MUMBLE_SERVERRESOLVER_H_
 #define MUMBLE_MUMBLE_SERVERRESOLVER_H_
 
-#include "HostAddress.h"
 #include "ServerResolverRecord.h"
 
 #include <QtCore/QList>

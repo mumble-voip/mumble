@@ -27,6 +27,37 @@ namespace QtUtils {
 		return QString();
 	}
 
+	ipxx::Address fromAddress(const QHostAddress &address) {
+		if (address.protocol() == QAbstractSocket::UnknownNetworkLayerProtocol) {
+			return {};
+		}
+
+		const Q_IPV6ADDR bytes = address.toIPv6Address();
+		bool numeric           = false;
+		const auto scope       = address.scopeId().toUInt(&numeric);
+
+		if (numeric) {
+			return ipxx::Address(bytes.c, scope);
+		} else {
+			return ipxx::Address(bytes.c);
+		}
+	}
+
+	QHostAddress toAddress(const ipxx::Address &address) {
+		if (address.isNull()) {
+			return {};
+		}
+
+		sockaddr_storage storage{};
+		address.toSockAddr(storage);
+		QHostAddress result(reinterpret_cast< const sockaddr * >(&storage));
+		if (address.isV6() && address.scope() != 0) {
+			result.setScopeId(QString::number(address.scope()));
+		}
+
+		return result;
+	}
+
 	CaseInsensitiveQString::CaseInsensitiveQString(const QString &str) : m_str(str) {}
 
 	CaseInsensitiveQString::CaseInsensitiveQString(QString &&str) : m_str(std::move(str)) {}

@@ -138,8 +138,9 @@ static void userToUser(const ::User *p, ::MumbleServer::User &mp) {
 	mp.tcponly = u->aiUdpFlag.loadRelaxed() == 0;
 
 	::MumbleServer::NetAddress addr(16, 0);
+	const auto bytes = u->tcpAddress().v6();
 	for (unsigned int i = 0; i < 16; ++i) {
-		addr[i] = u->haAddress.getByteRepresentation()[i];
+		addr[i] = bytes[i];
 	}
 
 	mp.address = addr;
@@ -179,12 +180,13 @@ static void groupToGroup(const ::Group *g, ::MumbleServer::Group &mg) {
 
 static void banToBan(const ::Ban &b, ::MumbleServer::Ban &mb) {
 	::MumbleServer::NetAddress addr(16, 0);
+	const auto bytes = b.subnet.address().v6();
 	for (unsigned int i = 0; i < 16; ++i) {
-		addr[i] = b.haAddress.getByteRepresentation()[i];
+		addr[i] = bytes[i];
 	}
 
 	mb.address  = addr;
-	mb.bits     = b.iMask;
+	mb.bits     = b.subnet.isNull() ? 0 : (b.subnet.address().isV4() ? b.subnet.prefix() + 96 : b.subnet.prefix());
 	mb.name     = iceString(b.qsUsername);
 	mb.hash     = iceString(b.qsHash);
 	mb.reason   = iceString(b.qsReason);
@@ -194,13 +196,18 @@ static void banToBan(const ::Ban &b, ::MumbleServer::Ban &mb) {
 
 static void banToBan(const ::MumbleServer::Ban &mb, ::Ban &b) {
 	if (mb.address.size() != 16) {
-		b.haAddress.reset();
+		b.subnet = {};
 	} else {
+		ipxx::Address::V6 bytes;
 		for (unsigned int i = 0; i < 16; ++i) {
-			b.haAddress.setByte(i, mb.address[i]);
+			bytes[i] = static_cast< std::uint8_t >(mb.address[i]);
 		}
+		const ipxx::Address address(bytes);
+		const auto prefix = (address.isV4() && mb.bits > 32) ? static_cast< std::uint8_t >(mb.bits - 96)
+															 : static_cast< std::uint8_t >(mb.bits);
+		b.subnet.set(address, prefix);
 	}
-	b.iMask      = mb.bits;
+
 	b.qsUsername = u8(mb.name);
 	b.qsHash     = u8(mb.hash);
 	b.qsReason   = u8(mb.reason);

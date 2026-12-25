@@ -6,17 +6,14 @@
 #ifndef MUMBLE_BAN_H_
 #define MUMBLE_BAN_H_
 
-#include "HostAddress.h"
+#include <ipxx/Subnet.hpp>
 
 #include <QtCore/QDateTime>
 #include <QtCore/QString>
 #include <QtCore/QtGlobal>
-#include <QtNetwork/QHostAddress>
-#include <QtNetwork/Q_IPV6ADDR>
 
 struct Ban {
-	HostAddress haAddress;
-	int iMask;
+	ipxx::Subnet subnet;
 	QString qsUsername;
 	QString qsHash;
 	QString qsReason;
@@ -34,7 +31,7 @@ struct Ban {
 namespace std {
 template<> struct hash< Ban > {
 	std::size_t operator()(const Ban &ban) const {
-		return qHash(ban.qsHash) ^ qHash(ban.haAddress) ^ qHash(ban.qsUsername) ^ qHash(ban.iMask);
+		return qHash(ban.qsHash) ^ std::hash< ipxx::Subnet >{}(ban.subnet) ^ qHash(ban.qsUsername);
 	}
 };
 } // namespace std

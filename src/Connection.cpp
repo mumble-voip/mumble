@@ -7,6 +7,7 @@
 
 #include "Logger.h"
 #include "Mumble.pb.h"
+#include "QtUtils.h"
 #include "SSL.h"
 
 #include <QtCore/QtEndian>
@@ -66,7 +67,7 @@ Connection::~Connection() {
 
 void Connection::setToS() {
 #if defined(Q_OS_WIN)
-	if (dwFlow || peerAddress().toAddress().isLoopback() || !hQoS) {
+	if (dwFlow || peerAddress().isLoopback() || !hQoS) {
 		return;
 	}
 
@@ -229,16 +230,16 @@ void Connection::disconnectSocket(bool force) {
 		qtsSocket->disconnectFromHost();
 }
 
-HostAddress Connection::peerAddress() const {
-	return qtsSocket->peerAddress();
+ipxx::Address Connection::peerAddress() const {
+	return QtUtils::fromAddress(qtsSocket->peerAddress());
 }
 
 quint16 Connection::peerPort() const {
 	return qtsSocket->peerPort();
 }
 
-HostAddress Connection::localAddress() const {
-	return qtsSocket->localAddress();
+ipxx::Address Connection::localAddress() const {
+	return QtUtils::fromAddress(qtsSocket->localAddress());
 }
 
 quint16 Connection::localPort() const {

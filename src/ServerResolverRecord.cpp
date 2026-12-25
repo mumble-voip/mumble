@@ -9,7 +9,7 @@ ServerResolverRecord::ServerResolverRecord() {
 }
 
 ServerResolverRecord::ServerResolverRecord(QString hostname_, quint16 port_, qint64 priority_,
-										   QList< HostAddress > addresses_)
+										   QList< ipxx::Address > addresses_)
 	: m_hostname(hostname_), m_port(port_), m_priority(priority_), m_addresses(addresses_) {
 }
 
@@ -25,6 +25,6 @@ quint16 ServerResolverRecord::port() {
 	return m_port;
 }
 
-QList< HostAddress > ServerResolverRecord::addresses() {
+QList< ipxx::Address > ServerResolverRecord::addresses() {
 	return m_addresses;
 }

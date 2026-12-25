@@ -13,6 +13,8 @@
 
 #include <vector>
 
+#include <ipxx/Address.hpp>
+
 namespace soci {
 class session;
 }
@@ -58,7 +60,7 @@ namespace server {
 
 			DBBan getBanDetails(unsigned int serverID, std::string baseAddress, std::uint8_t prefixLength,
 								std::optional< std::string > bannedUserCertHash);
-			DBBan getBanDetails(unsigned int serverID, std::optional< DBBan::ipv6_type > baseAddress,
+			DBBan getBanDetails(unsigned int serverID, ipxx::Address::ViewConst baseAddress,
 								std::optional< std::uint8_t > prefixLength,
 								std::optional< std::string > bannedUserCertHash);
 

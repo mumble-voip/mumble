@@ -10,6 +10,8 @@
 #include "PlatformCheck.h"
 #include "ServerResolver.h"
 
+#include <ipxx/Address.hpp>
+
 void signalSpyWait(QSignalSpy &spy) {
 	// We increase the timeout from 5s to 8s because travis builds could fail otherwise (slow network response).
 	const int signalTimeoutS = 8;
@@ -59,14 +61,11 @@ void TestServerResolver::simpleSrv() {
 	bool hasipv4 = false;
 	bool hasipv6 = false;
 
-	HostAddress v4(QHostAddress(QLatin1String("127.0.0.1")));
-	HostAddress v6(QHostAddress(QLatin1String("::1")));
-
-	for (const HostAddress &ha : record.addresses()) {
-		if (ha == v4) {
+	for (const ipxx::Address &address : record.addresses()) {
+		if (address == ipxx::Address::localhostV4()) {
 			hasipv4 = true;
 		}
-		if (ha == v6) {
+		if (address == ipxx::Address::localhostV6()) {
 			hasipv6 = true;
 		}
 	}
@@ -107,14 +106,11 @@ void TestServerResolver::srvCustomPort() {
 	bool hasipv4 = false;
 	bool hasipv6 = false;
 
-	HostAddress v4(QHostAddress(QLatin1String("127.0.0.1")));
-	HostAddress v6(QHostAddress(QLatin1String("::1")));
-
-	for (const HostAddress &ha : record.addresses()) {
-		if (ha == v4) {
+	for (const ipxx::Address &address : record.addresses()) {
+		if (address == ipxx::Address::localhostV4()) {
 			hasipv4 = true;
 		}
-		if (ha == v6) {
+		if (address == ipxx::Address::localhostV6()) {
 			hasipv6 = true;
 		}
 	}
@@ -150,14 +146,11 @@ void TestServerResolver::simpleCNAME() {
 	bool hasipv4 = false;
 	bool hasipv6 = false;
 
-	HostAddress v4(QHostAddress(QLatin1String("127.0.0.1")));
-	HostAddress v6(QHostAddress(QLatin1String("::1")));
-
-	for (const HostAddress &ha : record.addresses()) {
-		if (ha == v4) {
+	for (const ipxx::Address &address : record.addresses()) {
+		if (address == ipxx::Address::localhostV4()) {
 			hasipv4 = true;
 		}
-		if (ha == v6) {
+		if (address == ipxx::Address::localhostV6()) {
 			hasipv6 = true;
 		}
 	}
@@ -196,8 +189,8 @@ void TestServerResolver::simpleA() {
 	QCOMPARE(record.addresses().size(), 1);
 	QCOMPARE(record.priority(), static_cast< qint64 >(0));
 
-	HostAddress want(QHostAddress(QLatin1String("127.0.0.1")));
-	HostAddress got = record.addresses().at(0);
+	const ipxx::Address want = ipxx::Address::localhostV4();
+	const ipxx::Address got  = record.addresses().at(0);
 	QCOMPARE(want, got);
 }
 
@@ -231,8 +224,8 @@ void TestServerResolver::simpleAAAA() {
 	QCOMPARE(record.addresses().size(), 1);
 	QCOMPARE(record.priority(), static_cast< qint64 >(0));
 
-	HostAddress want(QHostAddress(QLatin1String("::1")));
-	HostAddress got = record.addresses().at(0);
+	const ipxx::Address want = ipxx::Address::localhostV6();
+	const ipxx::Address got  = record.addresses().at(0);
 	QCOMPARE(want, got);
 }
 
