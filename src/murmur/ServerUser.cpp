@@ -24,10 +24,11 @@ ServerUser::ServerUser(Server *p, QSslSocket *socket)
 	  m_pluginMessageBucket(p->iPluginMessageLimit, p->iPluginMessageBurst) {
 	sState       = ServerUser::Connected;
 	m_clientType = ClientType::REGULAR;
-	sUdpSocket   = INVALID_SOCKET;
 
-	memset(&saiUdpAddress, 0, sizeof(saiUdpAddress));
-	memset(&saiTcpLocalAddress, 0, sizeof(saiTcpLocalAddress));
+	m_tcpAddress      = peerAddress();
+	m_tcpAddressLocal = localAddress();
+
+	sUdpSocket = INVALID_SOCKET;
 
 	dUDPPingAvg = dUDPPingVar = 0.0f;
 	dTCPPingAvg = dTCPPingVar = 0.0f;

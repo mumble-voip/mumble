@@ -17,13 +17,13 @@
 #include "Cert.h"
 #include "Connection.h"
 #include "Database.h"
-#include "HostAddress.h"
 #include "MainWindow.h"
 #include "MumbleConstants.h"
 #include "NetworkConfig.h"
 #include "OSInfo.h"
 #include "PacketDataStream.h"
 #include "ProtoUtils.h"
+#include "QtUtils.h"
 #include "RichTextEditor.h"
 #include "SSL.h"
 #include "ServerResolver.h"
@@ -252,7 +252,8 @@ void ServerHandler::udpReady() {
 		quint16 senderPort;
 		qusUdp->readDatagram(encrypted, buflen, &senderAddr, &senderPort);
 
-		if (!(HostAddress(senderAddr) == HostAddress(qhaRemote)) || (senderPort != usResolvedPort))
+		const ipxx::Endpoint senderEndpoint(QtUtils::fromAddress(senderAddr), senderPort);
+		if (senderEndpoint != m_remoteEndpoint)
 			continue;
 
 		ConnectionPtr connection(cConnection);
@@ -352,8 +353,9 @@ void ServerHandler::sendMessage(const unsigned char *data, int len, bool force) 
 							  static_cast< unsigned int >(len))) {
 			return;
 		}
-		qusUdp->writeDatagram(reinterpret_cast< const char * >(crypto.data()), len + 4, qhaRemote.toAddress(),
-							  usResolvedPort);
+
+		const QHostAddress host = QtUtils::toAddress(m_remoteEndpoint.address);
+		qusUdp->writeDatagram(reinterpret_cast< const char * >(crypto.data()), len + 4, host, m_remoteEndpoint.port);
 	}
 }
 
@@ -403,17 +405,17 @@ void ServerHandler::hostnameResolved() {
 
 	// Create the list of target host:port pairs
 	// that the ServerHandler should try to connect to.
-	QList< ServerAddress > ql;
-	QHash< ServerAddress, QString > qh;
+	QList< ipxx::Endpoint > targets;
+	QHash< ipxx::Endpoint, QString > hostnames;
 	for (ServerResolverRecord &record : records) {
-		for (const HostAddress &addr : record.addresses()) {
-			auto sa = ServerAddress(addr, record.port());
-			ql.append(sa);
-			qh[sa] = record.hostname();
+		for (const ipxx::Address &address : record.addresses()) {
+			auto target = ipxx::Endpoint(address, record.port());
+			targets.append(target);
+			hostnames[target] = record.hostname();
 		}
 	}
-	qlAddresses = ql;
-	qhHostnames = qh;
+	m_targets   = targets;
+	m_hostnames = hostnames;
 
 	// Exit the event loop with 'success' status code,
 	// to continue connecting to the server.
@@ -444,16 +446,16 @@ void ServerHandler::run() {
 		return;
 	}
 
-	QList< ServerAddress > targetAddresses(qlAddresses);
+	QList< ipxx::Endpoint > targetAddresses(m_targets);
 	bool shouldTryNextTargetServer = true;
 	do {
-		saTargetServer = qlAddresses.takeFirst();
+		m_target = m_targets.takeFirst();
 
 		tConnectionTimeoutTimer = nullptr;
 		qbaDigest               = QByteArray();
 		bStrong                 = true;
 		qtsSock                 = new QSslSocket(this);
-		qtsSock->setPeerVerifyName(qhHostnames[saTargetServer]);
+		qtsSock->setPeerVerifyName(m_hostnames[m_target]);
 
 		if (!Global::get().s.bSuppressIdentity && CertWizard::validateCert(Global::get().s.kpCertificate)) {
 			qtsSock->setPrivateKey(Global::get().s.kpCertificate.second);
@@ -492,7 +494,7 @@ void ServerHandler::run() {
 		qtsSock->setProtocol(QSsl::TlsV1_0OrLater);
 #endif
 
-		qtsSock->connectToHost(saTargetServer.host.toAddress(), saTargetServer.port);
+		qtsSock->connectToHost(QtUtils::toAddress(m_target.address), m_target.port);
 
 		tTimestamp.restart();
 
@@ -551,7 +553,7 @@ void ServerHandler::run() {
 		}
 		delete qtsSock;
 		delete tConnectionTimeoutTimer;
-	} while (shouldTryNextTargetServer && !qlAddresses.isEmpty());
+	} while (shouldTryNextTargetServer && !m_targets.isEmpty());
 }
 
 #ifdef Q_OS_WIN
@@ -764,11 +766,10 @@ void ServerHandler::serverConnectionClosed(QAbstractSocket::SocketError err, con
 	// Try next server in the list if possible.
 	// Otherwise, emit disconnect and exit with
 	// a normal status code.
-	if (!qlAddresses.isEmpty()) {
+	if (!m_targets.isEmpty()) {
 		if (err == QAbstractSocket::ConnectionRefusedError || err == QAbstractSocket::SocketTimeoutError) {
-			qWarning("ServerHandler: connection attempt to %s:%i failed: %s (%li); trying next server....",
-					 qPrintable(saTargetServer.host.toString()), static_cast< int >(saTargetServer.port),
-					 qPrintable(reason), static_cast< long >(err));
+			qWarning("ServerHandler: connection attempt to %s failed: %s (%li); trying next server....",
+					 qPrintable(QString::fromStdString(m_target.text())), qPrintable(reason), static_cast< long >(err));
 			exit(-2);
 			return;
 		}
@@ -867,10 +868,9 @@ void ServerHandler::serverConnectionConnected() {
 	{
 		QMutexLocker qml(&qmUdp);
 
-		qhaRemote      = connection->peerAddress();
-		qhaLocal       = connection->localAddress();
-		usResolvedPort = connection->peerPort();
-		if (!qhaLocal.isValid()) {
+		m_remoteEndpoint = { connection->peerAddress(), connection->peerPort() };
+		m_localEndpoint  = { connection->localAddress(), connection->localPort() };
+		if (m_localEndpoint.isNull()) {
 			qFatal("ServerHandler: qhaLocal is unexpectedly a null addr");
 		}
 
@@ -879,9 +879,9 @@ void ServerHandler::serverConnectionConnected() {
 			qFatal("ServerHandler: qusUdp is unexpectedly a null addr");
 		}
 		if (Global::get().s.bUdpForceTcpAddr) {
-			qusUdp->bind(qhaLocal.toAddress(), 0);
+			qusUdp->bind(QtUtils::toAddress(m_localEndpoint.address), 0);
 		} else {
-			if (qhaRemote.isV6()) {
+			if (m_remoteEndpoint.address.isV6()) {
 				qusUdp->bind(QHostAddress(QHostAddress::AnyIPv6), 0);
 			} else {
 				qusUdp->bind(QHostAddress(QHostAddress::Any), 0);
@@ -905,7 +905,7 @@ void ServerHandler::serverConnectionConnected() {
 			};
 
 			bool ok = false;
-			if (qhaRemote.isV6()) {
+			if (m_remoteEndpoint.address.isV6()) {
 				ok = setTos(IPPROTO_IPV6, IPV6_TCLASS);
 				// Dual-stack: IPv4-mapped datagrams still use IP_TOS on Linux.
 				int v6only    = 1;
@@ -935,22 +935,15 @@ void ServerHandler::serverConnectionConnected() {
 			}
 #	endif
 #elif defined(Q_OS_WIN)
-			if (!dwFlowUDP && !qhaRemote.toAddress().isLoopback() && hQoS) {
+			if (!dwFlowUDP && !m_remoteEndpoint.address.isLoopback() && hQoS) {
 				struct sockaddr_storage addr;
-				qhaRemote.toSockaddr(&addr);
-
-				if (qhaRemote.isV6()) {
-					auto addrIn       = reinterpret_cast< sockaddr_in6 * >(&addr);
-					addrIn->sin6_port = htons(usResolvedPort);
-				} else {
-					auto addrIn      = reinterpret_cast< sockaddr_in * >(&addr);
-					addrIn->sin_port = htons(usResolvedPort);
-				}
+				m_remoteEndpoint.toSockAddr(addr);
 
 				if (!QOSAddSocketToFlow(hQoS, qusUdp->socketDescriptor(), reinterpret_cast< sockaddr * >(&addr),
 										QOSTrafficTypeVoice, QOS_NON_ADAPTIVE_FLOW,
-										reinterpret_cast< PQOS_FLOWID >(&dwFlowUDP)))
+										reinterpret_cast< PQOS_FLOWID >(&dwFlowUDP))) {
 					qWarning("ServerHandler: Failed to add UDP to QOS");
+				}
 			}
 #endif
 		}

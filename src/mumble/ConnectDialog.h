@@ -25,12 +25,12 @@
 #	include <dns_sd.h>
 #endif
 
-#include "HostAddress.h"
 #include "MumbleProtocol.h"
-#include "ServerAddress.h"
 #include "Timer.h"
 #include "UnresolvedServerAddress.h"
 #include "Version.h"
+
+#include <ipxx/Endpoint.hpp>
 
 struct FavoriteServer;
 class QUdpSocket;
@@ -141,9 +141,9 @@ public:
 	QString zeroconfHost;
 	BonjourRecord zeroconfRecord;
 #endif
-	/// Contains the resolved addresses for
+	/// Contains the resolved endpoints for
 	/// this ServerItem.
-	QList< ServerAddress > qlAddresses;
+	QList< ipxx::Endpoint > m_endpoints;
 
 	ItemType itType;
 
@@ -258,10 +258,10 @@ protected:
 	QList< UnresolvedServerAddress > qlDNSLookup;
 	QSet< UnresolvedServerAddress > qsDNSActive, qlDNSLookupBuffer;
 	QHash< UnresolvedServerAddress, QSet< ServerItem * > > qhDNSWait;
-	QHash< UnresolvedServerAddress, QList< ServerAddress > > qhDNSCache;
+	QHash< UnresolvedServerAddress, QList< ipxx::Endpoint > > qhDNSCache;
 
-	QHash< ServerAddress, quint64 > qhPingRand;
-	QHash< ServerAddress, QSet< ServerItem * > > qhPings;
+	QHash< ipxx::Endpoint, quint64 > qhPingRand;
+	QHash< ipxx::Endpoint, QSet< ServerItem * > > qhPings;
 
 	QMap< UnresolvedServerAddress, unsigned int > qmPingCache;
 
@@ -293,9 +293,8 @@ protected:
 	bool bAllowFilters;
 
 
-	void sendPing(const QHostAddress &, unsigned short port, Version::full_t protocolVersion);
-	bool writePing(const QHostAddress &host, unsigned short port, Version::full_t protocolVersion,
-				   const mumble::Protocol::PingData &pingData);
+	void sendPing(const ipxx::Endpoint &, Version::full_t protocolVersion);
+	bool writePing(const ipxx::Endpoint &, Version::full_t protocolVersion, const mumble::Protocol::PingData &pingData);
 
 	void initList();
 	void fillList();

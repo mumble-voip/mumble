@@ -6,9 +6,10 @@
 #ifndef MUMBLE_CONNECTION_H_
 #define MUMBLE_CONNECTION_H_
 
-#include "HostAddress.h"
 #include "Logger.h"
 #include "MumbleProtocol.h"
+
+#include <ipxx/Address.hpp>
 
 #include <QtCore/QtGlobal>
 
@@ -60,7 +61,7 @@ public:
 	~Connection();
 
 	template< typename... Args > void warn(spdlog::format_string_t< Args... > fmt, Args &&... args) const {
-		mumble::log::warn("{}:{} -> {}", peerAddress().toStdString(), peerPort(),
+		mumble::log::warn("[{}]:{} -> {}", peerAddress().text(), peerPort(),
 						  spdlog::fmt_lib::format(fmt, std::forward< Args >(args)...));
 	}
 
@@ -78,10 +79,10 @@ public:
 	QSslCipher sessionCipher() const;
 	QSsl::SslProtocol sessionProtocol() const;
 	QString sessionProtocolString() const;
-	HostAddress peerAddress() const;
+	ipxx::Address peerAddress() const;
 	quint16 peerPort() const;
 	/// Look up the local address of this Connection.
-	HostAddress localAddress() const;
+	ipxx::Address localAddress() const;
 	/// Look up the local port of this Connection.
 	quint16 localPort() const;
 	bool bDisconnectedEmitted;

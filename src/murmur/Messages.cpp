@@ -25,6 +25,7 @@
 #include <algorithm>
 #include <cassert>
 #include <set>
+#include <string_view>
 #include <tuple>
 #include <unordered_map>
 #include <unordered_set>
@@ -340,7 +341,7 @@ void Server::msgAuthenticate(ServerUser *uSource, MumbleProto::Authenticate &msg
 
 	if (!ok) {
 		log(uSource, QString("Rejected connection from %1: %2")
-						 .arg(addressToString(uSource->peerAddress(), uSource->peerPort()), reason));
+						 .arg(endpointToString({ uSource->peerAddress(), uSource->peerPort() }), reason));
 		MumbleProto::Reject mpr;
 		mpr.set_reason(u8(reason));
 		mpr.set_type(rtType);
@@ -356,7 +357,7 @@ void Server::msgAuthenticate(ServerUser *uSource, MumbleProto::Authenticate &msg
 	{
 		QWriteLocker wl(&qrwlVoiceThread);
 		qhUsers.insert(uSource->uiSession, uSource);
-		qhHostUsers[uSource->haAddress].insert(uSource);
+		qhHostUsers[uSource->tcpAddress()].insert(uSource);
 		m_pendingConnections.erase(uSource);
 	}
 
@@ -706,8 +707,9 @@ void Server::msgBanList(ServerUser *uSource, MumbleProto::BanList &msg) {
 		msg.clear_bans();
 		for (const Ban &b : m_bans) {
 			MumbleProto::BanList_BanEntry *be = msg.add_bans();
-			be->set_address(b.haAddress.toStdString());
-			be->set_mask(static_cast< unsigned int >(b.iMask));
+			const auto bytes                  = b.subnet.address().v6();
+			be->set_address(std::string(reinterpret_cast< const char * >(bytes.data()), bytes.size()));
+			be->set_mask(b.subnet.prefix());
 			be->set_name(u8(b.qsUsername));
 			be->set_hash(u8(b.qsHash));
 			be->set_reason(u8(b.qsReason));
@@ -724,8 +726,7 @@ void Server::msgBanList(ServerUser *uSource, MumbleProto::BanList &msg) {
 			const MumbleProto::BanList_BanEntry &be = msg.bans(i);
 
 			Ban b;
-			b.haAddress  = be.address();
-			b.iMask      = static_cast< int >(be.mask());
+			b.subnet.set(ipxx::Address(be.address()), static_cast< std::uint8_t >(be.mask()));
 			b.qsUsername = u8(be.name());
 			b.qsHash     = u8(be.hash());
 			b.qsReason   = u8(be.reason());
@@ -1299,8 +1300,8 @@ void Server::msgUserRemove(ServerUser *uSource, MumbleProto::UserRemove &msg) {
 
 		Ban b;
 		if (banIP) {
-			b.haAddress = pDstServerUser->haAddress;
-			b.iMask     = 128;
+			const ipxx::Address &address = pDstServerUser->tcpAddress();
+			b.subnet.set(address, address.isV4() ? 32 : 128);
 		}
 		if (banCertificate) {
 			b.qsHash = pDstServerUser->qsHash;
@@ -2506,7 +2507,8 @@ void Server::msgUserStats(ServerUser *uSource, MumbleProto::UserStats &msg) {
 		}
 		msg.set_opus(pDstServerUser->bOpus);
 
-		msg.set_address(pDstServerUser->haAddress.toStdString());
+		const auto bytes = pDstServerUser->tcpAddress().v6();
+		msg.set_address(std::string(reinterpret_cast< const char * >(bytes.data()), bytes.size()));
 	}
 
 	if (local)

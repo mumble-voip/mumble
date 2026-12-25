@@ -25,8 +25,7 @@ BanEditor::BanEditor(const MumbleProto::BanList &msg, QWidget *p) : QDialog(p), 
 	for (int i = 0; i < msg.bans_size(); ++i) {
 		const MumbleProto::BanList_BanEntry &be = msg.bans(i);
 		Ban b;
-		b.haAddress  = be.address();
-		b.iMask      = static_cast< int >(be.mask());
+		b.subnet.set(ipxx::Address(be.address()), static_cast< std::uint8_t >(be.mask()));
 		b.qsUsername = u8(be.name());
 		b.qsHash     = u8(be.hash());
 		b.qsReason   = u8(be.reason());
@@ -71,9 +70,10 @@ void BanEditor::accept() {
 
 	for (const Ban &b : m_bans) {
 		MumbleProto::BanList_BanEntry *be = msg.add_bans();
-		be->set_address(b.haAddress.toStdString());
-		assert(b.iMask >= 0);
-		be->set_mask(static_cast< unsigned int >(b.iMask));
+		const auto bytes                  = b.subnet.address().v6();
+		be->set_address(std::string(reinterpret_cast< const char * >(bytes.data()), bytes.size()));
+		assert(b.subnet.prefix() >= 0);
+		be->set_mask(b.subnet.prefix());
 		be->set_name(u8(b.qsUsername));
 		be->set_hash(u8(b.qsHash));
 		be->set_reason(u8(b.qsReason));
@@ -96,19 +96,8 @@ void BanEditor::on_qlwBans_currentRowChanged() {
 	qpbRemove->setEnabled(true);
 
 	const Ban &ban = *atIndex(idx);
-
-	int maskbits = ban.iMask;
-
-	const QHostAddress &addr = ban.haAddress.toAddress();
-	if (ban.haAddress.isValid()) {
-		qleIP->setText(addr.toString());
-		if (!ban.haAddress.isV6()) {
-			maskbits -= BanEditor::IPV4_MASK_TO_IPV6_MASK;
-		}
-	} else {
-		qleIP->clear();
-	}
-	qsbMask->setValue(maskbits);
+	qleIP->setText(QString::fromStdString(ban.subnet.address().text()));
+	qsbMask->setValue(ban.subnet.prefix());
 	qleUser->setText(ban.qsUsername);
 	qleHash->setText(ban.qsHash);
 	qleReason->setText(ban.qsReason);
@@ -119,20 +108,7 @@ void BanEditor::on_qlwBans_currentRowChanged() {
 
 Ban BanEditor::toBan(bool &ok) {
 	Ban b;
-	b.haAddress = HostAddress();
-	b.iMask     = 0;
-
-	if (!qleIP->text().isEmpty()) {
-		QHostAddress addr;
-		if (addr.setAddress(qleIP->text())) {
-			b.haAddress = addr;
-			b.iMask     = qsbMask->value();
-			if (!b.haAddress.isV6()) {
-				b.iMask += BanEditor::IPV4_MASK_TO_IPV6_MASK;
-			}
-		}
-	}
-
+	b.subnet.set(ipxx::Address(qleIP->text().toStdString()), static_cast< std::uint8_t >(qsbMask->value()));
 	b.qsUsername          = qleUser->text();
 	b.qsHash              = qleHash->text();
 	b.qsReason            = qleReason->text();
@@ -216,11 +192,11 @@ void BanEditor::refreshBanList() {
 	qlwBans->clear();
 
 	for (const Ban &ban : m_bans) {
-		const QHostAddress &addr = ban.haAddress.toAddress();
+		const ipxx::Address &address = ban.subnet.address();
 		if (!ban.qsUsername.isEmpty()) {
 			qlwBans->addItem(ban.qsUsername);
-		} else if (ban.haAddress.isValid()) {
-			qlwBans->addItem(addr.toString());
+		} else if (!address.isNull()) {
+			qlwBans->addItem(QString::fromStdString(address.text()));
 		} else {
 			qlwBans->addItem(ban.qsHash);
 		}

@@ -18,7 +18,7 @@ find_package("ipxx"
 	REQUIRED
 )
 
-find_package("Qt6" 6.2
+find_package("Qt6" 6.4
 	COMPONENTS
 		Core
 		Network

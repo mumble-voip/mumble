@@ -13,19 +13,18 @@ bool Ban::operator<(const Ban &other) const {
 	// Compare username primarily and address secondarily
 	const int unameDifference = qsUsername.localeAwareCompare(other.qsUsername);
 	if (unameDifference == 0)
-		return haAddress < other.haAddress;
+		return subnet < other.subnet;
 	else
 		return unameDifference < 0;
 }
 
 bool Ban::operator==(const Ban &other) const {
-	return (haAddress == other.haAddress) && (iMask == other.iMask) && (qsUsername == other.qsUsername)
-		   && (qsHash == other.qsHash) && (qsReason == other.qsReason) && (qdtStart == other.qdtStart)
-		   && (iDuration == other.iDuration);
+	return (subnet == other.subnet) && (qsUsername == other.qsUsername) && (qsHash == other.qsHash)
+		   && (qsReason == other.qsReason) && (qdtStart == other.qdtStart) && (iDuration == other.iDuration);
 }
 
 bool Ban::hasValidIP() const {
-	return haAddress.isValid() && (iMask >= 8) && (iMask <= 128);
+	return !subnet.address().isWildcard();
 }
 
 bool Ban::isValid() const {
@@ -33,17 +32,17 @@ bool Ban::isValid() const {
 }
 
 QString Ban::toString() const {
-	return QString(QLatin1String("Hash: \"%1\", Host: \"%2\", Mask: \"%3\", Username: \"%4\", Reason: \"%5\", "
-								 "BanStart: \"%6\", BanEnd: \"%7\" %8"))
-		.arg(qsHash, haAddress.toString(), haAddress.isV6() ? QString::number(iMask) : QString::number(iMask - 96),
-			 qsUsername, qsReason, qdtStart.toLocalTime().toString(QLatin1String("yyyy-MM-dd hh:mm:ss")),
+	return QString(QLatin1String("Hash: \"%1\", Subnet: \"%2\", Username: \"%3\", Reason: \"%4\", "
+								 "BanStart: \"%5\", BanEnd: \"%6\" %7"))
+		.arg(qsHash, QString::fromStdString(subnet.text()), qsUsername, qsReason,
+			 qdtStart.toLocalTime().toString(QLatin1String("yyyy-MM-dd hh:mm:ss")),
 			 qdtStart.toLocalTime().addSecs(iDuration).toString(QLatin1String("yyyy-MM-dd hh:mm:ss")),
 			 iDuration == 0 ? QLatin1String("(permanent)") : QLatin1String("(temporary)"));
 }
 
 QString Ban::toKey() const {
 	// Used for de-duplication
-	return qsHash + "\n" + haAddress.toString() + "\n" + QString::number(iMask);
+	return qsHash + "\n" + QString::fromStdString(subnet.text());
 }
 
 std::size_t qHash(const Ban &b) {

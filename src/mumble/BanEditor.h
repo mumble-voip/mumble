@@ -25,8 +25,6 @@ private:
 	Q_OBJECT
 	Q_DISABLE_COPY(BanEditor)
 
-	static constexpr int IPV4_MASK_TO_IPV6_MASK = 96;
-
 	std::set< Ban, BanComparator > m_bans;
 	int maskDefaultValue;
 
