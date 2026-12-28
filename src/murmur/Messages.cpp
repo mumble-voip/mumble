@@ -2229,7 +2229,11 @@ void Server::msgVersion(ServerUser *uSource, MumbleProto::Version &msg) {
 
 	RATELIMIT(uSource);
 
-	uSource->m_version = MumbleProto::getVersion(msg);
+	{
+		QWriteLocker wl(&qrwlVoiceThread);
+		uSource->m_version = MumbleProto::getVersion(msg);
+	}
+
 	if (msg.has_release()) {
 		uSource->qsRelease = convertWithSizeRestriction(msg.release(), 100);
 	}
