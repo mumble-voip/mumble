@@ -25,8 +25,12 @@
 #include <QtWidgets/QFileDialog>
 #include <QtWidgets/QToolTip>
 
+#include <openssl/err.h>
 #include <openssl/evp.h>
 #include <openssl/pkcs12.h>
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+#	include <openssl/provider.h>
+#endif
 #include <openssl/x509.h>
 
 #define SSL_STRING(x) QString::fromLatin1(x).toUtf8().data()
@@ -430,64 +434,59 @@ Settings::KeyPair CertWizard::generateNewCert(QString qsname, const QString &qse
 	return Settings::KeyPair(qlCert, qskKey);
 }
 
-Settings::KeyPair CertWizard::importCert(QByteArray data, const QString &pw) {
+namespace {
+Settings::KeyPair parsePKCS12(PKCS12 *pkcs, const QString &pw) {
 	X509 *x509            = nullptr;
 	EVP_PKEY *pkey        = nullptr;
-	PKCS12 *pkcs          = nullptr;
-	BIO *mem              = nullptr;
 	STACK_OF(X509) *certs = nullptr;
 	Settings::KeyPair kp;
 	int ret = 0;
 
-	mem  = BIO_new_mem_buf(data.data(), static_cast< int >(data.size()));
-	pkcs = d2i_PKCS12_bio(mem, nullptr);
-	if (pkcs) {
-		ret = PKCS12_parse(pkcs, nullptr, &pkey, &x509, &certs);
-		if (pkcs && !pkey && !x509 && !pw.isEmpty()) {
-			if (certs) {
-				if (ret)
-					sk_X509_free(certs);
-				certs = nullptr;
-			}
-			ret = PKCS12_parse(pkcs, pw.toUtf8().constData(), &pkey, &x509, &certs);
+	ret = PKCS12_parse(pkcs, nullptr, &pkey, &x509, &certs);
+	if (!pkey && !x509 && !pw.isEmpty()) {
+		if (certs) {
+			if (ret)
+				sk_X509_free(certs);
+			certs = nullptr;
 		}
-		if (pkey && x509 && X509_check_private_key(x509, pkey)) {
-			unsigned char *dptr;
-			QByteArray key, crt;
+		ret = PKCS12_parse(pkcs, pw.toUtf8().constData(), &pkey, &x509, &certs);
+	}
+	if (pkey && x509 && X509_check_private_key(x509, pkey)) {
+		unsigned char *dptr;
+		QByteArray key, crt;
 
-			key.resize(i2d_PrivateKey(pkey, nullptr));
-			dptr = reinterpret_cast< unsigned char * >(key.data());
-			i2d_PrivateKey(pkey, &dptr);
+		key.resize(i2d_PrivateKey(pkey, nullptr));
+		dptr = reinterpret_cast< unsigned char * >(key.data());
+		i2d_PrivateKey(pkey, &dptr);
 
-			crt.resize(i2d_X509(x509, nullptr));
-			dptr = reinterpret_cast< unsigned char * >(crt.data());
-			i2d_X509(x509, &dptr);
+		crt.resize(i2d_X509(x509, nullptr));
+		dptr = reinterpret_cast< unsigned char * >(crt.data());
+		i2d_X509(x509, &dptr);
 
-			QSslCertificate qscCert = QSslCertificate(crt, QSsl::Der);
-			QSslKey qskKey          = QSslKey(key, QSsl::Rsa, QSsl::Der);
+		QSslCertificate qscCert = QSslCertificate(crt, QSsl::Der);
+		QSslKey qskKey          = QSslKey(key, QSsl::Rsa, QSsl::Der);
 
-			QList< QSslCertificate > qlCerts;
-			qlCerts << qscCert;
+		QList< QSslCertificate > qlCerts;
+		qlCerts << qscCert;
 
-			if (certs) {
-				for (int i = 0; i < sk_X509_num(certs); ++i) {
-					X509 *c = sk_X509_value(certs, i);
+		if (certs) {
+			for (int i = 0; i < sk_X509_num(certs); ++i) {
+				X509 *c = sk_X509_value(certs, i);
 
-					crt.resize(i2d_X509(c, nullptr));
-					dptr = reinterpret_cast< unsigned char * >(crt.data());
-					i2d_X509(c, &dptr);
+				crt.resize(i2d_X509(c, nullptr));
+				dptr = reinterpret_cast< unsigned char * >(crt.data());
+				i2d_X509(c, &dptr);
 
-					QSslCertificate cert = QSslCertificate(crt, QSsl::Der);
-					qlCerts << cert;
-				}
+				QSslCertificate cert = QSslCertificate(crt, QSsl::Der);
+				qlCerts << cert;
 			}
-			bool valid = !qskKey.isNull();
-			for (const QSslCertificate &cert : qlCerts) {
-				valid = valid && !cert.isNull();
-			}
-			if (valid)
-				kp = Settings::KeyPair(qlCerts, qskKey);
 		}
+		bool valid = !qskKey.isNull();
+		for (const QSslCertificate &cert : qlCerts) {
+			valid = valid && !cert.isNull();
+		}
+		if (valid)
+			kp = Settings::KeyPair(qlCerts, qskKey);
 	}
 
 	if (ret) {
@@ -498,6 +497,33 @@ Settings::KeyPair CertWizard::importCert(QByteArray data, const QString &pw) {
 		if (certs)
 			sk_X509_free(certs);
 	}
+
+	if (!ret) {
+		ERR_clear_error();
+	}
+
+	return kp;
+}
+} // namespace
+
+Settings::KeyPair CertWizard::importCert(QByteArray data, const QString &pw) {
+	BIO *mem     = BIO_new_mem_buf(data.data(), static_cast< int >(data.size()));
+	PKCS12 *pkcs = d2i_PKCS12_bio(mem, nullptr);
+	Settings::KeyPair kp;
+
+	if (pkcs) {
+		kp = parsePKCS12(pkcs, pw);
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+		if (!validateCert(kp)) {
+			OSSL_PROVIDER *legacy = OSSL_PROVIDER_try_load(nullptr, "legacy", 1);
+			if (legacy) {
+				kp = parsePKCS12(pkcs, pw);
+				OSSL_PROVIDER_unload(legacy);
+			}
+		}
+#endif
+	}
+
 	if (pkcs)
 		PKCS12_free(pkcs);
 	if (mem)
