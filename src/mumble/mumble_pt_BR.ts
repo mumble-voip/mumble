@@ -213,7 +213,7 @@ Este valor permite modificar a forma como o Mumble organiza os canais na estrutu
     </message>
     <message>
         <source>Remove entry</source>
-        <translation>Excluir a entrada</translation>
+        <translation>Remover a entrada</translation>
     </message>
     <message>
         <source>This removes the currently selected entry.</source>
@@ -753,7 +753,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>&lt;b&gt;This sets when speech should be transmitted.&lt;/b&gt;&lt;br /&gt;&lt;i&gt;Continuous&lt;/i&gt; - All the time&lt;br /&gt;&lt;i&gt;Voice Activity&lt;/i&gt; - When you are speaking clearly.&lt;br /&gt;&lt;i&gt;Push To Talk&lt;/i&gt; - When you hold down the hotkey set under &lt;i&gt;Shortcuts&lt;/i&gt;.</source>
-        <translation>&lt;b&gt;Esta opção permite definir quando a sua fala deve ser transmitida durante a conversa.&lt;/b&gt;&lt;br /&gt;A opção ‘&lt;i&gt;Transmissão contínua&lt;/i&gt;’, onde a transmissão da sua fala ocorre o tempo todo.&lt;br /&gt;A opção ‘&lt;i&gt;Ativação por voz&lt;/i&gt;’, onde a transmissão da sua fala ocorre quando você fala perto do microfone.&lt;br /&gt;A opção ‘&lt;i&gt;Pressionar a tecla para falar&lt;/i&gt;’, onde a transmissão da sua fala ocorre quando você pressionar a tecla de atalho que você definiu na opção dos ‘&lt;i&gt;Atalhos&lt;/i&gt;’.</translation>
+        <translation>&lt;b&gt;Esta opção permite definir quando a sua fala deve ser transmitida durante a conversa.&lt;/b&gt;&lt;br /&gt;A opção da ‘&lt;i&gt;Transmissão contínua&lt;/i&gt;’ onde a transmissão da sua fala ocorre o tempo todo.&lt;br /&gt;A opção da ‘&lt;i&gt;Ativação por voz&lt;/i&gt;’ onde a transmissão da sua fala ocorre quando você fala perto do microfone.&lt;br /&gt;A opção de ‘&lt;i&gt;Pressionar a tecla para falar&lt;/i&gt;’ onde a transmissão da sua fala ocorre quando você pressionar a tecla de atalho que você definiu na opção dos ‘&lt;i&gt;Atalhos&lt;/i&gt;’.</translation>
     </message>
     <message>
         <source>DoublePush Time</source>
@@ -885,7 +885,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>Enabling this will cancel the echo from your speakers. Mixed has low CPU impact, but only works well if your speakers are equally loud and equidistant from the microphone. Multichannel echo cancellation provides much better echo cancellation, but at a higher CPU cost.</source>
-        <translation>Se você ativar este recurso irá eliminar o eco dos seus alto-falantes. O modo ‘misto’ exige pouco processamento, mas só funciona adequadamente se os seus alto-falantes estiverem com o mesmo volume em cada uma das caixas de som e equidistantes do microfone. O cancelamento do eco no multicanal oferece um resultado muito melhor, porém com um custo maior de processamento.</translation>
+        <translation>Se você ativar este recurso irá atenuar o eco dos seus alto-falantes. O modo ‘misto’ exige pouco processamento, mas só funciona adequadamente se os seus alto-falantes estiverem com o mesmo volume em cada uma das caixas de som e equidistantes do microfone. A atenuação do eco no multicanal oferece um resultado muito melhor, porém com um custo maior de processamento.</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -897,7 +897,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>&lt;b&gt;This shows the current speech detection settings.&lt;/b&gt;&lt;br /&gt;You can change the settings from the Settings dialog or from the Audio Wizard.</source>
-        <translation>&lt;b&gt;Esta opção permite exibir as configurações atuais da detecção da fala.&lt;/b&gt;&lt;br /&gt;Você pode modificar as configurações na janela das ‘Configurações’ ou no ‘Assistente do áudio’.</translation>
+        <translation>&lt;b&gt;Esta opção permite exibir as configurações atuais da detecção da fala.&lt;/b&gt;&lt;br /&gt;Você pode modificar as configurações na janela das ‘Configurações’ ou no ‘Assistente de configurações do áudio’.</translation>
     </message>
     <message>
         <source>Signal values below this count as silence</source>
@@ -949,7 +949,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>Displays an always on top window with a push to talk button in it</source>
-        <translation>Exibir uma janela sempre na posição superior com um botão que serve para ‘Pressionar para falar’</translation>
+        <translation>Exibir uma janela que sempre permanece na posição superior com uma tecla que serve para ‘Pressionar a tecla para falar’</translation>
     </message>
     <message>
         <source>Display push to talk window</source>
@@ -1001,7 +1001,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>mute</source>
-        <translation>emudecer</translation>
+        <translation>silenciar</translation>
     </message>
     <message>
         <source>after</source>
@@ -1069,7 +1069,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>Mute cue</source>
-        <translation>Deixar mudo</translation>
+        <translation>Deixar silenciado</translation>
     </message>
     <message>
         <source>Br&amp;owse...</source>
@@ -1181,7 +1181,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>Speech is dynamically amplified by at most this amount</source>
-        <translation>A fala é amplificada dinamicamente até, no máximo, nesta quantidade</translation>
+        <translation>O áudio da fala é amplificado dinamicamente até, no máximo, este valor</translation>
     </message>
     <message>
         <source>Noise suppression strength</source>
@@ -1189,7 +1189,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>Echo cancellation mode</source>
-        <translation>Modo de cancelamento do eco</translation>
+        <translation>Modo de atenuação do eco</translation>
     </message>
     <message>
         <source>Path to audio file</source>
@@ -1205,11 +1205,11 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>Select what to do when being idle for a configurable amount of time. Default: nothing</source>
-        <translation>Selecione o que fazer quando estiver ausente após um período de inatividade por um período de tempo que pode ser configurado. O padrão é não fazer ‘nada’</translation>
+        <translation>Selecione o que fazer quando estiver ausente após um período de inatividade por um período de tempo que pode ser configurado. O padrão é ‘não fazer nada’</translation>
     </message>
     <message>
         <source>Gets played when you are trying to speak while being muted</source>
-        <translation>É reproduzido quando você tenta falar estando com o microfone silenciado</translation>
+        <translation>É reproduzido quando você tenta falar estando com o microfone desativado ou silenciado</translation>
     </message>
     <message>
         <source>Path to mute cue file. Use the &quot;browse&quot; button to open a file dialog.</source>
@@ -1229,7 +1229,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>The mute cue is an audio sample which plays when you are trying to speak while being muted</source>
-        <translation>O sinal de silêncio é uma amostra sonora que é reproduzida quando você tenta falar enquanto está com o microfone silenciado ou mudo</translation>
+        <translation>O sinal de silêncio é uma amostra sonora que é reproduzida quando você tenta falar enquanto está com o microfone desativado ou silenciado</translation>
     </message>
     <message>
         <source>Preview both audio cues</source>
@@ -1296,7 +1296,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>Disable echo cancellation.</source>
-        <translation>Desativar o cancelamento do eco.</translation>
+        <translation>Desativar a atenuação do eco.</translation>
     </message>
     <message>
         <source>milliseconds</source>
@@ -1363,15 +1363,15 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>This sets the minimum distance for sound calculations. The volume of other users&apos; speech will not decrease until they are at least this far away from you.</source>
-        <translation>Esta opção permite definir a distância mínima para os cálculos do som. O volume da fala de outros usuários não irá diminuir até que eles estejam, pelo menos, a esta distância de você.</translation>
+        <translation>Esta opção permite definir a distância mínima para os cálculos do som. O volume da fala das outras pessoas não irá diminuir até que eles estejam, pelo menos, a esta distância de você.</translation>
     </message>
     <message>
         <source>This sets the maximum distance for sound calculations. When farther away than this, other users&apos; speech volume will not decrease any further.</source>
-        <translation>Esta opção permite definir a distância máxima para os cálculos do som. A partir dessa distância, o volume da voz dos outros usuários não irá diminuir mais.</translation>
+        <translation>Esta opção permite definir a distância máxima para os cálculos do som. A partir desta distância, o volume da voz das outras pessoas não irá diminuir mais.</translation>
     </message>
     <message>
         <source>&lt;b&gt;This enables one of the loopback test modes.&lt;/b&gt;&lt;br /&gt;&lt;i&gt;None&lt;/i&gt; - Loopback disabled&lt;br /&gt;&lt;i&gt;Local&lt;/i&gt; - Emulate a local server.&lt;br /&gt;&lt;i&gt;Server&lt;/i&gt; - Request loopback from server.&lt;br /&gt;Please note than when loopback is enabled, no other users will hear your voice. This setting is not saved on application exit.</source>
-        <translation>&lt;b&gt;Esta opção permite ativar os métodos de testes do retorno.&lt;/b&gt;&lt;br /&gt;A opção ‘&lt;i&gt;Nenhum&lt;/i&gt;’, serve para desativar o retorno&lt;br /&gt;. A opção ‘&lt;i&gt;Local&lt;/i&gt;’, emula um servidor local.&lt;br /&gt;A opção ‘&lt;i&gt;Servidor&lt;/i&gt;’, solicita o retorno ao servidor.&lt;br /&gt;Por favor, observe que quando o retorno está ativado, nenhum outro usuário ouvirá a sua voz. Esta configuração não é salva ao finalizar o programa.</translation>
+        <translation>&lt;b&gt;Esta opção permite ativar os métodos de testes do retorno.&lt;/b&gt;&lt;br /&gt;A opção de ‘&lt;i&gt;Nenhum&lt;/i&gt;’ serve para desativar o retorno&lt;br /&gt;. A opção do ‘&lt;i&gt;Local&lt;/i&gt;’ emula um servidor local.&lt;br /&gt;A opção do ‘&lt;i&gt;Servidor&lt;/i&gt;’ solicita o retorno ao servidor.&lt;br /&gt;Por favor, observe que quando o retorno está ativado, nenhum outro usuário ouvirá a sua voz. Esta configuração não é salva ao finalizar o programa.</translation>
     </message>
     <message>
         <source>Volume</source>
@@ -1379,7 +1379,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>Volume of incoming speech</source>
-        <translation>Volume da fala que é recebida</translation>
+        <translation>Volume do áudio da fala que é recebido</translation>
     </message>
     <message>
         <source>&lt;b&gt;This adjusts the volume of incoming speech.&lt;/b&gt;&lt;br /&gt;Note that if you increase this beyond 100%, audio will be distorted.</source>
@@ -1597,7 +1597,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>Output delay of incoming speech</source>
-        <translation>Atraso na saída do áudio que é recebido</translation>
+        <translation>Atraso na saída do áudio da fala que é recebido</translation>
     </message>
     <message>
         <source>Jitter buffer time</source>
@@ -1609,7 +1609,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>During speech, the volume of other applications will be reduced by this amount</source>
-        <translation>Durante a reprodução do áudio, o volume dos outros programas irá diminuir nesta quantidade</translation>
+        <translation>Durante a reprodução do áudio, o volume dos outros programas irá diminuir neste valor</translation>
     </message>
     <message>
         <source>Minimum volume</source>
@@ -1804,15 +1804,15 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>This is the probability that the last frame (20 ms) was speech and not environment noise.&lt;br /&gt;Voice activity transmission depends on this being right. The trick with this is that the middle of a sentence is always detected as speech; the problem is the pauses between words and the start of speech. It&apos;s hard to distinguish a sigh from a word starting with &apos;h&apos;.&lt;br /&gt;If this is in bold font, it means Mumble is currently transmitting (if you&apos;re connected).</source>
-        <translation>Este é provavelmente o último quadro (20 ms) que era fala e não ruído ambiente.&lt;br /&gt;Transmissão da atividade vocal depende disto estar certo. O truque com isto é que o meio da sentença é sempre detectado como fala; o problema são as pausas entre as palavras e o começo da fala. É difícil distinguir um suspiro de uma palavra começando com &apos;h&apos;.&lt;br /&gt;Se isto está em negrito, significa que o Mumble está transmitindo atualmente (se você está conectado).</translation>
+        <translation>Este é provavelmente o último quadro (20 ms) que era fala e não era ruído do ambiente.&lt;br /&gt;A transmissão da ‘Ativação por voz’ depende da precisão desta estimativa. O desafio aqui é que o meio de uma frase é sempre detectado como fala, onde o problema está nas pausas entre as palavras e no início da fala. É difícil distinguir um suspiro ‘Ahhh...’ ou ‘Uff...’ de uma palavra que inicia com a letra ‘a’ ou ‘u’.&lt;br /&gt;Se este elemento estiver em negrito, então significa que o Mumble está transmitindo neste exato momento (caso você esteja conectado).</translation>
     </message>
     <message>
         <source>Configuration feedback</source>
-        <translation>Retroalimentação de configuração</translation>
+        <translation>Retroalimentação das configurações</translation>
     </message>
     <message>
         <source>Current audio bitrate</source>
-        <translation>Velocidade atual de transmissão de áudio</translation>
+        <translation>Velocidade atual da transmissão do áudio</translation>
     </message>
     <message>
         <source>Bitrate of last frame</source>
@@ -1820,58 +1820,58 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>DoublePush interval</source>
-        <translation>Intervalo de DuploPressionar</translation>
+        <translation>Intervalo de pressionar duas vezes a tecla</translation>
     </message>
     <message>
         <source>Time between last two Push-To-Talk presses</source>
-        <translation>Tempo entre os dois últimos pressionamentos de Pressionar-para-Falar</translation>
+        <translation>Intervalo de tempo entre os dois últimos pressionamentos que serve para ‘Pressionar a tecla para falar’</translation>
     </message>
     <message>
         <source>Speech Detection</source>
-        <translation>Deteção de fala</translation>
+        <translation>Detecção da fala</translation>
     </message>
     <message>
         <source>Current speech detection chance</source>
-        <translation>Probabilidade atual de deteção de fala</translation>
+        <translation>Probabilidade atual da detecção da fala</translation>
     </message>
     <message>
         <source>&lt;b&gt;This shows the current speech detection settings.&lt;/b&gt;&lt;br /&gt;You can change the settings from the Settings dialog or from the Audio Wizard.</source>
-        <translation>&lt;b&gt;Isso mostra as configurações atuais de detecção de fala.&lt;/b&gt;&lt;br /&gt;Você pode alterar as configurações na caixa de diálogo Configurações ou no Assistente de Áudio.</translation>
+        <translation>&lt;b&gt;Esta opção permite exibir as configurações atuais da detecção da fala.&lt;/b&gt;&lt;br /&gt;Você pode modificar as configurações na janela das ‘Configurações’ ou no ‘Assistente de configurações do áudio’.</translation>
     </message>
     <message>
         <source>Signal and noise power spectrum</source>
-        <translation>Espectro de potência de sinal e ruído</translation>
+        <translation>Espectro da potência do sinal e do ruído</translation>
     </message>
     <message>
         <source>Power spectrum of input signal and noise estimate</source>
-        <translation>Espectro de potência do sinal de entrada e estimativa de ruído</translation>
+        <translation>Espectro da potência do sinal da entrada e da estimativa do ruído</translation>
     </message>
     <message>
         <source>This shows the power spectrum of the current input signal (red line) and the current noise estimate (filled blue).&lt;br /&gt;All amplitudes are multiplied by 30 to show the interesting parts (how much more signal than noise is present in each waveband).&lt;br /&gt;This is probably only of interest if you&apos;re trying to fine-tune noise conditions on your microphone. Under good conditions, there should be just a tiny flutter of blue at the bottom. If the blue is more than halfway up on the graph, you have a seriously noisy environment.</source>
-        <translation>Mostra o espectro da potência do sinal de entrada atual (linha vermelha) e a estimativa de ruído atual (azul preenchido).&lt;br /&gt;Todas amplitudes são multiplicadas por 30 para mostrar as partes interessantes (quão mais sinal do que ruído está presente em cada banda de onda).&lt;br /&gt;Provavelmente isto só é de interesse se você está tentando afinar condições de ruído no seu microfone. Sob boas condições, deve haver apenas uma pequena agitação de azul no fundo. Se o azul é mais do que metade do gráfico, você tem um ambiente bem ruidoso.</translation>
+        <translation>Esta opção permite exibir o espectro da potência do sinal da entrada atual (linha em cor vermelha) e a estimativa do ruído atual (área preenchida em cor azul).&lt;br /&gt;Todas amplitudes são multiplicadas por 30 para evidenciar os aspectos relevantes (a proporção entre sinal e ruído em cada faixa de frequência).&lt;br /&gt;Provavelmente, isto só é útil se você esteja tentando ajustar as configurações do ruído no seu microfone. Em condições ideais, deve haver apenas uma leve oscilação azul na parte inferior. Se a área em cor azul ultrapassar a metade do gráfico, então significa que o ambiente apresenta níveis de ruído muito elevados.</translation>
     </message>
     <message>
         <source>Echo Analysis</source>
-        <translation>Análise de eco</translation>
+        <translation>Análises do eco</translation>
     </message>
     <message>
         <source>Weights of the echo canceller</source>
-        <translation>Pesos do anulador de eco</translation>
+        <translation>Pesos da atenuação do eco</translation>
     </message>
     <message>
         <source>This shows the weights of the echo canceller, with time increasing downwards and frequency increasing to the right.&lt;br /&gt;Ideally, this should be black, indicating no echo exists at all. More commonly, you&apos;ll have one or more horizontal stripes of bluish color representing time delayed echo. You should be able to see the weights updated in real time.&lt;br /&gt;Please note that as long as you have nothing to echo off, you won&apos;t see much useful data here. Play some music and things should stabilize. &lt;br /&gt;You can choose to view the real or imaginary parts of the frequency-domain weights, or alternately the computed modulus and phase. The most useful of these will likely be modulus, which is the amplitude of the echo, and shows you how much of the outgoing signal is being removed at that time step. The other viewing modes are mostly useful to people who want to tune the echo cancellation algorithms.&lt;br /&gt;Please note: If the entire image fluctuates massively while in modulus mode, the echo canceller fails to find any correlation whatsoever between the two input sources (speakers and microphone). Either you have a very long delay on the echo, or one of the input sources is configured wrong.</source>
-        <translation>Mostra os pesos do cancelador de ecos, com o tempo aumentando para baixo e a frequência para a direita.&lt;br /&gt;Idealmente, isto deve ser preto, indicando que nenhum eco existe. Mais comumente, você verá uma ou mais listras horizontais de tom azul representando eco com tempo atrasado. Você deve ser capaz de ver os pesos atualizados em tempo real.&lt;br /&gt;Por favor note que enquanto você não tiver nada para ecoar, você não verá muitos dados úteis aqui. Toque alguma música e as coisas devem estabilizar.&lt;br /&gt;Você pode escolher ver as partes reais ou imaginárias dos pesos no domínio da frequência, ou alternativamente a fase e o módulo calculados. Os mais úteis destes provavelmente serão o módulo, que é a amplitude do eco, e mostra quanto do sinal transmitido está sendo eliminado naquela etapa no tempo. Os outros modos de visão são mais úteis para pessoas que querem melhorar os algoritmos de anulação de echo.&lt;br /&gt;Por favor note: Se a imagem inteira flutua massivamente no modo de módulo, o anulador de eco falha ao encontrar qualquer correlação entre as duas fontes de entrada (alto-falantes e microfone). Ou você possui um atraso muito longo no eco, ou as fontes de entrada estão configuradas errado.</translation>
+        <translation>Esta opção permite exibir a intensidade da atenuação do eco, com o tempo aumentando na direção inferior e a frequência para a direita.&lt;br /&gt;Idealmente, a imagem deveria estar totalmente em cor preta, indicando que não há eco algum. Mas comumente, você observará uma ou mais listras horizontais em cor azul representando o eco com tempo atrasado. Você pode observar a atualização da intensidade em tempo real.&lt;br /&gt;Por favor, observe que se não houver nada que gere o eco, você não observará nenhum dado relevante aqui. Você pode reproduzir um arquivo de áudio de uma música e poderá visualizar a estabilização ocorrendo em tempo real.&lt;br /&gt;Você pode optar por visualizar as partes reais ou imaginárias da intensidade no domínio da frequência, ou alternativamente, a fase e o módulo calculados. O parâmetro mais útil é, provavelmente, os dados do módulo, que corresponde à amplitude do eco e indica quanto do sinal da saída está sendo removido em um determinado intervalo de tempo. Os outros modos de visualização são mais úteis para pessoas que querem melhorar os algoritmos da atenuação do eco.&lt;br /&gt;Por favor, atente-se de que se a imagem inteira apresentar flutuações intensas no modo de visualização por módulo, então significa que a atenuação do eco não conseguiu encontrar nenhuma correlação entre as duas fontes de entrada (alto-falantes e microfone). Isto pode ocorrer devido a um atraso muito longo no eco ou por causa de alguma configuração que não esteja correta em uma das fontes de entrada.</translation>
     </message>
     <message>
         <source>This is the audio bitrate of the last compressed frame (20 ms). The peak bitrate can be adjusted in the Settings dialog.</source>
-        <translation>Taxa de bits de áudio do último quadro comprimido (20 ms). O valor máximo da taxa de bits pode ser ajustado nas Configurações.</translation>
+        <translation>Esta é a taxa de bits do áudio do último quadro compactado (20 ms). O valor máximo da taxa de bits pode ser ajustado na janela das ‘Configurações’.</translation>
     </message>
 </context>
 <context>
     <name>AudioWizard</name>
     <message>
         <source>Audio Tuning Wizard</source>
-        <translation>Assistente para Ajuste do Áudio</translation>
+        <translation>Assistente de configurações do áudio</translation>
     </message>
     <message>
         <source>Introduction</source>
@@ -1879,7 +1879,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>Welcome to the Mumble Audio Wizard</source>
-        <translation>Bem-vindo ao Assistente para Ajuste do Áudio do Mumble</translation>
+        <translation>Seja bem-vindo ao assistente de configurações do áudio do Mumble</translation>
     </message>
     <message>
         <source>Finished</source>
@@ -1887,15 +1887,15 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>Enjoy using Mumble</source>
-        <translation>Desfrute do uso do Mumble</translation>
+        <translation>Desfrute do Mumble da melhor maneira possível</translation>
     </message>
     <message>
         <source>Device selection</source>
-        <translation>Escolha de dispositivo</translation>
+        <translation>Escolha o dispositivo</translation>
     </message>
     <message>
         <source>Selecting the input and output device to use with Mumble.</source>
-        <translation>Selecionar o dispositivo de entrada e saída para usar com o Mumble.</translation>
+        <translation>Selecionar o dispositivo de entrada e de saída a ser utilizado com o Mumble.</translation>
     </message>
     <message>
         <source>This is the device your microphone is connected to.</source>
@@ -1907,7 +1907,7 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>Input method for audio</source>
-        <translation>Método de entrada para áudio</translation>
+        <translation>Método de entrada do áudio</translation>
     </message>
     <message>
         <source>Device</source>
@@ -1915,60 +1915,60 @@ Este valor permite especificar o número máximo de usuários que são permitido
     </message>
     <message>
         <source>Input device to use</source>
-        <translation>Dispositivo de entrada a usar</translation>
+        <translation>Dispositivo de entrada a ser utilizado</translation>
     </message>
     <message>
         <source>&lt;b&gt;Selects which sound card to use for audio input.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Seleciona qual placa de som a usar para entrada de áudio.&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Selecionar qual placa de som a ser utilizada para a entrada de áudio.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Cancel echo from headset or speakers</source>
-        <translation>Anular eco das caixas de som ou fones de ouvido</translation>
+        <translation>Atenuar o eco das caixas de som ou dos fones de ouvido</translation>
     </message>
     <message>
         <source>Use echo cancellation</source>
-        <translation>Usar anulação de eco</translation>
+        <translation>Utilizar a atenuação do eco</translation>
     </message>
     <message>
         <source>This enables echo cancellation of outgoing audio, which helps both on speakers and on headsets.</source>
-        <translation>Isto ativa a anulação de eco para o áudio enviado, o que ajuda em ambos fones de ouvido e alto-falantes.</translation>
+        <translation>Esta opção permite ativar a atenuação do eco para o áudio que é enviado, o que ajuda tanto ao utilizar os fones de ouvido quanto os alto-falantes.</translation>
     </message>
     <message>
         <source>This is the device your speakers or headphones are connected to.</source>
-        <translation>Este é o dispositivo ao qual seus alto-falantes ou fones de ouvido estão conectados.</translation>
+        <translation>Este é o dispositivo ao qual os seus alto-falantes ou fones de ouvido estão conectados.</translation>
     </message>
     <message>
         <source>Output method for audio</source>
-        <translation>Método de saída para áudio</translation>
+        <translation>Método de saída do áudio</translation>
     </message>
     <message>
         <source>Output device to use</source>
-        <translation>Dispositivo de saída a usar</translation>
+        <translation>Dispositivo de saída a ser utilizado</translation>
     </message>
     <message>
         <source>&lt;b&gt;Selects which sound card to use for audio Output.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Seleciona qual placa de som a usar para saída de áudio.&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Selecionar qual placa de som a ser utilizada para a saída de áudio.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Enable positional audio</source>
-        <translation>Ativar áudio posicional</translation>
+        <translation>Ativar o áudio posicional</translation>
     </message>
     <message>
         <source>Allows positioning of sound</source>
         <oldsource>Allows positioning of sound.</oldsource>
-        <translation>Permitir posicionamento de som</translation>
+        <translation>Permitir o posicionamento de som</translation>
     </message>
     <message>
         <source>Input Device</source>
-        <translation>Dispositivo de Entrada</translation>
+        <translation>Dispositivo de entrada</translation>
     </message>
     <message>
         <source>Output Device</source>
-        <translation>Dispositivo de Saída</translation>
+        <translation>Dispositivo de saída</translation>
     </message>
     <message>
         <source>This allows Mumble to use positional audio to place voices.</source>
-        <translation>Isto permite que o Mumble use áudio posicional para posicionar vozes.</translation>
+        <translation>Esta opção permite que o Mumble utilize o áudio posicional para posicionar as vozes.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -1979,10 +1979,10 @@ You should hear a voice sample. Change the slider below to the lowest value whic
 &lt;/p&gt;
 </source>
         <translation>&lt;p&gt;
-Para manter a latência em um mínimo absoluto, é importante que o buffer na placa de som tenha menor tamanho possível. No entanto, muitas placas de som anunciam precisar de um buffer muito menor do que elas realmente aceitam, então o único modo de configurar este valor é por tentativa e erro.
+Para manter a latência no nível mais baixo possível, é importante tentar utilizar o menor ‘buffer’ de áudio possível na placa de som. No entanto, muitas placas de som informam que exigem um ‘buffer’ muito menor do que aquele com o qual realmente conseguem operar, portanto, a única maneira de definir este valor é por meio de tentativas e erros.
 &lt;/p&gt;
 &lt;p&gt;
-Você deve ouvir um exemplo de fala. Mude a barra deslizante abaixo para o menor valor que garanta &lt;b&gt;nenhuma&lt;/b&gt; interrupção ou irregularidade no som. Por favor note que o eco local é desativado durante este teste.
+Você deverá ouvir uma amostra de voz durante os testes. Em seguida, ajuste o controle deslizante para baixo, tente definir o menor valor possível e que &lt;b&gt;não&lt;/b&gt; cause interrupções ou instabilidades no som. Por favor, observe que o eco local é desativado durante este teste.
 &lt;/p&gt;
 </translation>
     </message>
@@ -1992,7 +1992,7 @@ Você deve ouvir um exemplo de fala. Mude a barra deslizante abaixo para o menor
     </message>
     <message>
         <source>This sets the amount of data to pre-buffer in the output buffer. Experiment with different values and set it to the lowest which doesn&apos;t cause rapid jitter in the sound.</source>
-        <translation>Configura a quantidade de dados a pré-armazenar no buffer de saída. Experimente com diferentes valores e use o menor que não cause irregularidades no som.</translation>
+        <translation>Esta opção permite definir a quantidade de dados a serem pré-armazenados no ‘buffer’ de saída. Experimente diferentes valores e escolha o menor deles que não cause irregularidades e instabilidades acentuadas no som.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -2003,24 +2003,24 @@ Speak loudly, as when you are annoyed or excited. Decrease the volume in the sou
 &lt;/p&gt;
 </source>
         <translation>&lt;p&gt;
-Abra seus painel de controle de som e vá para as configurações de gravação. Tenha certeza de que o microfone está marcado como ativo e com o máximo de volume. Se houver uma opção para ativar o &quot;Aumento de sensibilidade&quot;, certifique-se de marcá-la.
+Inicie o painel de controle de som e acesse as opções de configurações da gravação. Certifique-se de que o microfone esteja selecionado como a entrada ativa e com o volume de gravação no volume máximo. Se houver uma opção que permita ativar o ‘Aumento de sensibilidade do microfone’ (Microphone Boost), certifique-se de selecioná-la para ativá-la.
 &lt;/p&gt;
 &lt;p&gt;
-Fale alto, como quando você está incomodado ou animado. Diminua o volume no painel de controle até que a barra baixo fique o mais alto possível no azul e verde, mas &lt;b&gt;não&lt;/b&gt; na zona vermelha enquanto você fala.
+Fale em voz alta, como se você estivesse irritado ou empolgado. Ajuste o volume no painel de controle de som, ou seja, diminua o volume até que a barra fique abaixo e o mais alto possível, dentro das faixas nas cores azul e verde, mas &lt;b&gt;sem&lt;/b&gt; atingir na área em cor vermelha enquanto você fala.
 &lt;/p&gt;
 </translation>
     </message>
     <message>
         <source>Positional Audio</source>
-        <translation>Áudio Posicional</translation>
+        <translation>Áudio posicional</translation>
     </message>
     <message>
         <source>Adjusting attenuation of positional audio.</source>
-        <translation>Ajustar atenuação do áudio posicional.</translation>
+        <translation>Ajustar a atenuação do áudio posicional.</translation>
     </message>
     <message>
         <source>Use headphones instead of speakers</source>
-        <translation>Use fones de ouvido ao invés de alto-falantes</translation>
+        <translation>Utilizar os fones de ouvido ao invés dos alto-falantes</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -2031,32 +2031,32 @@ Mumble is under continuous development, and the development team wants to focus 
 &lt;/p&gt;
 </source>
         <translation>&lt;p&gt;
-Parabéns. Você deve estar pronto para aproveitar uma experiência de som mais rica com o Mumble.
+Parabéns. Agora você já deve estar pronto para ter uma experiência de som mais rica e poderá aproveitar as funcionalidades do Mumble.
 &lt;/p&gt;
 &lt;p&gt;
-O Mumble está sob constante desenvolvimento, e a equipe de desenvolvimento quer se focar nos recursos que beneficiem a maioria dos usuários. Para este fim, o Mumble suporta o envio de estatísticas anônimas sobre a sua configuração para os desenvolvedores. Estas estatísticas são essenciais para o desenvolvimento futuro, e também asseguram que recursos que você use não serão depreciados.
+Saiba que, o Mumble está em constante desenvolvimento e que a equipe de desenvolvedores tem a intenção de focar na criação de novas funcionalidades que beneficiam o maior número possível de usuários. Para isso, o Mumble possibilita o envio de estatísticas anônimas sobre as suas configurações para os desenvolvedores. Estas estatísticas são fundamentais para o desenvolvimento futuro, e também, asseguram que as funcionalidades que você utiliza não sejam descontinuadas no programa.
 &lt;/p&gt;
 </translation>
     </message>
     <message>
         <source>Use headphones</source>
-        <translation>Usar fones de ouvido</translation>
+        <translation>Utilizar os fones de ouvido</translation>
     </message>
     <message>
         <source>This ignores the OS speaker configuration and configures the positioning for headphones instead.</source>
-        <translation>Ignora a configuração de alto-falantes do SO e configura o posicionamento para fones de ouvido em seu lugar.</translation>
+        <translation>Esta opção permite ignorar as configurações dos alto-falantes do sistema operacional e, ao invés disso, permite configurar o posicionamento do áudio para os fones de ouvido.</translation>
     </message>
     <message>
         <source>Volume tuning</source>
-        <translation>Ajuste de Volume</translation>
+        <translation>Ajustar o volume</translation>
     </message>
     <message>
         <source>Tuning microphone hardware volume to optimal settings.</source>
-        <translation>Ajustando o volume do hardware para níveis ideais.</translation>
+        <translation>Ajustar o volume do microfone para os níveis ideais.</translation>
     </message>
     <message>
         <source>Now talk softly, as you would when talking late at night and you don&apos;t want to disturb anyone. Adjust the slider below so that the bar moves into green when you talk, but stays blue while you&apos;re silent.</source>
-        <translation>Agora fale suavemente, como você falaria tarde da noite, quando você não quer perturbar ninguém. Ajuste a barra de rolagem abaixo de modo que a barra se mova até o verde quando você fala, mas permaneça no azul do contrário.</translation>
+        <translation>Agora, fale suavemente e em voz baixa, exatamente como você faria ao conversar tarde da noite e como se não quisesse incomodar ninguém na sua casa que estivesse dormindo. Ajuste o controle deslizante para baixo de modo que a barra se mova até o sinal ficar em cor verde enquanto você falar, mas mantenha os níveis em cor azul enquanto você estiver em silêncio.</translation>
     </message>
     <message>
         <source>Voice Activity Detection</source>
@@ -2064,11 +2064,11 @@ O Mumble está sob constante desenvolvimento, e a equipe de desenvolvimento quer
     </message>
     <message>
         <source>Letting Mumble figure out when you&apos;re talking and when you&apos;re silent.</source>
-        <translation>Permitir que o Mumble suponha quando você está falando e quando você está calado.</translation>
+        <translation>Permitir que o Mumble tente identificar quando você está falando e quando você está em silêncio.</translation>
     </message>
     <message>
         <source>This will help Mumble figure out when you are talking. The first step is selecting which data value to use.</source>
-        <translation>Ajuda o Mumble a supor quando você fala. O primeiro passo é selecionar que valor de dados a usar.</translation>
+        <translation>Esta opção permite que o Mumble tente identificar quando você está falando. O primeiro passo é selecionar qual valor de dados devem ser utilizados.</translation>
     </message>
     <message>
         <source>Raw amplitude from input</source>
@@ -2081,19 +2081,19 @@ O Mumble está sob constante desenvolvimento, e a equipe de desenvolvimento quer
     <message>
         <source>Next you need to adjust the following slider. The first few utterances you say should end up in the green area (definitive speech). While talking, you should stay inside the yellow (might be speech) and when you&apos;re not talking, everything should be in the red (definitively not speech).</source>
         <oldsource>Next you need to adjust the following two sliders. The first few utterances you say should end up in the green area (definitive speech). While talking, you should stay inside the yellow (might be speech) and when you&apos;re not talking, everything should be in the red (definitively not speech).</oldsource>
-        <translation>A seguir você precisa ajustar a seguinte barra de rolagem. As primeiras palavras que você falar devem chegar a área verde (definitivamente fala). Enquanto você fala você deve ficar dentro do amarelo (pode ser fala) e quando você não estiver falando tudo deve ficar no vermelho (definitivamente não é fala).</translation>
+        <translation>Em seguida, você precisa ajustar o controle deslizante da barra de rolagem. As primeiras palavras que você falar devem ser identificadas com os níveis da área em cor verde (definitivamente é uma fala). Enquanto você estiver falando, o indicador deve permanecer na área em cor amarela (possivelmente é uma fala), e quando você não estiver falando, os níveis devem ser exibidos em cor vermelha (definitivamente não é uma fala).</translation>
     </message>
     <message>
         <source>Device tuning</source>
-        <translation>Ajuste de dispositivo</translation>
+        <translation>Ajustar o dispositivo</translation>
     </message>
     <message>
         <source>Changing hardware output delays to their minimum value.</source>
-        <translation>Alterar os atrasos de saída de hardware para o seu valor mínimo.</translation>
+        <translation>Alterar os atrasos da saída do dispositivo para o seu valor mínimo.</translation>
     </message>
     <message>
         <source>Submit anonymous statistics to the Mumble project</source>
-        <translation>Enviar estatísticas anônimas ao projeto Mumble</translation>
+        <translation>Enviar anonimamente as estatísticas aos desenvolvedores do Mumble</translation>
     </message>
     <message>
         <source>Push To Talk:</source>
@@ -2101,15 +2101,15 @@ O Mumble está sob constante desenvolvimento, e a equipe de desenvolvimento quer
     </message>
     <message>
         <source>Quality &amp; Notifications</source>
-        <translation>Qualidade &amp; Notificações</translation>
+        <translation>Qualidade e notificações</translation>
     </message>
     <message>
         <source>Adjust quality and notification settings.</source>
-        <translation>Ajustar qualidade e configurações de notificações.</translation>
+        <translation>Ajustar a qualidade e as configurações das notificações.</translation>
     </message>
     <message>
         <source>Quality settings</source>
-        <translation>Configurações de qualidade</translation>
+        <translation>Configurações da qualidade</translation>
     </message>
     <message>
         <source>Low</source>
@@ -2121,15 +2121,15 @@ O Mumble está sob constante desenvolvimento, e a equipe de desenvolvimento quer
     </message>
     <message>
         <source>Notification settings</source>
-        <translation>Configurações de notificação</translation>
+        <translation>Configurações das notificações</translation>
     </message>
     <message>
         <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>Usar Texto-para-Fala para ler mensagens de notificação para você.</translation>
+        <translation>Utilizar a funcionalidade da conversão do ‘Texto para fala’ para que notificações e mensagens sejam lidas para você.</translation>
     </message>
     <message>
         <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>Desativar Texto-para-Fala e usar sons em seu lugar.</translation>
+        <translation>Desativar a funcionalidade da conversão do ‘Texto para fala’ e utilizar os sons em seu lugar.</translation>
     </message>
     <message>
         <source>%1 ms</source>
@@ -2137,11 +2137,11 @@ O Mumble está sob constante desenvolvimento, e a equipe de desenvolvimento quer
     </message>
     <message>
         <source>Enables attenuation of other applications while users talk to you</source>
-        <translation>Ativa a atenuação de outros aplicativos enquanto usuários falam com você</translation>
+        <translation>Ativar a atenuação dos outros programas enquanto as pessoas conversam com você</translation>
     </message>
     <message>
         <source>Attenuate applications while other users talk</source>
-        <translation>Atenuar aplicativos enquanto outros falam</translation>
+        <translation>Atenuar os programas enquanto as outras pessoas conversam</translation>
     </message>
     <message>
         <source>High</source>
@@ -2149,27 +2149,27 @@ O Mumble está sob constante desenvolvimento, e a equipe de desenvolvimento quer
     </message>
     <message>
         <source>Custom</source>
-        <translation>Pessoal</translation>
+        <translation>Personalizado</translation>
     </message>
     <message>
         <source>You already set a customized quality configuration in Mumble. Select this setting to keep it.</source>
-        <translation>Você já escolheu uma configuração pessoal de qualidade no Mumble. Selecione esta opção para mantê-la.</translation>
+        <translation>Você já definiu uma configuração pessoal da qualidade no Mumble. Selecione esta opção para mantê-la definida.</translation>
     </message>
     <message>
         <source>Enables attenuation of other applications while users talk to you. This means that as soon someone starts to speak to you in Mumble, the sound of all other applications (like audio players) will get attenuated so you can hear them more clearly.</source>
-        <translation>Ativa a atenuação de outros aplicativos enquanto usuários falam com você. Isso significa que, assim que alguém começa a falar com você no Mumble, o som de todos os outros programas (como reprodutores de áudio) será atenuado para que você possa ouvi-los mais claramente.</translation>
+        <translation>Ativar a atenuação dos outros programas enquanto as outras pessoas conversam com você. Isto significa que, assim que alguém começar a falar com você no Mumble, o som de todos os outros programas (como reprodutores de áudio) será atenuado para que você possa ouvir a pessoa com mais clareza.</translation>
     </message>
     <message>
         <source>Apply some high contrast optimizations for visually impaired users</source>
-        <translation>Aplica algumas otimizações de alto contraste para usuários com deficiência visual</translation>
+        <translation>Aplicar algumas otimizações do alto contraste para os usuários que possuem algum tipo de deficiência visual</translation>
     </message>
     <message>
         <source>Use high contrast graphics</source>
-        <translation>Usar gráficos de alto contraste</translation>
+        <translation>Utilizar os gráficos do alto contraste</translation>
     </message>
     <message>
         <source>Keep custom Text-To-Speech settings.</source>
-        <translation>Manter configurações personalizadas de Texto-para-Fala.</translation>
+        <translation>Manter as configurações personalizadas da funcionalidade da conversão do ‘Texto para fala’.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -2188,50 +2188,50 @@ Speak loudly, as when you are annoyed or excited. Decrease the volume in the sou
 </oldsource>
         <comment>For high contrast mode</comment>
         <translation>&lt;p&gt;
-Abra o seu painel de controle de som e bá para as configurações de gravação. Certifique-se de que o Microfone está seleciona como a entrada ativa e está com o máximo de volume. Se há uma opção para ativar o &quot;Aumento de sensibilidade&quot; lembre-se de marcá-la.
+Inicie o painel de controle de som e acesse as opções de configurações da gravação. Certifique-se de que o microfone esteja selecionado como a entrada ativa e com o volume de gravação no volume máximo. Se houver uma opção que permita ativar o ‘Aumento de sensibilidade do microfone’ (Microphone Boost), certifique-se de selecioná-la para ativá-la.
 &lt;/p&gt;
 &lt;p&gt;
-Fale alto, como quando você está incomodado ou animado. Diminua o volume no painel de controle até que a barra abaixo fique o mais alto possível na listrada e vazia, mas &lt;b&gt;não&lt;/b&gt; na zona xadrez enquanto você fala.
+Fale em voz alta, como se você estivesse irritado ou empolgado. Ajuste o volume no painel de controle de som, ou seja, diminua o volume até que a barra fique abaixo e o mais alto possível, dentro da área com faixas ou da área vazia, mas &lt;b&gt;sem&lt;/b&gt; atingir na área com as marcações cruzadas enquanto você fala.
 &lt;/p&gt;
 </translation>
     </message>
     <message>
         <source>Now talk softly, as you would when talking late at night and you don&apos;t want to disturb anyone. Adjust the slider below so that the bar moves into empty zone when you talk, but stays in the striped one while you&apos;re silent.</source>
         <comment>For high contrast mode</comment>
-        <translation>Agora fale suavemente, como você falaria tarde da noite, quando você não quer perturbar ninguém. Ajuste a barra de rolagem abaixo de modo que a barra se mova até a zona vazia quando você fala, mas, permaneça na listrada assim que você ficar em silêncio.</translation>
+        <translation>Agora, fale suavemente e em voz baixa, exatamente como você faria ao conversar tarde da noite e como se não quisesse incomodar ninguém na sua casa que estivesse dormindo. Ajuste o controle deslizante para baixo de modo que a barra se mova até a área vazia quando você fala, mas permaneça na área listrada enquanto você estiver em silêncio.</translation>
     </message>
     <message>
         <source>Next you need to adjust the following slider. The first few utterances you say should end up in the empty area (definitive speech). While talking, you should stay inside the striped (might be speech) and when you&apos;re not talking, everything should be in the crisscrossed (definitively not speech).</source>
         <comment>For high contrast mode</comment>
-        <translation>A seguir você precisa ajustar a barra de rolagem abaixo. As primeiras palavras que você falar devem chegar até a área vazia (definitivamente fala). Enquanto você fala, ela deve ficar dentro da área listrada (pode ser fala) e, quando você não estiver falando, tudo deve ficar na área xadrez (definitivamente não é fala).</translation>
+        <translation>Em seguida, você precisa ajustar o controle deslizante da barra de rolagem. As primeiras palavras que você falar devem ser identificadas com os níveis da área vazia (definitivamente é uma fala). Enquanto você estiver falando, o indicador deve permanecer na área listrada (possivelmente é uma fala), e quando você não estiver falando, os níveis devem ser exibidos na área com as linhas cruzadas (definitivamente não é uma fala).</translation>
     </message>
     <message>
         <source>In this configuration Mumble will use a &lt;b&gt;low amount of bandwidth&lt;/b&gt;. This will inevitably result in high latency and poor quality. Choose this only if your connection cannot handle the other settings. (16kbit/s, 60ms per packet)</source>
-        <translation>Nesta configuração o Mumble usará &lt;b&gt;baixa quantia de banda&lt;/b&gt;. Isso inevitavelmente resultará em alta latência e qualidade ruim. Escolha essa opção somente se sua conexão não suportar as outras configurações. (16kbit/s, 60ms por pacote)</translation>
+        <translation>Nesta configuração, o Mumble utilizará uma &lt;b&gt;baixa quantidade de largura de banda&lt;/b&gt;. Isto inevitavelmente resultará em alta latência e uma qualidade ruim. Escolha esta opção somente se a sua conexão não suportar as outras configurações. (16kbit/s, 60ms por pacote)</translation>
     </message>
     <message>
         <source>This is the &lt;b&gt;recommended default&lt;/b&gt; configuration. It provides a good balance between quality, latency, and bandwidth usage. (40kbit/s, 20ms per packet)</source>
-        <translation>Esta é a configuração &lt;b&gt;padrão recomendada&lt;/b&gt;. Ela fornece um bom equilíbrio entre qualidade, latência e uso de banda. (40 bit/s, 20ms por pacote)</translation>
+        <translation>Esta é a configuração é a &lt;b&gt;padrão recomendada&lt;/b&gt;. Porque proporciona um bom equilíbrio entre a qualidade, latência e a utilização da largura de banda. (40kbit/s, 20ms por pacote)</translation>
     </message>
     <message>
         <source>This configuration is only recommended for use in setups where bandwidth is not an issue, like a LAN. It provides the lowest latency supported by Mumble and &lt;b&gt;high quality&lt;/b&gt;. (72kbit/s, 10ms per packet)</source>
-        <translation>Esta configuração só é recomendada em situações em que a largura de banda não é problema, como uma rede local. Ela fornece a menor latência suportada pelo Mumble e &lt;b&gt;alta qualidade&lt;/b&gt;. (72kbit/s, 10ms por pacote)</translation>
+        <translation>Esta configuração é recomendada somente nas situações em que a largura de banda não é um problema, como em uma rede local. Porque proporciona a menor latência suportada pelo Mumble e uma &lt;b&gt;alta qualidade&lt;/b&gt;. (72kbit/s, 10ms por pacote)</translation>
     </message>
     <message>
         <source>&lt;b&gt;This is the input method to use for audio.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Esse é o método de entrada a usar para áudio.&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Este é o método de entrada a ser utilizado para o áudio.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;b&gt;This is the Output method to use for audio.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Esse é o método de saída a usar para áudio.&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Este é o método de saída a ser utilizado para o áudio.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This is the audio tuning wizard for Mumble. This will help you correctly set the input levels of your sound card, and also set the correct parameters for sound processing in Mumble. &lt;/p&gt;&lt;p&gt;Please be aware that as long as this wizard is active, audio will be looped locally to allow you to listen to it, and no audio will be sent to the server. &lt;/p&gt;&lt;p&gt;Note that you can cancel this wizard at any time without it having an effect on your current audio systems. The settings are only applied once this wizard has been completed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Essa é a assistente de ajuste de áudio do Mumble. Isso ajudará você a definir corretamente os níveis de entrada da sua placa de som, e também pode definir os parâmetros corretos para processamento sonoro no Mumble. &lt;/p&gt;&lt;p&gt;Por favor, saiba que enquanto a assistente estiver ativa, o áudio será retornado localmente para permitir que você escute-o, e nenhum som será enviado para o servidor. &lt;/p&gt;&lt;p&gt;Note que você pode cancelar essa assistente a qualquer momento sem que isso afete seus sistemas de som atuais. As configurações só são alteradas uma vez que a assistente seja finalizada.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Este é o assistente de configurações do áudio do Mumble, você pode definir corretamente os níveis de entrada da sua placa de som, bem como, os parâmetros adequados para o processamento do áudio no Mumble. &lt;/p&gt;&lt;p&gt;Por favor, observe que enquanto este assistente estiver ativo, o áudio será reproduzido localmente para permitir que você escute-o e nenhum som será enviado para o servidor. &lt;/p&gt;&lt;p&gt;Você pode cancelar esta assistente a qualquer momento sem que isso afete as suas configurações de áudio atuais. As configurações só serão aplicadas após você fechar este assistente de configurações.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mumble supports positional audio for some games, and will position the voice of other users relative to their position in game. Depending on their position, the volume of the voice will be changed between the speakers to simulate the direction and distance the other user is at. Such positioning depends on your speaker configuration being correct in your operating system, so a test is done here. &lt;/p&gt;&lt;p&gt;The graph below shows the position of &lt;span style=&quot; color:#56b4e9;&quot;&gt;you&lt;/span&gt;, the &lt;span style=&quot; color:#d55e00;&quot;&gt;speakers&lt;/span&gt; and a &lt;span style=&quot; color:#009e73;&quot;&gt;moving sound source&lt;/span&gt; as if seen from above. You should hear the audio move between the channels. &lt;/p&gt;&lt;p&gt;You can also use your mouse to position the &lt;span style=&quot; color:#009e73;&quot;&gt;sound source&lt;/span&gt; manually.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;O Mumble suporta áudio posicional para alguns jogos, e vai posicionar a voz de outros usuários relativo a posição delos no jogo. Dependendo da posição delas, o volume da voz será alterado nos alto-falantes para simular a direção e distância que o outro usuário está. Tal posicionamento depende da configuração do seu alto-falante estar correta no seu sistema operativo, então um teste é feito aqui. &lt;/p&gt;&lt;p&gt;O gráfico abaixo mostra a posição de &lt;span style=&quot; color:#56b4e9;&quot;&gt;você&lt;/span&gt;, os &lt;span style=&quot; color:#d55e00;&quot;&gt;alto-falantes&lt;/span&gt; e uma &lt;span style=&quot; color:#009e73;&quot;&gt;fonte móvel de áudio&lt;/span&gt; vista de cima. Você deve ouvir o áudio mover-se entre os canais.&lt;/p&gt;&lt;p&gt;Você também pode usar o mouse para posicionar a &lt;span style=&quot; color:#009e73;&quot;&gt;fonte sonora&lt;/span&gt; manualmente.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;O Mumble oferece suporte ao áudio posicional em alguns jogos, posicionando a voz das outras pessoas de acordo com a localização deles dentro do jogo. Dependendo da posição de cada jogador no jogo, o volume da voz será ajustado nos alto-falantes para simular a direção e a distância em que o outro jogador está. Este posicionamento depende das configurações dos seus alto-falantes estarem corretas no seu sistema operacional, por isso, um teste é realizado aqui.&lt;/p&gt;&lt;p&gt;O gráfico abaixo exibe a &lt;span style=&quot; color:#56b4e9;&quot;&gt;sua posição&lt;/span&gt; (você), a dos &lt;span style=&quot; color:#d55e00;&quot;&gt;alto-falantes&lt;/span&gt; e a de uma &lt;span style=&quot; color:#009e73;&quot;&gt;fonte sonora em movimento&lt;/span&gt; como se fossem vistas de cima. Você deve ouvir o áudio se deslocando entre os canais.&lt;/p&gt;&lt;p&gt;Você também pode utilizar o cursor ou a seta para posicionar a &lt;span style=&quot; color:#009e73;&quot;&gt;fonte sonora&lt;/span&gt; manualmente.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Maximum amplification</source>
@@ -2239,51 +2239,51 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>No buttons assigned</source>
-        <translation>Nenhuma tecla atribuída</translation>
+        <translation>Nenhuma tecla foi atribuída</translation>
     </message>
     <message>
         <source>Audio input system</source>
-        <translation type="unfinished">Sistema de entrada de áudio</translation>
+        <translation>Sistema de entrada do áudio</translation>
     </message>
     <message>
         <source>Audio input device</source>
-        <translation type="unfinished">Dispositivo de entrada de áudio</translation>
+        <translation>Dispositivo de entrada do áudio</translation>
     </message>
     <message>
         <source>Select audio output device</source>
-        <translation>Selecione o dispositivo de saída de áudio</translation>
+        <translation>Selecione o dispositivo de saída do áudio</translation>
     </message>
     <message>
         <source>Audio output system</source>
-        <translation>Sistema de saída de áudio</translation>
+        <translation>Sistema de saída do áudio</translation>
     </message>
     <message>
         <source>Audio output device</source>
-        <translation>Dispositivo de saída de áudio</translation>
+        <translation>Dispositivo de saída do áudio</translation>
     </message>
     <message>
         <source>The Mumble positional audio system enables users to link the relative position of their voice to third party applications such as games.</source>
-        <translation>O sistema de áudio posicional do Mumble permite que os usuários compartilhem a posição relativa de suas vozes com programas de terceiros, como jogos.</translation>
+        <translation>O sistema do áudio posicional do Mumble permite que os usuários compartilhem a posição relativa das suas vozes com os programas de terceiros, como os jogos e os emuladores de jogos.</translation>
     </message>
     <message>
         <source>Output delay for incoming speech</source>
-        <translation>Atraso de saída do áudio recebido</translation>
+        <translation>Atraso na saída do áudio da fala que é recebido</translation>
     </message>
     <message>
         <source>Maximum amplification of input sound</source>
-        <translation type="unfinished">Amplificação máxima do som de entrada</translation>
+        <translation>Amplificação máxima do som da entrada</translation>
     </message>
     <message>
         <source>Speech is dynamically amplified by at most this amount</source>
-        <translation>O áudio é amplificado dinamicamente até, no máximo, essa quantidade</translation>
+        <translation>O áudio da fala é amplificado dinamicamente até, no máximo, este valor</translation>
     </message>
     <message>
         <source>Voice activity detection level</source>
-        <translation>Nível de detecção da ativação por voz</translation>
+        <translation>Nível da detecção da ativação por voz</translation>
     </message>
     <message>
         <source>This will set the range in which Mumble will consider a signal speech. Increase value to make voice activation more sensitive.</source>
-        <translation>Define o intervalo no qual o Mumble considera como sinal de fala. Aumente o valor para fazer a ativação de voz mais sensível.</translation>
+        <translation>Esta opção permite definir o intervalo no qual o Mumble considerará um sinal como fala. Aumente o valor para tornar a ativação por voz mais sensível.</translation>
     </message>
     <message>
         <source>Push to talk</source>
@@ -2291,7 +2291,7 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>Use the &quot;push to talk shortcut&quot; button to assign a key</source>
-        <translation>Use o botão de atalho do &quot;Pressione para Falar&quot; para definir uma tecla</translation>
+        <translation>Utilize o atalho que serve para ‘Pressionar uma tecla para falar’ para definir uma tecla para esta funcionalidade</translation>
     </message>
     <message>
         <source>Set push to talk shortcut</source>
@@ -2299,22 +2299,22 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>This will open a shortcut edit dialog</source>
-        <translation>Isso abrirá uma janela de edição de atalhos</translation>
+        <translation>Esta opção permite exibir uma janela de edição das teclas de atalho</translation>
     </message>
     <message>
         <source>Graphical positional audio simulation view</source>
-        <translation>Visualização gráfica da simulação de áudio posicional</translation>
+        <translation>Visualização gráfica da simulação do áudio posicional</translation>
     </message>
     <message>
         <source>This visually represents the positional audio that is currently being played</source>
-        <translation>Representa visualmente o áudio posicional que está sendo reproduzido no momento</translation>
+        <translation>Esta opção permite exibir uma representação gráfica do áudio posicional que está sendo reproduzido neste exato momento</translation>
     </message>
 </context>
 <context>
     <name>BanDialog</name>
     <message>
         <source>Banning user</source>
-        <translation>Banindo usuário</translation>
+        <translation>Banir um usuário</translation>
     </message>
     <message>
         <source>Enter reason</source>
@@ -2322,11 +2322,11 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>Ban User Certificate</source>
-        <translation>Banir certificado de usuário</translation>
+        <translation>Banir o certificado do usuário</translation>
     </message>
     <message>
         <source>Ban IP</source>
-        <translation>Banir endereço IP</translation>
+        <translation>Banir o endereço do IP</translation>
     </message>
     <message>
         <source>Ban</source>
@@ -2338,14 +2338,14 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>Banning user %1</source>
-        <translation>Banindo usuário %1</translation>
+        <translation>Banindo o usuário %1</translation>
     </message>
 </context>
 <context>
     <name>BanEditor</name>
     <message>
         <source>Mumble - Edit Bans</source>
-        <translation>Mumble - Editar Banimentos</translation>
+        <translation>Editar os banimentos que foram feitos no Mumble</translation>
     </message>
     <message>
         <source>&amp;Address</source>
@@ -2369,11 +2369,11 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>User</source>
-        <translation>Usuária</translation>
+        <translation>Usuário</translation>
     </message>
     <message>
         <source>Hash</source>
-        <translation>Hash</translation>
+        <translation>Identificador</translation>
     </message>
     <message>
         <source>&amp;Add</source>
@@ -2385,23 +2385,23 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>&amp;Remove</source>
-        <translation>&amp;Eliminar</translation>
+        <translation>&amp;Remover</translation>
     </message>
     <message>
         <source>Ban List</source>
-        <translation>Lista de Banidas</translation>
+        <translation>Lista de banimentos</translation>
     </message>
     <message>
         <source>Search field</source>
-        <translation>Campo de busca</translation>
+        <translation>Campo da busca</translation>
     </message>
     <message>
         <source>This is the search field. Use it to find bans that have this username set in the username field.</source>
-        <translation>Este é o campo de busca. Use-o para encontrar banidas que possuem esse nome de usuária no campo de nome de usuária.</translation>
+        <translation>O campo da busca permite encontrar ou localizar as pessoas (nome de usuário) que foram banidas que contenham este nome de usuário que foi definido no campo do nome do usuário.</translation>
     </message>
     <message>
         <source>Who are you looking for?</source>
-        <translation>Quem você procura?</translation>
+        <translation>Quem é que você está procurando?</translation>
     </message>
     <message>
         <source>No nickname</source>
@@ -2409,15 +2409,15 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>IP address</source>
-        <translation>Endereço IP</translation>
+        <translation>Endereço do IP</translation>
     </message>
     <message>
         <source>No IP address</source>
-        <translation>Nenhum endereço IP</translation>
+        <translation>Nenhum endereço do IP</translation>
     </message>
     <message>
         <source>Reason for the ban</source>
-        <translation>Motivo para o banimento</translation>
+        <translation>Motivo do banimento</translation>
     </message>
     <message>
         <source>No reason</source>
@@ -2425,39 +2425,39 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>Ban end date</source>
-        <translation>Data final do banimento</translation>
+        <translation>Data do término do banimento</translation>
     </message>
     <message>
         <source>Ban end date. If you set the same date for start and end, the ban will be permanent (it will not expire).</source>
-        <translation>Data final do banimento. Se você definir a mesma data para início e fim, o banimento será permanente (não expira).</translation>
+        <translation>Sobre a data do término do banimento, se você definir a mesma data para o início e para o término, o banimento será permanente, ou seja, não irá expirar.</translation>
     </message>
     <message>
         <source>Certificate hash</source>
-        <translation>Hash de certificado</translation>
+        <translation>Identificador do certificado</translation>
     </message>
     <message>
         <source>No certificate hash</source>
-        <translation>Nenhum hash de certificado</translation>
+        <translation>Nenhum identificador do certificado</translation>
     </message>
     <message>
         <source>Banned users</source>
-        <translation>Usuários banidos</translation>
+        <translation>Usuários(as) banidos</translation>
     </message>
     <message>
         <source>This is a list with banned users.</source>
-        <translation>Esta é uma lista de usuários banidos.</translation>
+        <translation>Esta é uma lista dos usuários(as) banidos(as).</translation>
     </message>
     <message>
         <source>Use this button if you want to add a new ban.</source>
-        <translation>Use esse botão se você quer adicionar um novo banimento.</translation>
+        <translation>Utilize este botão se você quiser banir um(a) usuário(a).</translation>
     </message>
     <message>
         <source>Use this button if you want to update ban information.</source>
-        <translation>Use esse botão se você quer atualizar a informação de banimento.</translation>
+        <translation>Utilize este botão se você quiser atualizar as informações sobre os banimentos.</translation>
     </message>
     <message>
         <source>Use this button if you want to remove user from the ban list.</source>
-        <translation>Use esse botão se você quer remover a usuária da lista de banidas.</translation>
+        <translation>Utilize este botão se você quiser remover um(a) usuário(a) da lista de banimentos.</translation>
     </message>
     <message>
         <source>Clear all fields</source>
@@ -2465,7 +2465,7 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>This button clears all fields. Use it if you want to add a new ban.</source>
-        <translation>Esse botão limpa todos os campos. Use-o se quiser adicionar um novo banimento.</translation>
+        <translation>Este botão permite limpar todos os campos. Utilize-o se quiser adicionar um novo banimento.</translation>
     </message>
     <message>
         <source>Clear</source>
@@ -2484,15 +2484,15 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>Search for banned user</source>
-        <translation>Pesquisar por usuário banido</translation>
+        <translation>Buscar um(a) usuário(a) que foi banido(a)</translation>
     </message>
     <message>
         <source>Username to ban</source>
-        <translation>Nome de usuário para banir</translation>
+        <translation>Nome do(a) usuário(a) a ser banido(a)</translation>
     </message>
     <message>
         <source>IP address to ban</source>
-        <translation>Endereço IP para banir</translation>
+        <translation>Endereço do IP a ser banido</translation>
     </message>
     <message>
         <source>Ban reason</source>
@@ -2504,15 +2504,15 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>Ban end date/time</source>
-        <translation>Data e hora do fim do banimento</translation>
+        <translation>Data e hora do término do banimento</translation>
     </message>
     <message>
         <source>Certificate hash to ban</source>
-        <translation>Hash do certificado para banir</translation>
+        <translation>Identificador do certificado a ser banido</translation>
     </message>
     <message>
         <source>List of banned users</source>
-        <translation>Lista de usuários banidos</translation>
+        <translation>Lista dos(as) usuários(as) banidos(as)</translation>
     </message>
 </context>
 <context>
@@ -2523,7 +2523,7 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>Email</source>
-        <translation>Email</translation>
+        <translation>E-mail</translation>
     </message>
     <message>
         <source>Issuer</source>
@@ -2531,7 +2531,7 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>Expiry Date</source>
-        <translation>Data de Expiração</translation>
+        <translation>Data da validade</translation>
     </message>
     <message>
         <source>(none)</source>
@@ -2546,70 +2546,70 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     <name>CertWizard</name>
     <message>
         <source>Unable to validate email.&lt;br /&gt;Enter a valid (or blank) email to continue.</source>
-        <translation>Impossível validar email.&lt;br /&gt;Especifique um email válido (ou em branco) para continuar.</translation>
+        <translation>Não foi possível validar o endereço de e-mail.&lt;br /&gt;Especifique um endereço de e-mail válido para continuar ou deixe o campo em branco ou vazio.</translation>
     </message>
     <message>
         <source>There was an error generating your certificate.&lt;br /&gt;Please try again.</source>
-        <translation>Houve um erro gerando seu certificado.&lt;br /&gt;Por favor tente novamente.</translation>
+        <translation>Ocorreu um erro ao gerar o seu certificado.&lt;br /&gt;Por favor, tente novamente.</translation>
     </message>
     <message>
         <source>Your certificate and key could not be exported to PKCS#12 format. There might be an error in your certificate.</source>
-        <translation>Seu certificado e chave não podem ser exportados para o formato PKCS#12. Pode haver um erro em seu certificado.</translation>
+        <translation>Não foi possível exportar o seu certificado e a sua chave para o formato PKCS#12. Pode ter um erro no seu certificado.</translation>
     </message>
     <message>
         <source>The file could not be opened for writing. Please use another file.</source>
-        <translation>O arquivo não pôde ser aberto para escrita. Por favor use outro arquivo.</translation>
+        <translation>Não foi possível abrir o arquivo para realizar a escrita. Por favor, utilize um outro arquivo.</translation>
     </message>
     <message>
         <source>The file&apos;s permissions could not be set. No certificate and key has been written. Please use another file.</source>
-        <translation>As permissões de arquivo não puderam ser alteradas. Nenhum certificado e chave foram escritos. Por favor use outro arquivo.</translation>
+        <translation>Não foi possível definir as permissões do arquivo. Nenhum certificado ou chave foi gravado. Por favor, utilize um outro arquivo.</translation>
     </message>
     <message>
         <source>The file could not be written successfully. Please use another file.</source>
-        <translation>O arquivo não pôde ser escrito com sucesso. Por favor use outro arquivo.</translation>
+        <translation>Não foi possível gravar o arquivo. Por favor, utilize um outro arquivo.</translation>
     </message>
     <message>
         <source>The file could not be opened for reading. Please use another file.</source>
-        <translation>O arquivo não pôde ser aberto para leitura. Por favor use outro arquivo.</translation>
+        <translation>Não foi possível abrir o arquivo para realizar a leitura. Por favor, utilize um outro arquivo.</translation>
     </message>
     <message>
         <source>The file is empty or could not be read. Please use another file.</source>
-        <translation>O arquivo está vazio ou não pôde ser lido. Por favor use outro arquivo.</translation>
+        <translation>O arquivo está vazio ou não pôde ser lido. Por favor, utilize um outro arquivo.</translation>
     </message>
     <message>
         <source>The file did not contain a valid certificate and key. Please use another file.</source>
-        <translation>O arquivo não continha um certificado e chave válidos. Por favor use outro arquivo.</translation>
+        <translation>O arquivo não continha um certificado e uma chave válidos. Por favor, utilize um outro arquivo.</translation>
     </message>
     <message>
         <source>Select file to export certificate to</source>
-        <translation>Selecione o arquivo para o qual exportar o certificado</translation>
+        <translation>Selecione um arquivo para exportar o certificado</translation>
     </message>
     <message>
         <source>Select file to import certificate from</source>
-        <translation>Selecione o arquivo do qual importar o certificado</translation>
+        <translation>Selecione o arquivo que você quer importar o certificado</translation>
     </message>
     <message>
         <source>Unable to import. Missing password or incompatible file type.</source>
-        <translation>Impossível importar. Senha perdida ou arquivo incompatível.</translation>
+        <translation>Não foi possível importar o arquivo. A senha não está presente ou o tipo do arquivo não é compatível.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Certificate Expiry:&lt;/b&gt; Your certificate is about to expire. You need to renew it, or you will no longer be able to connect to servers you are registered on.</source>
-        <translation>&lt;b&gt;Expiração do Certificado:&lt;/b&gt; Seu certificado está para expirar. Você precisa renová-lo, ou você não será mais capaz de conectar aos servidores em que está registrado.</translation>
+        <translation>&lt;b&gt;Expiração do certificado:&lt;/b&gt; O seu certificado está prestes a expirar. Você precisa renová-lo, caso contrário, não conseguirá mais ser conectar aos servidores nos quais está registrado.</translation>
     </message>
 </context>
 <context>
     <name>Certificates</name>
     <message>
         <source>Certificate Management</source>
-        <translation>Gerenciamento de Certificados</translation>
+        <translation>Gerenciamento de certificados</translation>
     </message>
     <message>
         <source>Certificate Authentication</source>
-        <translation>Autenticação de Certificado</translation>
+        <translation>Autenticação do certificado</translation>
     </message>
     <message>
         <source>Authenticating to servers without using passwords</source>
-        <translation>Autenticar em servidores sem usar senhas</translation>
+        <translation>Autenticar nos servidores que não utilizam as senhas</translation>
     </message>
     <message>
         <source>Current certificate</source>
@@ -2617,11 +2617,11 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>This is the certificate Mumble currently uses.</source>
-        <translation>Este é o certificado que o Mumble usa atualmente.</translation>
+        <translation>Este é o certificado que o Mumble utiliza atualmente.</translation>
     </message>
     <message>
         <source>Current Certificate</source>
-        <translation>Certificado Atual</translation>
+        <translation>Certificado atual</translation>
     </message>
     <message>
         <source>Create a new certificate</source>
@@ -2629,15 +2629,15 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>This will create a new certificate.</source>
-        <translation>Criará um novo certificado.</translation>
+        <translation>Esta opção permite criar um novo certificado.</translation>
     </message>
     <message>
         <source>Import certificate from file</source>
-        <translation>Importar certificado de arquivo</translation>
+        <translation>Importar o certificado de um arquivo</translation>
     </message>
     <message>
         <source>This will import a certificate from file.</source>
-        <translation>Importará certificado de arquivo.</translation>
+        <translation>Esta opção permite importar um certificado a partir de arquivo.</translation>
     </message>
     <message>
         <source>Import a certificate</source>
@@ -2645,28 +2645,28 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>Export Certificate</source>
-        <translation>Exportar Certificado</translation>
+        <translation>Exportar um certificado</translation>
     </message>
     <message>
         <source>This will export a certificate to file.</source>
-        <translation>Exportará um certificado para um arquivo.</translation>
+        <translation>Esta opção permite exportar um certificado para um arquivo.</translation>
     </message>
     <message>
         <source>Export current certificate</source>
-        <translation>Exportar certificado atual</translation>
+        <translation>Exportar o certificado atual</translation>
     </message>
     <message>
         <source>Import Certificate</source>
-        <translation>Importar Certificado</translation>
+        <translation>Importar o certificado</translation>
     </message>
     <message>
         <source>PKCS #12 Certificate import</source>
-        <translation>Importar certificado PKCS #12</translation>
+        <translation>Importar o certificado do PKCS #12</translation>
     </message>
     <message>
         <source>&lt;p&gt;Mumble can import certificates stored in PKCS #12 format. This is the format used when exporting a key from Mumble, and also when exporting keys from Firefox, Internet Explorer, Opera etc.&lt;/p&gt;&lt;p&gt;If the file is password protected, you will need the password to import the certificate.&lt;/p&gt;</source>
         <oldsource>&lt;p&gt;Mumble can import certificates stored in PKCS #12 format. This is the format used when exporting a key from Mumble, and also when exporting keys from FireFox, Internet Explorer, Opera etc.&lt;/p&gt;&lt;p&gt;If the file is password protected, you will need the password to import the certificate.&lt;/p&gt;</oldsource>
-        <translation>&lt;p&gt;O Mumble pode importar certificados salvos no formato PKCS #12. Esse é o formato usado ao exportar uma chave do Mumble, e também ao exportar chaves do Firefox, Internet Explorer, Opera, etc.&lt;/p&gt;&lt;p&gt;Se o arquivo é protegido com senha, você precisará da senha para importar o certificado.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;O Mumble pode importar certificados salvos no formato PKCS #12. Este é o formato utilizado ao exportar uma chave do Mumble, bem como, ao exportar as chaves do navegador de internet (Chrome, Chromium, Firefox, Opera, etc.)&lt;/p&gt;&lt;p&gt;Se o arquivo é protegido com uma senha, você precisará da senha para conseguir importar o certificado.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Import from</source>
@@ -2674,7 +2674,7 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>Filename to import from</source>
-        <translation>Nome do arquivo do qual importar</translation>
+        <translation>Nome do arquivo a ser importado</translation>
     </message>
     <message>
         <source>This is the filename you wish to import a certificate from.</source>
@@ -2682,7 +2682,7 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>Select file to import from</source>
-        <translation>Selecione um arquivo do qual importar</translation>
+        <translation>Selecione um arquivo a ser importado</translation>
     </message>
     <message>
         <source>Open...</source>
@@ -2694,15 +2694,15 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>Password for PKCS#12 file</source>
-        <translation>Senha para arquivo PKCS #12</translation>
+        <translation>Senha para o arquivo PKCS #12</translation>
     </message>
     <message>
         <source>This is the password for the PKCS#12 file containing your certificate.</source>
-        <translation>Esta é a senha para o arquivo PKCS #12 contendo seu certificado.</translation>
+        <translation>Esta é a senha do arquivo PKCS #12 que contém o seu certificado.</translation>
     </message>
     <message>
         <source>Certificate to import</source>
-        <translation>Certificado a importar</translation>
+        <translation>Certificado a ser importado</translation>
     </message>
     <message>
         <source>This is the certificate you are importing.</source>
@@ -2714,11 +2714,11 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
     </message>
     <message>
         <source>Replace Certificate</source>
-        <translation>Substituir certificado</translation>
+        <translation>Substituir o certificado</translation>
     </message>
     <message>
         <source>Replace existing certificate with new certificate?</source>
-        <translation>Substituir certificado atual com novo certificado?</translation>
+        <translation>Você quer substituir o certificado atual por um novo certificado?</translation>
     </message>
     <message>
         <source>&lt;p&gt;You already have a certificate stored in Mumble, and you are about to replace it.&lt;/p&gt;
@@ -2730,10 +2730,10 @@ Fale alto, como quando você está incomodado ou animado. Diminua o volume no pa
 Are you sure you wish to replace your certificate?
 &lt;/p&gt;
 </source>
-        <translation>&lt;p&gt;Você já possui um certificado salvo no Mumble, e esta prestes a substituí-lo.&lt;/p&gt;
-&lt;p&gt;Se você está atualizando um certificado emitido pela sua AC confiável e o endereço de e-mail coincide com o seu certificado atual, isto é totalmente seguro, e servidores aos quais você se conectar vão reconhecer automaticamente o certificado robusto para seu endereço de email.
+        <translation>&lt;p&gt;Você já possui um certificado salvo no Mumble e está prestes a substituí-lo.&lt;/p&gt;
+&lt;p&gt;Se você está atualizando um certificado emitido por uma autoridade certificadora (CA) confiável e o endereço de e-mail coincide com o seu certificado atual, o procedimento é totalmente seguro e os servidores aos quais você se conectar reconhecerão automaticamente o novo certificado que é mais robusto para o seu endereço de e-mail.
 &lt;/p&gt;
-&lt;p&gt;Se este não é o caso, você não será mais reconhecido em nenhum servidor onde você se autenticou. Se você ainda não se registrou em nenhum servidor, isto também não é nada para se preocupar.
+&lt;p&gt;Se este não é o caso, você não será mais reconhecido em qualquer servidor no qual tenha se autenticado anteriormente. Se você ainda não se registrou em nenhum servidor, então, não há com o que se preocupar.
 &lt;/p&gt;
 &lt;p&gt;
 Você tem certeza de que quer substituir o seu certificado?
@@ -2742,7 +2742,7 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>This is the certificate Mumble currently uses. It will be replaced.</source>
-        <translation>Este é o certificado que o Mumble usa atualmente. Ele será substituído.</translation>
+        <translation>Este é o certificado que o Mumble utiliza atualmente e será substituído.</translation>
     </message>
     <message>
         <source>New certificate</source>
@@ -2754,11 +2754,11 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>New Certificate</source>
-        <translation>Novo cerificado</translation>
+        <translation>Novo certificado</translation>
     </message>
     <message>
         <source>Make a backup of your certificate</source>
-        <translation>Fazer uma cópia de segurança do seu certificado</translation>
+        <translation>Criar uma cópia de segurança do seu certificado</translation>
     </message>
     <message>
         <source>Export to</source>
@@ -2766,7 +2766,7 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Filename to export to</source>
-        <translation>Nome do arquivo para o qual exportar</translation>
+        <translation>Nome do arquivo a ser exportado</translation>
     </message>
     <message>
         <source>This is the filename you wish to export a certificate to.</source>
@@ -2778,15 +2778,15 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>This is the certificate Mumble currently uses. It will be exported.</source>
-        <translation>Este é o certificado que o Mumble usa atualmente. Ele será exportado.</translation>
+        <translation>Este é o certificado que o Mumble utiliza atualmente e será exportado.</translation>
     </message>
     <message>
         <source>Generate a new certificate for strong authentication</source>
-        <translation>Gerar um novo certificado para autenticação robusta</translation>
+        <translation>Gerar um novo certificado para realizar uma autenticação mais segura</translation>
     </message>
     <message>
         <source>&lt;p&gt;Mumble will now generate a strong certificate for authentication to servers.&lt;/p&gt;&lt;p&gt;If you wish, you may provide some additional information to be stored in the certificate, which will be presented to servers when you connect. If you provide a valid email address, you can upgrade to a CA issued email certificate later on, which provides strong identification.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;O Mumble gerará um certificado robusto para autenticação nos servidores.&lt;/p&gt;&lt;p&gt;Se você quiser você pode fornecer algumas informações adicionais que podem ser salvas no certificado, que serão apresentadas aos servidores ao se conectar. Se você fornecer um endereço de email válido, você pode atualizar para um certificado de email emitido por uma AC no futuro, o que fornece uma identificação robusta.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;O Mumble irá gerar um certificado robusto para realizar a autenticação nos servidores.&lt;/p&gt;&lt;p&gt;Se você quiser, pode fornecer algumas informações adicionais para serem armazenadas no certificado, que serão apresentadas aos servidores no momento da conexão. Se você fornecer um endereço de e-mail que seja válido, futuramente poderá migrar para um certificado de e-mail emitido por uma Autoridade Certificadora (CA), o que proporciona uma identificação mais segura.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Name</source>
@@ -2794,23 +2794,23 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Email</source>
-        <translation>Email</translation>
+        <translation>E-mail</translation>
     </message>
     <message>
         <source>Your email address (e.g. johndoe@mumble.info)</source>
-        <translation>Seu endereço de email (ex. joaoromao@mumble.info)</translation>
+        <translation>O seu endereço de e-mail. Por exemplo, joaodasilva@mumble.info</translation>
     </message>
     <message>
         <source>This is your email address. It is strongly recommended to provide a valid email address, as this will allow you to upgrade to a strong certificate without authentication problems.</source>
-        <translation>Este é seu endereço de email. Recomenda-se encarecidamente você fornece um endereço de e-mail válido, já que isto permitirá que você atualize para um certificado robusto sem problemas de autenticação.</translation>
+        <translation>Este é o seu endereço de e-mail. Recomenda-se encarecidamente que você forneça um endereço de e-mail que seja válido, porque esta ação permitirá que você atualize para um certificado mais robusto e sem problemas de autenticação.</translation>
     </message>
     <message>
         <source>Your name (e.g. John Doe)</source>
-        <translation>Seu nome (ex. João Romão)</translation>
+        <translation>O seu nome. Por exemplo, João da Silva</translation>
     </message>
     <message>
         <source>This is your name, and will be filled out in the certificate. This field is entirely optional.</source>
-        <translation>Este é seu nome, e será preenchido no certificado. Este campo é inteiramente opcional.</translation>
+        <translation>Este é o seu nome que será preenchido no certificado. Este campo é opcional.</translation>
     </message>
     <message>
         <source>Finish</source>
@@ -2818,33 +2818,33 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Certificate-based authentication is ready for use</source>
-        <translation>Autenticação baseada em certificado pronta para uso</translation>
+        <translation>A autenticação baseada em certificados está pronta para ser utilizada</translation>
     </message>
     <message>
         <source>Enjoy using Mumble with strong authentication.</source>
-        <translation>Aproveite o Mumble com autenticação robusta.</translation>
+        <translation>Desfrute do Mumble com a autenticação robusta.</translation>
     </message>
     <message>
         <source>Automatic certificate creation</source>
-        <translation>Criação automática de certificado</translation>
+        <translation>Criação automática de certificados</translation>
     </message>
     <message>
         <source>&lt;p&gt;If you ever lose your current certificate, which will happen if your computer suffers a hardware failure or you reinstall your machine, you will no longer be able to authenticate to any server you are registered on. It is therefore &lt;b&gt;mandatory&lt;/b&gt; that you make a backup of your certificate. We strongly recommend you store this backup on removable storage, such as a USB flash drive.&lt;/p&gt;
 &lt;p&gt;Note that this file will not be encrypted, and if anyone gains access to it, they will be able to impersonate you, so take good care of it.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Se você algum dia perder seu certificado atual, o que aconteceria se seu computador sofresse uma falha de hardware ou se você reinstalar sua máquina, você não poderá mais se autenticar em nenhum servidor no qual você se registrou. É portanto &lt;b&gt;mandatório&lt;/b&gt; que você faça uma cópia de segurança do seu certificado. Nos recomendamos encarecidamente que você salve esta cópia de segurança em um dispositivo de armazenamento removível, como um pen-drive.&lt;/p&gt;
-&lt;p&gt;Note que este arquivo não será criptografado, e se alguém obtiver acesso a ele, eles serão capazes de se passar por você, então cuide muito bem dele.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Se você em algum dia vier a perder o seu certificado atual, seja por algum problema no seu computador ou se você reinstalar o sistema operacional, não poderá mais se autenticar em nenhum servidor no qual você se registrou. Portanto, é &lt;b&gt;muito importante&lt;/b&gt; que você faça uma cópia de segurança do seu certificado. Recomenda-se encarecidamente que você salve esta cópia de segurança em um dispositivo de armazenamento removível, como um dispositivo USB ou um cartão de memória.&lt;/p&gt;
+&lt;p&gt;Observe que este arquivo não será criptografado, por tanto, se alguém vier a ter acesso a ele será capaz de se passar por você, então cuide muito bem dele.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Displays current certificate</source>
-        <translation>Exibe o certificado atual</translation>
+        <translation>Exibir o certificado atual</translation>
     </message>
     <message>
         <source>Certificate file to import</source>
-        <translation>Arquivo de certificado para importar</translation>
+        <translation>Arquivo do certificado a ser importado</translation>
     </message>
     <message>
         <source>Use the &quot;open&quot; button to select a file using a dialog.</source>
-        <translation>Use o botão &quot;abrir&quot; para selecionar um arquivo usando uma caixa de diálogo.</translation>
+        <translation>Utilize a opção ‘Abrir’ para selecionar um arquivo por meio de uma caixa de diálogo.</translation>
     </message>
     <message>
         <source>Certificate password</source>
@@ -2852,31 +2852,31 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Displays imported certificate</source>
-        <translation>Exibe certificado importado</translation>
+        <translation>Exibir o certificado que foi importado</translation>
     </message>
     <message>
         <source>Displays new certificate</source>
-        <translation>Exibir novo certificado</translation>
+        <translation>Exibir o novo certificado</translation>
     </message>
     <message>
         <source>File to export certificate to</source>
-        <translation>Exportar o certificado para a pasta</translation>
+        <translation>Exportar o arquivo do certificado para a pasta</translation>
     </message>
     <message>
         <source>Use the &quot;save as&quot; button to select a file using a dialog.</source>
-        <translation>Use o botão &quot;salvar como&quot; para selecionar um arquivo usando uma caixa de diálogo.</translation>
+        <translation>Utilize a opção ‘Salvar como’ para selecionar um arquivo por meio de uma caixa de diálogo.</translation>
     </message>
     <message>
         <source>Your name. For example: John Doe</source>
-        <translation>Seu nome. Por exemplo: João Silva</translation>
+        <translation>O seu nome. Por exemplo, João da Silva</translation>
     </message>
     <message>
         <source>Your email address. For example: johndoe@mumble.info</source>
-        <translation>Your email address. For example: joaosilva@mumble.info</translation>
+        <translation>O seu endereço de e-mail. Por exemplo, joaodasilva@mumble.info</translation>
     </message>
     <message>
         <source>&lt;p&gt;Mumble can use certificates to authenticate with servers. Using certificates avoids passwords, meaning you don&apos;t need to disclose any password to the remote site. It also enables very easy user registration and a client side friends list independent of servers.&lt;/p&gt;&lt;p&gt;While Mumble can work without certificates, the majority of servers will expect you to have one.&lt;/p&gt;&lt;p&gt;Creating a new certificate automatically is sufficient for most use cases. But Mumble also supports certificates representing trust in the users ownership of an email address. These certificates are issued by third parties. For more information see our &lt;a href=&quot;https://www.mumble.info/documentation/user/certificates/&quot;&gt;user certificate documentation&lt;/a&gt;. &lt;/p&gt;</source>
-        <translation>&lt;p&gt;O Mumble pode usar certificados para autenticar com servidores. Usar certificados evita senhas, o que significa que você não precisa divulgar nenhuma senha ao site remoto. Isso também permite um registro de usuário muito fácil e uma lista de amigos no lado do cliente independente dos servidores.&lt;/p&gt;&lt;p&gt;Embora o Mumble possa funcionar sem certificados, a maioria dos servidores esperará que você tenha um.&lt;/p&gt;&lt;p&gt;Criar um novo certificado automaticamente é suficiente para a maioria dos casos de uso. Mas o Mumble também suporta certificados que representam confiança na posse de um endereço de e-mail pelo usuário. Esses certificados são emitidos por terceiros. Para mais informações, veja nossa &lt;a href=&quot;https://www.mumble.info/documentation/user/certificates/&quot;&gt;documentação de certificados de usuário&lt;/a&gt;.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;O Mumble pode utilizar certificados para realizar a autenticação em servidores. Ao utilizar os certificados, você não precisa autenticar por meio no nome de usuário e da senha, o que significa que você não precisa divulgar nenhuma senha ao servidor remoto. Além disso, isto facilita bastante o registro dos usuários e permite manter uma lista de amigos no próprio cliente, independentemente dos servidores.&lt;/p&gt;&lt;p&gt;Embora o Mumble funcione sem certificados, a maioria dos servidores exigirá que você possua um certificado.&lt;/p&gt;&lt;p&gt;Se você criar um novo certificado automaticamente será suficiente para a maior parte dos casos de uso. No entanto, o Mumble também oferece suporte a certificados que atestam a titularidade de um endereço de e-mail por parte do usuário. Estes certificados são emitidos por terceiros. Para obter mais informações, consulte a &lt;a href=&quot;https://www.mumble.info/documentation/user/certificates/&quot;&gt;documentação de certificados do usuário&lt;/a&gt; (user certificate documentation) do Mumble.&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -2899,87 +2899,87 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Mute/Deafen</source>
-        <translation>Emudecer/Ensurdecer</translation>
+        <translation>Silenciar/Desativar o Áudio</translation>
     </message>
     <message>
         <source>Make channel</source>
-        <translation>Criar canal</translation>
+        <translation>Criar um canal</translation>
     </message>
     <message>
         <source>Make temporary</source>
-        <translation>Criar temporário</translation>
+        <translation>Criar um canal temporário</translation>
     </message>
     <message>
         <source>Link channel</source>
-        <translation>Vincular canal</translation>
+        <translation>Vincular um canal</translation>
     </message>
     <message>
         <source>This represents no privileges.</source>
-        <translation>No representa nenhum privilégio.</translation>
+        <translation>Esta opção não representa nenhum privilégio.</translation>
     </message>
     <message>
         <source>This represents total access to the channel, including the ability to change group and ACL information. This privilege implies all other privileges.</source>
-        <translation>Representa acesso total ao canal, incluindo a habilidade de mudar informações de grupo e LCA. Este privilégio implica todos outros privilégios.</translation>
+        <translation>Esta opção representa acesso total ao canal, incluindo a possibilidade de alterar as informações do grupo e do LCA. Este privilégio engloba todos os outros privilégios.</translation>
     </message>
     <message>
         <source>This represents the permission to traverse the channel. If a user is denied this privilege, he will be unable to access this channel and any sub-channels in any way, regardless of other permissions in the sub-channels.</source>
-        <translation>Representa a permissão de percorrer o canal. Se esse privilégio é negado a uma usuária, ela não conseguirá acessar o canal ou qualquer subcanal de modo algum, independentemente de outras permissões nos subcanais.</translation>
+        <translation>Esta opção representa a permissão para percorrer ou transitar pelo canal. Se esta permissão é negada a um(a) usuário(a), ele ou ela não conseguirá acessar o canal ou qualquer subcanal de modo algum, independentemente das outras permissões existentes nos subcanais.</translation>
     </message>
     <message>
         <source>This represents the permission to join the channel. If you have a hierarchical channel structure, you might want to give everyone Traverse, but restrict Enter in the root of your hierarchy.</source>
-        <translation>Representa a permissão de entrar no canal. Se você possui uma estrutura hierárquica de canais, você pode querer conceder Percorrer para todas as pessoas mas, restringir Entrar na raiz de sua hierarquia.</translation>
+        <translation>Esta opção representa a permissão de entrar ou ingressar no canal. Se você possui uma estrutura hierárquica de canais, talvez queira conceder a permissão de ‘Percorrer’ para todas as pessoas e queira restringir a permissão de ‘Entrar’ na raiz da sua hierarquia.</translation>
     </message>
     <message>
         <source>This represents the permission to speak in a channel. Users without this privilege will be suppressed by the server (seen as muted), and will be unable to speak until they are unmuted by someone with the appropriate privileges.</source>
-        <translation>Representa a permissão de falar em um canal. Usuários sem este privilégio serão suprimidos pelo servidor (visto como mudo), e serão incapazes de falar até serem desemudecidos por alguém com os privilégios apropriados.</translation>
+        <translation>Esta opção representa a permissão de falar em um canal. Os usuários sem a permissão de falar serão silenciados pelo servidor e será exibido como ‘Silenciado (pelo servidor)’, por tanto, não conseguirão falar até que alguém com os privilégios adequados remova este silenciamento.</translation>
     </message>
     <message>
         <source>This represents the permission to whisper to this channel from the outside. This works exactly like the &lt;i&gt;speak&lt;/i&gt; privilege, but applies to packets spoken with the Whisper key held down. This may be used to broadcast to a hierarchy of channels without linking.</source>
-        <translation>Representa a permissão de sussurrar para esse canal a partir de fora. Isto funciona exatamente como o privilégio &lt;i&gt;falar&lt;/i&gt;, mas se aplica a pacotes falados com a tecla de Sussurro pressionada. Isso pode ser usado para transmitir para uma hierarquia de canais sem vinculá-los.</translation>
+        <translation>Esta opção representa a permissão de conversar em particular com este canal a partir de fora dele. Funciona exatamente como a permissão de ‘&lt;i&gt;falar&lt;/i&gt;’, mas se aplica a transmissões feitas enquanto a tecla de ‘Conversar em particular’ estiver pressionada. Esta funcionalidade pode ser utilizada para transmitir mensagens a uma hierarquia de canais sem a necessidade vinculá-los.</translation>
     </message>
     <message>
         <source>This represents the permission to mute and deafen other users. Once muted, a user will stay muted until he is unmuted by another privileged user or reconnects to the server.</source>
-        <translation>Representa a permissão de emudecer e ensurdecer outros usuários. Uma vez emudecido, um usuário permanecerá assim até ser desemudecido por outro usuário com privilégios ou, ao reconectar com o servidor.</translation>
+        <translation>Esta opção representa a permissão de silenciar e deixar os outros usuários sem áudio, ou seja, impedindo que as outras pessoas de ouçam a conversa. Uma vez silenciado, o usuário permanecerá assim até que um outro usuário com privilégios remova o silenciamento ou até que ele se reconecte ao servidor.</translation>
     </message>
     <message>
         <source>This represents the permission to move a user to another channel or kick him from the server. To actually move the user, either the moving user must have Move privileges in the destination channel, or the user must normally be allowed to enter the channel. Users with this privilege can move users into channels the target user normally wouldn&apos;t have permission to enter.</source>
-        <translation>Representa a permissão de mover um usuário para outro canal ou expulsá-lo do servidor. Para realmente mover o usuário, ou o usuário deve possuir o privilégio Mover no canal destino, ou o usuário deve ser normalmente permitido de entrar no canal. Usuários com este privilégio podem mover usuários para canais onde o usuário normalmente não teria permissão para entrar.</translation>
+        <translation>Esta opção representa a permissão de mover um usuário para um outro canal ou expulsá-lo do servidor. Para que a movimentação ocorra, é necessário que quem realiza a ação de ‘Mover’ possua as permissões de movimentação no canal de destino, ou que o usuário em questão tenha, por padrão, a permissão para entrar este canal. Os usuários com esta permissão podem mover os outros usuários para canais aos quais, normalmente, eles não teriam permissão de entrar.</translation>
     </message>
     <message>
         <source>This represents the permission to make sub-channels. The user making the sub-channel will be added to the admin group of the sub-channel.</source>
-        <translation>Representa a permissão de criar subcanais. A usuária criando o subcanal vai ser adicionada ao grupo admin do subcanal.</translation>
+        <translation>Esta opção representa a permissão de criar os subcanais. O(A) usuário(a) que criar o subcanal será adicionado(a) ao grupo de administradores deste subcanal.</translation>
     </message>
     <message>
         <source>This represents the permission to make a temporary subchannel. The user making the sub-channel will be added to the admin group of the sub-channel. Temporary channels are not stored and disappear when the last user leaves.</source>
-        <translation>Representa a permissão de criar um subcanal temporário. A usuária que criar o subcanal será adicionada ao grupo admin do subcanal. Canais temporários não são armazenados, e desaparecem quando a última usuária sair dele.</translation>
+        <translation>Esta opção representa a permissão de criar um subcanal temporário. O(A) usuário(a) que criar o subcanal será adicionado(a) ao grupo de administradores deste subcanal. Os canais temporários não são armazenados e desaparecem quando o(a) último(a) usuário(a) sair dele.</translation>
     </message>
     <message>
         <source>This represents the permission to link channels. Users in linked channels hear each other, as long as the speaking user has the &lt;i&gt;speak&lt;/i&gt; privilege in the channel of the listener. You need the link privilege in both channels to create a link, but just in either channel to remove it.</source>
-        <translation>Representa a permissão de vincular canais. Usuários em canais vinculados podem escutar uns aos outros, desde que o usuário falando possua privilégio &lt;i&gt;falar&lt;/i&gt; no canal da ouvinte. Você precisa do privilégio vincular em ambos os canais criar um vínculo, mas apenas em um deles para desfazer.</translation>
+        <translation>Esta opção representa a permissão de vincular os canais. Os usuários em canais vinculados podem ouvir uns aos outros, desde que o usuário que está falando possua a permissão de ‘&lt;i&gt;falar&lt;/i&gt;’ no canal do ouvinte. É necessário ter a permissão de vincular em ambos os canais para criar um vínculo, mas basta tê-lo em apenas um deles para removê-lo.</translation>
     </message>
     <message>
         <source>This represents the permission to write text messages to other users in this channel.</source>
-        <translation>Representa a permissão de escrever mensagens de texto para outros usuários nesse canal.</translation>
+        <translation>Esta opção representa a permissão de escrever mensagens de texto para os outros usuários neste canal.</translation>
     </message>
     <message>
         <source>This represents the permission to forcibly remove users from the server.</source>
-        <translation>Representa a permissão de remover usuários do servidor à força.</translation>
+        <translation>Esta opção representa a permissão de remover à força os outros usuários do servidor.</translation>
     </message>
     <message>
         <source>This represents the permission to permanently remove users from the server.</source>
-        <translation>Representa a permissão de remover usuários permanentemente do servidor.</translation>
+        <translation>Esta opção representa a permissão de remover permanentemente os outros usuários do servidor.</translation>
     </message>
     <message>
         <source>This represents the permission to register and unregister users on the server.</source>
-        <translation>Representa a permissão de registrar e eliminar usuários do servidor.</translation>
+        <translation>Esta opção representa a permissão de registrar e remover o registro dos usuários no servidor.</translation>
     </message>
     <message>
         <source>This represents the permission to register oneself on the server.</source>
-        <translation>Representa a permissão de se registrar no servidor.</translation>
+        <translation>Esta opção representa a permissão de se registrar no servidor.</translation>
     </message>
     <message>
         <source>Whisper</source>
-        <translation>Sussurrar</translation>
+        <translation>Conversar em particular</translation>
     </message>
     <message>
         <source>Move</source>
@@ -2999,7 +2999,7 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Register User</source>
-        <translation>Registrar usuário</translation>
+        <translation>Registrar um usuário</translation>
     </message>
     <message>
         <source>Register Self</source>
@@ -3007,11 +3007,11 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Write ACL</source>
-        <translation>Escrever LCA</translation>
+        <translation>Escrever uma LCA</translation>
     </message>
     <message>
         <source>This represents the permission to use the listen-feature allowing to listen to a channel without being in it.</source>
-        <translation>Isso representa a permissão para usar o recurso de ouvinte, permitindo ouvir um canal sem se juntar a ele.</translation>
+        <translation>Esta opção representa a permissão de utilizar o recurso de ouvinte, que permite ouvir um canal sem estar nele.</translation>
     </message>
     <message>
         <source>Listen</source>
@@ -3019,11 +3019,11 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>This represents the permission to reset the comment or avatar of a user.</source>
-        <translation>Isso representa a permissão de resetar o comentário ou avatar de um usuário.</translation>
+        <translation>Esta opção representa a permissão de redefinir o comentário ou o avatar de um usuário.</translation>
     </message>
     <message>
         <source>Reset User Content</source>
-        <translation>Restaurar Conteúdo de Usuários</translation>
+        <translation>Restaurar o Conteúdo dos Usuários</translation>
     </message>
 </context>
 <context>
@@ -3031,19 +3031,19 @@ Você tem certeza de que quer substituir o seu certificado?
     <message>
         <source>Paste and &amp;Send</source>
         <oldsource>Paste and send</oldsource>
-        <translation>Colar e &amp;Enviar</translation>
+        <translation>Colar e &amp;enviar</translation>
     </message>
     <message>
         <source>&lt;center&gt;Type chat message here&lt;/center&gt;</source>
-        <translation>&lt;center&gt;Digite a mensagem aqui&lt;/center&gt;</translation>
+        <translation>&lt;center&gt;Insira a sua mensagem de texto aqui&lt;/center&gt;</translation>
     </message>
     <message>
         <source>Unable to send image: too large.</source>
-        <translation>Impossível enviar imagem: grande demais.</translation>
+        <translation>Não foi possível enviar a imagem porque é muito grande.</translation>
     </message>
     <message>
         <source>Unable to send image %1: too large.</source>
-        <translation>Impossível enviar imagem %1: grande demais.</translation>
+        <translation>Não foi possível enviar a imagem %1 porque é muito grande.</translation>
     </message>
     <message>
         <source>This server does not allow sending images.</source>
@@ -3070,82 +3070,82 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Muted (server)</source>
-        <translation>Mudo (servidor)</translation>
+        <translation>O microfone foi silenciado pelo servidor</translation>
     </message>
     <message>
         <source>Deafened (server)</source>
-        <translation>Surdo (servidor)</translation>
+        <translation>O áudio foi desativado pelo servidor</translation>
     </message>
     <message>
         <source>Local Ignore (Text messages)</source>
-        <translation>Ignorado Localmente (Mensagens de texto)</translation>
+        <translation>Foi ignorada localmente as mensagens de texto</translation>
     </message>
     <message>
         <source>Local Mute</source>
-        <translation>Mudo Localmente</translation>
+        <translation>O microfone foi silenciado localmente</translation>
     </message>
     <message>
         <source>Muted (self)</source>
-        <translation>Mudo (próprio)</translation>
+        <translation>O microfone foi silenciado por você mesmo</translation>
     </message>
     <message>
         <source>Deafened (self)</source>
-        <translation>Surdo (próprio)</translation>
+        <translation>O seu áudio foi desativado por você mesmo</translation>
     </message>
     <message>
         <source>Local Ignore (Text-To-Speech)</source>
-        <translation>Ignorar Localmente (Texto-Para-Fala)</translation>
+        <translation>Ignorar localmente o texto para fala</translation>
     </message>
 </context>
 <context>
     <name>ConfigDialog</name>
     <message>
         <source>Accept changes</source>
-        <translation>Aceitar alterações</translation>
+        <translation>Aceitar as alterações</translation>
     </message>
     <message>
         <source>This button will accept current settings and return to the application.&lt;br /&gt;The settings will be stored to disk when you leave the application.</source>
-        <translation>Esse botão vai aceitar as configurações atuais e retornar ao programa.&lt;br /&gt;As configurações serão salvas no disco quando você sair do programa.</translation>
+        <translation>Este botão permite aceitar as configurações atuais e retornar ao programa.&lt;br /&gt;As configurações serão salvas no dispositivo de armazenamento quando você sair do programa.</translation>
     </message>
     <message>
         <source>Reject changes</source>
-        <translation>Rejeitar alterações</translation>
+        <translation>Rejeitar as alterações</translation>
     </message>
     <message>
         <source>This button will reject all changes and return to the application.&lt;br /&gt;The settings will be reset to the previous positions.</source>
-        <translation>Este botão rejeitará todas alterações e voltar ao aplicativo.&lt;br /&gt;As configurações serão resetadas para as posições anteriores.</translation>
+        <translation>Este botão permite rejeitar todas as alterações e voltar ao programa.&lt;br /&gt;As configurações serão restauradas para os seus estados anteriores.</translation>
     </message>
     <message>
         <source>Apply changes</source>
-        <translation>Aplicar alterações</translation>
+        <translation>Aplicar as alterações</translation>
     </message>
     <message>
         <source>This button will immediately apply all changes.</source>
-        <translation>Este botão vai aplicar todas alterações imediatamente.</translation>
+        <translation>Este botão permite aplicar imediatamente todas as alterações que foram feitas no programa.</translation>
     </message>
     <message>
         <source>Undo changes for current page</source>
-        <translation>Desfazer alterações para a página atual</translation>
+        <translation>Desfazer as alterações na página atual</translation>
     </message>
     <message>
         <source>This button will revert any changes done on the current page to the most recent applied settings.</source>
-        <translation>Esse botão vai reverter qualquer alteração feita na página atual para as configurações aplicadas mais recentemente.</translation>
+        <translation>Este botão permite reverter quaisquer alterações que tenham sido feitas na página atual para as configurações que foram aplicadas mais recentemente.</translation>
     </message>
     <message>
         <source>Restore defaults for current page</source>
-        <translation>Restaurar padrões na página atual</translation>
+        <translation>Restaurar os padrões da página atual</translation>
     </message>
     <message>
         <source>Mumble Configuration</source>
-        <translation>Configuração do Mumble</translation>
+        <translation>Configurações do Mumble</translation>
     </message>
     <message>
         <source>Configuration categories</source>
-        <translation>Categorias de configuração</translation>
+        <translation>Categorias das configurações</translation>
     </message>
     <message>
         <source>This button will restore the defaults for the settings on the current page. Other pages will not be changed.&lt;br /&gt;To restore all settings to their defaults, you can press the &quot;Defaults (All)&quot; button.</source>
-        <translation>Este botão irá restaurar os padrões para as configurações na página atual. As outras páginas não serão alteradas.&lt;br /&gt;Para restaurar todas as configurações aos seus padrões, você pode pressionar o botão &quot;Padrões (Todos)&quot;.</translation>
+        <translation>Este botão permite restaurar os padrões das configurações na página atual. As outras páginas não serão alteradas.&lt;br /&gt;Para restaurar todas as configurações aos seus valores padrão, você pode clicar ou pressionar o botão ‘Todos os padrões’.</translation>
     </message>
     <message>
         <source>Restore all defaults</source>
@@ -3153,11 +3153,11 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>This button will restore the defaults for all settings.</source>
-        <translation>Este botão restaurará os padrões para todas as configurações.</translation>
+        <translation>Este botão permite restaurar os valores padrão de todas as configurações do programa.</translation>
     </message>
     <message>
         <source>Defaults (All)</source>
-        <translation>Padrões (Todos)</translation>
+        <translation>Todos os padrões</translation>
     </message>
 </context>
 <context>
@@ -3168,7 +3168,7 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Enter username</source>
-        <translation>Especifique um nome de usuária</translation>
+        <translation>Insira o nome do(a) usuário(a)</translation>
     </message>
     <message>
         <source>Servername</source>
@@ -3184,11 +3184,11 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Failed to fetch server list</source>
-        <translation>Falha ao obter lista de servidores</translation>
+        <translation>Ocorreu uma falha ao tentar obter lista dos servidores</translation>
     </message>
     <message>
         <source>Mumble Server Connect</source>
-        <translation>Conexão ao servidor Mumble</translation>
+        <translation>Conectar ao servidor do Mumble</translation>
     </message>
     <message>
         <source>Ping</source>
@@ -3196,11 +3196,11 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Remove from Favorites</source>
-        <translation>Eliminar dos favoritos</translation>
+        <translation>Remover dos favoritos</translation>
     </message>
     <message>
         <source>Add custom server</source>
-        <translation>Adicionar servidor pessoal</translation>
+        <translation>Adicionar o servidor pessoal</translation>
     </message>
     <message>
         <source>&amp;Copy</source>
@@ -3208,7 +3208,7 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Copy favorite link to clipboard</source>
-        <translation>Copiar ligação a favorito para área de transferência</translation>
+        <translation>Copiar o vínculo favorito para a área de transferência</translation>
     </message>
     <message>
         <source>&amp;Paste</source>
@@ -3216,7 +3216,7 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Paste favorite from clipboard</source>
-        <translation>Colar favorito da área de transferência</translation>
+        <translation>Colar o favorito da área de transferência</translation>
     </message>
     <message>
         <source>&amp;Edit...</source>
@@ -3224,19 +3224,19 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>&amp;Add New...</source>
-        <translation>&amp;Adicionar novo...</translation>
+        <translation>&amp;Adicionar um novo...</translation>
     </message>
     <message>
         <source>Add to &amp;Favorites</source>
-        <translation>Adicionar a &amp;Favoritos</translation>
+        <translation>Adicionar aos &amp;favoritos</translation>
     </message>
     <message>
         <source>Open &amp;Webpage</source>
-        <translation>Abrir página &amp;web</translation>
+        <translation>Abrir a página da &amp;internet</translation>
     </message>
     <message>
         <source>Server list</source>
-        <translation>Lista de servidores</translation>
+        <translation>Lista dos servidores</translation>
     </message>
     <message>
         <source>Search</source>
@@ -3256,11 +3256,11 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Show Populated</source>
-        <translation>Exibir Populosos</translation>
+        <translation>Exibir os itens preenchidos</translation>
     </message>
     <message>
         <source>Show Reachable</source>
-        <translation>Exibir Captável</translation>
+        <translation>Exibir os itens alcançáveis</translation>
     </message>
     <message>
         <source>All</source>
@@ -3288,31 +3288,31 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>South America</source>
-        <translation>América do Su</translation>
+        <translation>América do Sul</translation>
     </message>
     <message>
         <source>Consent to the transmission of private data</source>
-        <translation>Consentimento para a transmissão de dados privados</translation>
+        <translation>Termo de consentimento para a transmissão dos dados privados</translation>
     </message>
     <message>
         <source>&lt;p&gt;To measure the latency (ping) of public servers and determine the number of active users, your IP address must be transmitted to each public server.&lt;/p&gt;&lt;p&gt;Do you consent to the transmission of your IP address? If you answer no, the public server list will be deactivated. However, you can reactivate it at any time in the network settings.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Para medir a latência (ping) de servidores públicos e determinar o número de usuários ativos, seu endereço de IP deve ser transmitido para cada servidor público.&lt;/p&gt;&lt;p&gt;Você consente com a transmissão de seu endereço IP? Se você responder não, a lista de servidores públicos será desativada. No entanto, você poderá reativá-la a qualquer momento nas configurações rede.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Para medir a latência (ping) dos servidores públicos e determinar a quantidade (número) dos usuários que estão ativos, o seu endereço de IP (protocolo de internet) tem que ser transmitido para cada servidor público.&lt;/p&gt;&lt;p&gt;Você concorda com a transmissão do seu endereço de IP? Se você responder ‘não’, a lista dos servidores públicos será desativada. No entanto, você pode reativá-la a qualquer momento nas configurações da rede.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>C&amp;onnect</source>
-        <translation>Conectar</translation>
+        <translation>C&amp;onectar</translation>
     </message>
     <message>
         <source>Adding host %1</source>
-        <translation>Adicionando servidor %1</translation>
+        <translation>Adicionando ao hospedeiro %1</translation>
     </message>
     <message>
         <source>Hostname</source>
-        <translation>Nome de host</translation>
+        <translation>Nome do hospedeiro</translation>
     </message>
     <message>
         <source>Bonjour name</source>
-        <translation>Nome Bonjour</translation>
+        <translation>Nome do Bonjour</translation>
     </message>
     <message>
         <source>Port</source>
@@ -3320,7 +3320,7 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Website</source>
-        <translation>Página web</translation>
+        <translation>Página da internet</translation>
     </message>
     <message>
         <source>Packet loss</source>
@@ -3352,23 +3352,23 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>IPv4 address</source>
-        <translation>Endereço IPv4</translation>
+        <translation>Endereço do IPv4</translation>
     </message>
     <message>
         <source>IPv6 address</source>
-        <translation>Endereço IPv6</translation>
+        <translation>Endereço do IPv6</translation>
     </message>
     <message>
         <source>This is the connection dialog. There are two different ways to connect to a Mumble server. If the server is listed publicly, you can use the server list to find it. If you know the server IP address, you can manually add a new permanent entry to your favorites.</source>
-        <translation>Este é o diálogo de conexão. Existem duas maneiras diferentes de se conectar a um servidor Mumble. Se o servidor estiver listado publicamente, você pode usar a lista de servidores para encontrá-lo. Se você souber o endereço IP do servidor, pode adicionar manualmente uma nova entrada permanente aos seus favoritos.</translation>
+        <translation>Esta é a janela de conexão. Existem duas maneiras diferentes de se conectar a um servidor do Mumble. Se o servidor estiver listado publicamente, você pode utilizar a lista dos servidores para encontrá-lo. Se você souber o endereço de IP do servidor, pode adicioná-lo manualmente em uma nova entrada permanente aos seus favoritos.</translation>
     </message>
     <message>
         <source>The server list contains your favorites and all publicly listed servers.</source>
-        <translation>A lista de servidores contém seus favoritos e todos os servidores listados publicamente.</translation>
+        <translation>A lista dos servidores contém os seus favoritos e todos os servidores que estão listados publicamente.</translation>
     </message>
     <message>
         <source>With this search interface you can filter the Mumble servers displayed in the server list.</source>
-        <translation>Com esta interface de busca, você pode filtrar os servidores Mumble exibidos na lista de servidores.</translation>
+        <translation>Com esta interface de busca, você pode filtrar os servidores do Mumble que são exibidos na lista dos servidores.</translation>
     </message>
     <message>
         <source>Search for servername</source>
@@ -3376,11 +3376,11 @@ Você tem certeza de que quer substituir o seu certificado?
     </message>
     <message>
         <source>Search for location</source>
-        <translation>Pesquisar localização</translation>
+        <translation>Pesquisar por localização</translation>
     </message>
     <message>
         <source>Set filter mode</source>
-        <translation>Definir modo de filtro</translation>
+        <translation>Definir o modo do filtro</translation>
     </message>
     <message>
         <source>Server</source>
@@ -3391,7 +3391,7 @@ Você tem certeza de que quer substituir o seu certificado?
     <name>ConnectDialogEdit</name>
     <message>
         <source>Edit Server</source>
-        <translation>Editar servidor</translation>
+        <translation>Editar o servidor</translation>
     </message>
     <message>
         <source>Name of the server</source>
@@ -3412,7 +3412,7 @@ Internet address of the server. This can be a normal hostname, an IPv4/IPv6 addr
         <oldsource>&lt;b&gt;Address&lt;/b&gt;&lt;/br&gt;
 Internet address of the server. This can be a normal hostname, an ipv4/6 address or a bonjour service identifier. Bonjour service identifiers have to be prefixed with a &apos;@&apos; to be recognized by Mumble.</oldsource>
         <translation>&lt;b&gt;Endereço&lt;/b&gt;&lt;br/&gt;
-Endereço de internet do servidor. Isto pode ser um nome de host normal, um endereço IPv4/IPv6 ou um identificador de serviços Bonjour. Identificadores de serviço Bonjour devem ser prefixados com &apos;@&apos; para serem reconhecidos pelo Mumble.</translation>
+O endereço de internet do servidor pode ser um nome de hospedeiro normal, um endereço de IPv4/IPv6 ou um identificador de serviços do Bonjour. Os identificadores de serviço do Bonjour devem ser precedidos pelo caractere do arroba ‘@’ para serem reconhecidos pelo Mumble.</translation>
     </message>
     <message>
         <source>&amp;Port</source>
@@ -3420,51 +3420,51 @@ Endereço de internet do servidor. Isto pode ser um nome de host normal, um ende
     </message>
     <message>
         <source>Port on which the server is listening</source>
-        <translation>Porta que o servidor escuta</translation>
+        <translation>Porta na qual o servidor está escutando</translation>
     </message>
     <message>
         <source>&lt;b&gt;Port&lt;/b&gt;&lt;br/&gt;
 Port on which the server is listening. If the server is identified by a Bonjour service identifier this field will be ignored.</source>
         <translation>&lt;b&gt;Porta&lt;/b&gt;&lt;br/&gt;
-Porta que o servidor escuta. Se o servidor é identificado por um identificador Bonjour, este campo é ignorado.</translation>
+A porta na qual o servidor está escutando. Se o servidor for identificado por um identificador de serviço do Bonjour, este campo será ignorado.</translation>
     </message>
     <message>
         <source>&amp;Username</source>
-        <translation>Nome de &amp;usuário</translation>
+        <translation>Nome do(a) &amp;usuário(a)</translation>
     </message>
     <message>
         <source>Username to send to the server</source>
-        <translation>Nome de usuária enviado ao servidor</translation>
+        <translation>Nome do(a) usuário(a) a ser enviado ao servidor</translation>
     </message>
     <message>
         <source>&lt;b&gt;Username&lt;/b&gt;&lt;br/&gt;
 Username to send to the server. Be aware that the server can impose restrictions on how a username might look like. Also your username could already be taken by another user.</source>
-        <translation>&lt;b&gt;Nome de usuária&lt;/b&gt;&lt;br/&gt;
-Nome de usuária para enviar ao servidor. Lembre-se que o servidor pode impor restrições em como um nome de usuária pode parecer. Além disso, seu nome pode já ter sido adotado por outra usuária.</translation>
+        <translation>&lt;b&gt;Nome do(a) usuário(a)&lt;/b&gt;&lt;br/&gt;
+O nome do(a) usuário(a) a ser enviado ao servidor. Lembre-se de que, o servidor pode impor algumas restrições quanto ao formato do nome do(a) usuário(a). Além disso, o nome do(a) usuário(a) que você escolheu já pode estar sendo utilizado por outra pessoa.</translation>
     </message>
     <message>
         <source>Label</source>
-        <translation>Etiqueta</translation>
+        <translation>Rótulo</translation>
     </message>
     <message>
         <source>Add Server</source>
-        <translation>Adicionar servidor</translation>
+        <translation>Adicionar um servidor</translation>
     </message>
     <message>
         <source>You are currently connected to a server.
 Do you want to fill the dialog with the connection data of this server?
 Host: %1 Port: %2</source>
-        <translation>Atualmente você está conectado a um servidor.
-Você deseja preencher o diálogo com os dados de conexão desse servidor?
-Host: %1 Porta: %2</translation>
+        <translation>Você está conectado a um servidor neste exato momento.
+Você quer preencher a caixa de diálogo com os dados de conexão deste servidor?
+Hospedeiro: %1 e Porta: %2</translation>
     </message>
     <message>
         <source>You have an URL in your clipboard.
 Do you want to fill the dialog with this data?
 Host: %1 Port: %2</source>
-        <translation>Você tem uma URL na sua área de transferência.
-Você quer preencher o diálogo com esses dados?
-Host: %1 Porta: %2</translation>
+        <translation>Você tem um endereço de URL (Uniform Resource Locator ou Localizador Uniforme de Recursos) na sua área de transferência.
+Você quer preencher a caixa de diálogo com os dados de conexão deste servidor?
+Hospedeiro: %1 e Porta: %2</translation>
     </message>
     <message>
         <source>Password</source>
@@ -3472,27 +3472,27 @@ Host: %1 Porta: %2</translation>
     </message>
     <message>
         <source>Password to send to the server</source>
-        <translation>Senha para enviar ao servidor</translation>
+        <translation>Senha a ser enviada ao servidor</translation>
     </message>
     <message>
         <source>&lt;b&gt;Password&lt;/b&gt;&lt;br/&gt;
 Password to be sent to the server on connect. This password is needed when connecting as &lt;i&gt;SuperUser&lt;/i&gt; or to a server using password authentication. If not entered here the password will be queried on connect.</source>
         <translation>&lt;b&gt;Senha&lt;/b&gt;&lt;br/&gt;
-Senha para enviar ao servidor na conexão. Essa senha é necessária ao conectar-se como &lt;i&gt;SuperUser&lt;/i&gt; ou para servidor com autenticação por senha. Se não especificada a senha é perguntada na conexão.</translation>
+A senha a ser enviada ao servidor no momento da conexão é necessária ao conectar-se como ‘&lt;i&gt;Superusuário&lt;/i&gt;’ (SuperUser) ou ao conectar-se a um servidor que exija a autenticação por senha. Se você não informe aqui, a senha será solicitada no momento da conexão.</translation>
     </message>
     <message>
         <source>Show password</source>
-        <translation>Mostrar senha</translation>
+        <translation>Exibir a senha</translation>
     </message>
     <message>
         <source>&lt;b&gt;Label&lt;/b&gt;&lt;br/&gt;
 Label of the server. This is what the server will be named like in your server list and can be chosen freely.</source>
-        <translation>&lt;b&gt;Etiqueta&lt;/b&gt;&lt;br/&gt;
-Etiqueta do favorito. É como o favorito será exibido na lista de favoritos, e pode ser livremente escolhida.</translation>
+        <translation>&lt;b&gt;Rótulo&lt;/b&gt;&lt;br/&gt;
+O rótulo do servidor é o nome pelo qual o servidor será identificado na sua lista de servidores. Você pode definir o nome do jeito que quiser.</translation>
     </message>
     <message>
         <source>Local server label</source>
-        <translation>Etiqueta do servidor local</translation>
+        <translation>Rótulo do servidor local</translation>
     </message>
     <message>
         <source>127.0.0.1</source>
@@ -3504,7 +3504,7 @@ Etiqueta do favorito. É como o favorito será exibido na lista de favoritos, e 
     </message>
     <message>
         <source>Your username</source>
-        <translation>Seu nome de usuária</translation>
+        <translation>Seu nome do(a) usuário(a)</translation>
     </message>
     <message>
         <source>Your password</source>
@@ -3520,7 +3520,7 @@ Etiqueta do favorito. É como o favorito será exibido na lista de favoritos, e 
     </message>
     <message>
         <source>Server IP address</source>
-        <translation>Endereço IP do servidor</translation>
+        <translation>Endereço do IP do servidor</translation>
     </message>
     <message>
         <source>Server port</source>
@@ -3528,67 +3528,67 @@ Etiqueta do favorito. É como o favorito será exibido na lista de favoritos, e 
     </message>
     <message>
         <source>Username</source>
-        <translation>Nome de usuário</translation>
+        <translation>Nome do(a) usuário(a)</translation>
     </message>
     <message>
         <source>Label for server</source>
-        <translation>Etiqueta para servidor</translation>
+        <translation>Rótulo para o servidor</translation>
     </message>
 </context>
 <context>
     <name>CrashReporter</name>
     <message>
         <source>Mumble Crash Report</source>
-        <translation>Informe de Erro do Mumble</translation>
+        <translation>Relatório de falha do Mumble</translation>
     </message>
     <message>
         <source>&lt;p&gt;&lt;b&gt;We&apos;re terribly sorry, but it seems Mumble has crashed. Do you want to send a crash report to the Mumble developers?&lt;/b&gt;&lt;/p&gt;&lt;p&gt;The crash report contains a partial copy of Mumble&apos;s memory at the time it crashed, and will help the developers fix the problem.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Sentimos muitíssimo, mas parece que o Mumble travou. Você quer enviar um informe de erro para os desenvolvedores do Mumble?&lt;/b&gt;&lt;/p&gt;&lt;p&gt;O informe contém uma cópia parcial da memória do Mumble durante o travamento, e ajudará os desenvolvedores a consertar o problema.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;&lt;b&gt;Pedimos desculpas sinceras, mas parece que o Mumble parou de funcionar e ‘travou’. Você quer enviar um relatório de erro para os desenvolvedores do Mumble?&lt;/b&gt;&lt;/p&gt;&lt;p&gt;O relatório de erro contém uma cópia parcial da memória do Mumble no momento em que ele travou e ajudará os desenvolvedores a corrigir o problema.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Email address (optional)</source>
-        <translation>Endereço de email (opcional)</translation>
+        <translation>Endereço de e-mail (opcional)</translation>
     </message>
     <message>
         <source>Please describe briefly, in English, what you were doing at the time of the crash</source>
         <oldsource>Please briefly describe what you were doing at the time of the crash</oldsource>
-        <translation>Por favor, descreva brevemente, em Inglês, o que você estava fazendo durante o travamento</translation>
+        <translation>Por favor, descreva brevemente, em idioma inglês, o que você estava fazendo durante o travamento do Mumble. Utilize um tradutor automático da internet para traduzir o seu texto em idioma português para o idioma inglês, desta maneira os desenvolvedores do Mumble poderão compreender as suas explicações sobre o problema.</translation>
     </message>
     <message>
         <source>Send Report</source>
-        <translation>Enviar informe</translation>
+        <translation>Enviar o relatório de erro</translation>
     </message>
     <message>
         <source>Don&apos;t send report</source>
-        <translation>Não enviar informe</translation>
+        <translation>Não enviar o relatório de erro</translation>
     </message>
     <message>
         <source>Crash upload successful</source>
-        <translation>Informe enviado com sucesso</translation>
+        <translation>O relatório de erro foi enviado com sucesso</translation>
     </message>
     <message>
         <source>Thank you for helping make Mumble better!</source>
-        <translation>Obrigado por ajudar fazer o Mumble melhor!</translation>
+        <translation>Agradecemos por nos ajudar a tornar o Mumble cada vez melhor. Muito obrigado!</translation>
     </message>
     <message>
         <source>Crash upload failed</source>
-        <translation>Envio de informe falhou</translation>
+        <translation>Ocorreu uma falha ao tentar enviar o relatório de erro</translation>
     </message>
     <message>
         <source>Uploading crash report</source>
-        <translation>Enviando informe de erro</translation>
+        <translation>O relatório de erro está sendo enviado</translation>
     </message>
     <message>
         <source>Abort upload</source>
-        <translation>Abortar envio</translation>
+        <translation>Cancelar o envio do relatório de erro</translation>
     </message>
     <message>
         <source>HTTP error %1: &quot;%2&quot;</source>
-        <translation>Erro HTTP %1: &quot;%2&quot;</translation>
+        <translation>Ocorreu o erro %1 no HTTP %2</translation>
     </message>
     <message>
         <source>Internal error encountered in CrashReporter.cpp: Received network reply does not contain an HTTP status code. Please inform a developer about error code %1</source>
-        <translation>Falha interna encontrada em CrashReporter.cpp: A resposta recebida da rede não contém um código de status HTTP. Por favor, informe à um desenvolvedor sobre o erro de código %1</translation>
+        <translation>Ocorreu um erro interno no ‘CrashReporter.cpp’. A resposta recebida da rede que foi recebida não contém um código do estado do HTTP. Por favor, informe à um desenvolvedor sobre o código do erro %1</translation>
     </message>
 </context>
 <context>
@@ -3596,38 +3596,38 @@ Etiqueta do favorito. É como o favorito será exibido na lista de favoritos, e 
     <message>
         <source>The database &apos;%1&apos; is read-only. Mumble cannot store server settings (i.e. SSL certificates) until you fix this problem.</source>
         <oldsource>The database &apos;%1&apos; is read-only. Mumble can not store server settings (ie. SSL certificates) until you fix this problem.</oldsource>
-        <translation>A base de dados &apos;%1&apos; é somente leitura. O Mumble não pode salvar as configurações do servidor (ex. certificados TLS) até você resolver este problema.</translation>
+        <translation>O banco de dados ‘%1’ é somente de leitura. O Mumble não pode salvar as configurações do servidor, por exemplo, os certificados SSL, até que você corrija este problema.</translation>
     </message>
     <message>
         <source>The database file &apos;%1&apos; set in the configuration file does not exist. Do you want to create a new database file at this location?</source>
-        <translation>O arquivo de banco de dados &apos;%1&apos; definido no arquivo de configuração não existe. Você quer criar um novo banco de dados nesse local?</translation>
+        <translation>O arquivo do banco de dados ‘%1’, definido no arquivo de configurações não existe. Você quer criar um novo banco de dados neste local?</translation>
     </message>
     <message>
         <source>Mumble failed to initialize a database in any of the possible locations.</source>
-        <translation>Mumble falhou na inicialização de um banco de dados em quaisquer dos locais possíveis.</translation>
+        <translation>O Mumble não conseguiu inicializar um banco de dados em nenhum dos locais possíveis.</translation>
     </message>
     <message>
         <source>You can also choose to reset the configured path to its default value.</source>
-        <translation>Você também pode optar por redefinir o caminho configurado para seu valor padrão.</translation>
+        <translation>Você também pode optar por redefinir o caminho que foi configurado para o seu valor padrão.</translation>
     </message>
     <message>
         <source>Create File</source>
-        <translation>Criar arquivo</translation>
+        <translation>Criar um arquivo</translation>
     </message>
     <message>
         <source>Reset Configured Path</source>
-        <translation>Redefinir Caminho Configurado</translation>
+        <translation>Redefinir o caminho que foi configurado</translation>
     </message>
     <message>
         <source>Quit Without Changes</source>
-        <translation>Sair Sem Salvar as Alterações</translation>
+        <translation>Sair sem salvar as alterações</translation>
     </message>
 </context>
 <context>
     <name>DeveloperConsole</name>
     <message>
         <source>Developer Console</source>
-        <translation>Console de Desenvolvedor</translation>
+        <translation>Console de desenvolvedor</translation>
     </message>
 </context>
 <context>
@@ -3641,31 +3641,31 @@ Etiqueta do favorito. É como o favorito será exibido na lista de favoritos, e 
     <name>FailedConnectionDialog</name>
     <message>
         <source>Connection failed</source>
-        <translation>Falha na conexão</translation>
+        <translation>Ocorreu uma falha na conexão</translation>
     </message>
     <message>
         <source>You connected with an invalid username, please try another one.</source>
-        <translation type="unfinished">Você conectou com um nome de usuário inválido, por favor tente outro.</translation>
+        <translation>Você conectou com um nome do(a) usuário(a) que não é válido, por favor, tente um outro nome.</translation>
     </message>
     <message>
         <source>The chosen username is already in use, please try another one.</source>
-        <translation>O nome de usuário escolhido já está em uso, por favor tente outro.</translation>
+        <translation>O nome do(a) usuário(a) que você inseriu/escolheu já está em uso, por favor, tente um outro nome.</translation>
     </message>
     <message>
         <source>Username</source>
-        <translation>Nome de usuário</translation>
+        <translation>Nome do(a) usuário(a)</translation>
     </message>
     <message>
         <source>The chosen username belongs to a registered user on this server.</source>
-        <translation>O nome de usuário escolhido pertence a um usuário registrado neste servidor.</translation>
+        <translation>O nome do(a) usuário(a) que você inseriu/escolheu pertence a uma outra pessoa que está cadastrada neste servidor.</translation>
     </message>
     <message>
         <source>The provided password is not valid for this user. Please try a different one or use certificate-based authentication by not specifying a password.</source>
-        <translation>A senha fornecida não é válida para este usuário. Por favor, tente uma diferente ou use autenticação baseada em certificado não especificando uma senha.</translation>
+        <translation>A senha que foi fornecida não é válida para este usuário. Por favor, tente uma outra senha ou utilize a autenticação baseada em um certificado e mantenha o campo da senha em branco.</translation>
     </message>
     <message>
         <source>The used certificate is not valid for this user. Please use a different certificate or specify a password to use password-based authentication instead.</source>
-        <translation>O certificado utilizado não é válido para este usuário. Por favor, use um certificado diferente ou especifique uma senha para usar a autenticação baseada em senha.</translation>
+        <translation>O certificado que foi utilizado não é válido para este usuário. Por favor, utilize um outro certificado ou especifique uma senha para utilizar a autenticação baseada em senha.</translation>
     </message>
     <message>
         <source>Password</source>
@@ -3673,7 +3673,7 @@ Etiqueta do favorito. É como o favorito será exibido na lista de favoritos, e 
     </message>
     <message>
         <source>Username:</source>
-        <translation>Nome de usuário:</translation>
+        <translation>Nome do(a) usuário(a):</translation>
     </message>
     <message>
         <source>Password:</source>
@@ -3681,11 +3681,11 @@ Etiqueta do favorito. É como o favorito será exibido na lista de favoritos, e 
     </message>
     <message>
         <source>Change certificate</source>
-        <translation>Alterar certificado</translation>
+        <translation>Alterar o certificado</translation>
     </message>
     <message>
         <source>The provided server password is invalid. Please choose a different one.</source>
-        <translation>A senha fornecida para este servidor é inválida. Por favor, escolha outra.</translation>
+        <translation>A senha que foi fornecida para este servidor não é válida. Por favor, insira uma outra senha.</translation>
     </message>
     <message>
         <source>Reconnect</source>
@@ -3704,7 +3704,7 @@ Etiqueta do favorito. É como o favorito será exibido na lista de favoritos, e 
     </message>
     <message>
         <source>List of configured shortcuts</source>
-        <translation>Lista dos atalhos configurados</translation>
+        <translation>Lista dos atalhos que estão configurados</translation>
     </message>
     <message>
         <source>Function</source>
@@ -3724,11 +3724,11 @@ Etiqueta do favorito. É como o favorito será exibido na lista de favoritos, e 
     </message>
     <message>
         <source>Add new shortcut</source>
-        <translation>Adicionar novo atalho</translation>
+        <translation>Adicionar um novo atalho</translation>
     </message>
     <message>
         <source>This will add a new global shortcut</source>
-        <translation>Adiciona um novo atalho global</translation>
+        <translation>Esta opção permite adicionar um novo atalho global</translation>
     </message>
     <message>
         <source>&amp;Add</source>
@@ -3736,19 +3736,19 @@ Etiqueta do favorito. É como o favorito será exibido na lista de favoritos, e 
     </message>
     <message>
         <source>Remove selected shortcut</source>
-        <translation>Eliminar o atalho selecionado</translation>
+        <translation>Remover o atalho que foi selecionado</translation>
     </message>
     <message>
         <source>This will permanently remove a selected shortcut.</source>
-        <translation>Eliminará permanentemente o atalho selecionado.</translation>
+        <translation>Esta opção permite remover permanentemente o atalho que foi selecionado.</translation>
     </message>
     <message>
         <source>&amp;Remove</source>
-        <translation>&amp;Eliminar</translation>
+        <translation>&amp;Remover</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mumble can currently only use mouse buttons and keyboard modifier keys (Alt, Ctrl, Cmd, etc.) for global shortcuts.&lt;/p&gt;&lt;p&gt;If you want more flexibility, you can enable &lt;span style=&quot; font-style:italic;&quot;&gt;Access for assistive devices&lt;/span&gt; in the system&apos;s Accessibility preferences. However, please note that this change also potentially allows malicious programs to read what is typed on your keyboard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atualmente o Mumble só pode usar botões do mouse e as teclas modificadoras do teclado (Alt, Ctrl, Cmd, etc.) para atalhos globais.&lt;/p&gt;&lt;p&gt;Se você quer mais flexibilidade você pode ativar &lt;span style=&quot; font-style:italic;&quot;&gt;Acesso para dispositivos de assistência&lt;/span&gt; nas preferências de Acessibilidade do sistema. Por favor note, no entanto, que essa mudança também permite programas potencialmente maliciosos de ver o que é digitado em seu teclado.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atualmente, o Mumble só permite ser manuseado com o cursor ou a seta e com as ações dos botões esquerdo e direito do ‘mouse’ (rato) e das teclas modificadoras do teclado (Alt, Ctrl, Cmd, etc.) para os atalhos globais.&lt;/p&gt;&lt;p&gt;Se você quiser mais flexibilidade, pode ativar o &lt;span style=&quot; font-style:italic;&quot;&gt;Acesso para a assistência dos dispositivos&lt;/span&gt; nas preferências de ‘Acessibilidade do sistema’. No entanto, observe que esta alteração também pode permitir que programas potencialmente maliciosos leiam o que é digitado no seu teclado.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Open Accessibility Preferences</source>
@@ -3760,82 +3760,82 @@ Etiqueta do favorito. É como o favorito será exibido na lista de favoritos, e 
     </message>
     <message>
         <source>Enable Global Shortcuts</source>
-        <translation>Ativar Atalhos Globais</translation>
+        <translation>Ativar os atalhos globais</translation>
     </message>
     <message>
         <source>&lt;b&gt;Additional Shortcut Engines&lt;/b&gt;&lt;br /&gt;This section allows you to configure the use of additional GlobalShortcut engines.</source>
-        <translation>&lt;b&gt;Motores de Atalhos Adicionais&lt;/b&gt;&lt;br /&gt;Essa seção permite a você configurar a utilização de motores adicionais de AtalhosGlobais.</translation>
+        <translation>&lt;b&gt;Mecanismos de atalho adicionais&lt;/b&gt;&lt;br /&gt;Esta seção permite configurar a utilização dos mecanismos de atalho globais.</translation>
     </message>
     <message>
         <source>Additional Shortcut Engines</source>
-        <translation>Motores de Atalho Adicionais</translation>
+        <translation>Mecanismos de atalho adicionais</translation>
     </message>
     <message>
         <source>&lt;b&gt;Enable GKey&lt;/b&gt;.&lt;br /&gt;This setting enables support for the GKey shortcut engine, for &quot;G&quot;-keys found on Logitech keyboards.</source>
-        <translation>&lt;b&gt;Ativar GKey&lt;/b&gt;.&lt;br /&gt;Essa opção ativa o suporte para o motor de atalhos GKey, para &quot;G&quot;-keys/teclas encontradas em teclados Logitech.</translation>
+        <translation>&lt;b&gt;Ativar o GKey (teclas G)&lt;/b&gt;.&lt;br /&gt;Esta opção permite ativar o suporte para o mecanismo de atalhos do ‘GKey’, destinado às teclas ‘G’ presentes nos teclados da marca Logitech. Trata-se de teclas programáveis de macro e de atalhos por meio das teclas G1, G2, G3, etc.</translation>
     </message>
     <message>
         <source>Enable GKey</source>
-        <translation>Ativar GKey</translation>
+        <translation>Ativar o GKey</translation>
     </message>
     <message>
         <source>&lt;b&gt;Enable XInput&lt;/b&gt;&lt;br /&gt;This setting enables support for the XInput shortcut engine, for Xbox compatible controllers.</source>
-        <translation>&lt;b&gt;Ativar XInput&lt;/b&gt;.&lt;br /&gt;Essa opção ativa suporte para o motor de atalhos XInput, para controladores compatíveis com Xbox.</translation>
+        <translation>&lt;b&gt;Ativar o XInput&lt;/b&gt;.&lt;br /&gt;Esta opção permite ativar o suporte para o mecanismo de atalhos do XInput para os controladores que são compatíveis com o Xbox.</translation>
     </message>
     <message>
         <source>Enable XInput</source>
-        <translation>Ativar XInput</translation>
+        <translation>Ativar o XInput</translation>
     </message>
     <message>
         <source>&lt;b&gt;Enable shortcuts in privileged applications&lt;/b&gt;.&lt;br /&gt;Also known as &quot;UIAccess&quot;. This allows Mumble to receive global shortcut events from programs running at high privilege levels, such as an Admin Command Prompt or older games that run with admin privileges.
 &lt;br /&gt;&lt;br /&gt;
 Without this option enabled, using Mumble&apos;s global shortcuts in privileged applications will not work. This can seem inconsistent: for example, if the Push-to-Talk button is pressed in a non-privileged program, but released in a privileged application, Mumble will not observe that it has been released and you will continue to talk until you press the Push-to-Talk button again.</source>
-        <translation>&lt;b&gt;Ativar atalhos em aplicações privilegiadas&lt;/b&gt;.&lt;br /&gt;Também conhecido como &quot;UIAccess&quot;. Isso permite ao Mumble receber eventos globais de atalho de programas executando sob níveis de privilégio elevado, como um Prompt de Comando de Administrador ou jogos antigos que executam com privilégios de administrador.
+        <translation>&lt;b&gt;Ativar os atalhos nos programas com permissões elevadas&lt;/b&gt;.&lt;br /&gt;Esta funcionalidade também é conhecida como ‘UIAccess’ (significa ‘User Interface Access’ ou ‘Acesso à Interface do Usuário’), permite que o Mumble receba os eventos de atalhos globais provenientes dos programas que são executados com as permissões elevadas, como um prompt de comando de um administrador (CMD) ou os jogos mais antigos que exigem as permissões de administrador para serem executados.
 &lt;br /&gt;&lt;br /&gt;
-Sem essa opção ativada, usar os atalhos globais do Mumble em aplicações privilegiadas não funcionará. Isso pode parecer inconsistente: por exemplo, se o botão Pressionar-para-Falar é pressionado de um programa não privilegiado, mas solto num aplicativo privilegiado, o Mumble não observará que ele foi solto e você continuará falando até pressionar o botão de Pressionar-para-Falar novamente.</translation>
+Se esta opção não estiver ativada, os atalhos globais do Mumble não funcionarão nos programas com as permissões elevadas. Isto pode gerar um comportamento inconsistente, por exemplo, se você ‘Pressionar a tecla para falar’ em um programa sem as permissões elevadas, mas soltar a tecla enquanto estiver utilizando um programa com as permissões elevadas, o Mumble não detectará que a tecla foi solta; consequentemente, o microfone continuará ativo até que você pressione a tecla novamente.</translation>
     </message>
     <message>
         <source>Enable shortcuts in privileged applications</source>
-        <translation>Ativar atalhos em aplicações privilegiadas</translation>
+        <translation>Ativar os atalhos nos programas privilegiados</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mumble&apos;s Global Shortcuts system does currently not work properly in combination with the Wayland protocol. For more information, visit &lt;a href=&quot;https://github.com/mumble-voip/mumble/issues/5257&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0057ae;&quot;&gt;https://github.com/mumble-voip/mumble/issues/5257&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;O sistema de Atalhos Globais do Mumble atualmente não funciona corretamente em combinação com o protocolo Wayland. Para mais informações, visite &lt;a href=&quot;https://github.com/mumble-voip/mumble/issues/5257&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0057ae;&quot;&gt;https://github.com/mumble-voip/mumble/issues/5257&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;O sistema de atalhos globais do Mumble, atualmente, não funciona corretamente em conjunto com o protocolo de exibição Wayland. Para obter mais informações, acesse a página &lt;a href=&quot;https://github.com/mumble-voip/mumble/issues/5257&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0057ae;&quot;&gt;https://github.com/mumble-voip/mumble/issues/5257&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Configured shortcuts</source>
-        <translation type="unfinished">Atalhos configurados</translation>
+        <translation>Atalhos que estão configurados</translation>
     </message>
     <message>
         <source>Use up and down keys to navigate through your added shortcuts. Use left and right keys to navigate between actions and options for a single shortcut. Entries can be added and deleted with the buttons below.</source>
-        <translation>Use as teclas para cima e para baixo para navegar pelos atalhos adicionados. Use as teclas para a esquerda e para a direita para navegar entre ações e opções de um único atalho. Itens podem ser adicionados e excluídos com os botões abaixo.</translation>
+        <translation>Utilize as teclas direcionais para cima ou para baixo para navegar pelos atalhos que foram adicionados, bem como, utilize as teclas direcionais para a esquerda ou para a direita para navegar entre as opções e as ações de um determinado atalho. É possível adicionar ou excluir os itens utilizando os botões abaixo.</translation>
     </message>
     <message>
         <source>Add unassigned shortcut</source>
-        <translation>Adicionar atalho não atribuído</translation>
+        <translation>Adicionar um atalho que ainda não foi atribuído</translation>
     </message>
     <message>
         <source>This adds a new empty entry to the &quot;Configured Shortcut&quot; tree above. The tree will be automatically focused. Assign a key or an action by selecting the entry in the tree above.</source>
-        <translation>Isso adiciona uma nova entrada vazia à árvore &quot;Atalho Configurado&quot; acima. A árvore será automaticamente focada. Atribua uma tecla ou uma ação selecionando a entrada na árvore acima.</translation>
+        <translation>Esta opção permite adicionar uma nova entrada vazia à árvore da ‘Lista dos atalhos que estão configurados’. O foco será movido automaticamente para esta árvore. Atribua uma tecla ou uma ação selecionando um item na árvore acima.</translation>
     </message>
     <message>
         <source>This removes the selected entry from the &quot;Configured Shortcut&quot; tree above</source>
-        <translation>Isso remove a entrada selecionada da árvore &quot;Atalho Configurado&quot; acima</translation>
+        <translation>Esta opção permite remover da ‘Lista dos atalhos que estão configurados’ uma entrada que foi selecionada na árvore</translation>
     </message>
 </context>
 <context>
     <name>GlobalShortcutButtons</name>
     <message>
         <source>Edit shortcut</source>
-        <translation>Editar atalho</translation>
+        <translation>Editar um atalho</translation>
     </message>
     <message>
         <source>Start capture process</source>
-        <translation>Iniciar processo de captura</translation>
+        <translation>Iniciar o processo de captura</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Starts the capture process: all buttons you press will be added to the tree.&lt;/p&gt;&lt;p&gt;Once all buttons are released, the capture process stops automatically.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Inicia o processo de captura: todos os botões que você pressionar serão adicionados à árvore.&lt;/p&gt;&lt;p&gt;Assim que todos os botões forem soltos, o processo de captura será interrompido automaticamente.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Esta opção permite iniciar o processo de captura de todas as teclas que você pressionar, onde cada uma delas serão adicionadas à árvore.&lt;/p&gt;&lt;p&gt;Assim que todas as teclas forem soltas, o processo de captura será interrompido automaticamente.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Add</source>
@@ -3843,23 +3843,23 @@ Sem essa opção ativada, usar os atalhos globais do Mumble em aplicações priv
     </message>
     <message>
         <source>Remove the currently selected items</source>
-        <translation>Excluir os itens selecionados</translation>
+        <translation>Remover os itens que foram selecionados</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation>Excluir</translation>
+        <translation>Remover</translation>
     </message>
     <message>
         <source>List of shortcuts</source>
-        <translation>Lista de atalhos</translation>
+        <translation>Lista dos atalhos</translation>
     </message>
     <message>
         <source>Toggling this button will make the application listen for a shortcut. Once the shortcut is entered, the application stops listening for a shortcut. Multiple shortcuts can be assigned to the current action. Navigate to the shortcut list above to review the shortcuts currently assigned to the current action.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ao ativar esta opção, o programa passará a aguardar a definição de um atalho. Assim que o atalho for inserido, o programa deixará de aguardar esta entrada. É possível atribuir vários atalhos à ação atual. Consulte a lista dos atalhos acima para verificar quais atalhos estão atribuídos à ação em questão.</translation>
     </message>
     <message>
         <source>This button will remove the selected shortcut for the current action. Note that you will have to select a shortcut from the list above first before this button has any effect.</source>
-        <translation type="unfinished"></translation>
+        <translation>Esta esta opção removerá o atalho que foi selecionado para a ação atual. Observe que, para que esta tecla tenha algum efeito, você precisará primeiro selecionar um atalho na lista acima.</translation>
     </message>
 </context>
 <context>
@@ -3875,27 +3875,27 @@ Sem essa opção ativada, usar os atalhos globais do Mumble em aplicações priv
     <message>
         <source>&lt;b&gt;This is the global shortcut key combination.&lt;/b&gt;&lt;br /&gt;Click this field and then press the desired key/button combo to rebind. Double-click to clear.</source>
         <oldsource>&lt;b&gt;This is the global shortcut key combination.&lt;/b&gt;&lt;br /&gt;Double-click this field and then the desired key/button combo to rebind.</oldsource>
-        <translation>&lt;b&gt;Esta é a combinação de teclas global.&lt;/b&gt;&lt;br /&gt;Clique neste campo e depois pressione a combinação desejada de teclas/botões para reassociá-los. Clique duas vezes para limpar.</translation>
+        <translation>&lt;b&gt;Esta é a combinação das teclas dos atalhos global.&lt;/b&gt;&lt;br /&gt;Clique neste campo e depois pressione a combinação que você quer ter das teclas/botões para reassociá-los. Clique duas vezes para limpar a respectiva entrada.</translation>
     </message>
     <message>
         <source>Suppress keys from other applications</source>
-        <translation>Suprimir teclas de outros programas</translation>
+        <translation>Suprimir as teclas dos outros programas</translation>
     </message>
     <message>
         <source>&lt;b&gt;This hides the button presses from other applications.&lt;/b&gt;&lt;br /&gt;Enabling this will hide the button (or the last button of a multi-button combo) from other applications. Note that not all buttons can be suppressed.</source>
-        <translation>&lt;b&gt;Oculta o pressionamento de botões de outros programas.&lt;/b&gt;&lt;br /&gt;Ativar isto ocultará o botão (ou pelo menos o último botão de uma combinação de vários botões) de outros programas. Note que nem todos botões podem ser suprimidos.</translation>
+        <translation>&lt;b&gt;Esta opção permite ocultar o pressionamento dos botões dos outros programas.&lt;/b&gt;&lt;br /&gt;Ao ativar esta opção, ocultará o botão (ou pelo menos o último botão de uma combinação de vários botões) dos outros programas. Observe que nem todos os botões podem ser suprimidos.</translation>
     </message>
     <message>
         <source>Shortcut action</source>
-        <translation>Ação de atalho</translation>
+        <translation>Ação do atalho</translation>
     </message>
     <message>
         <source>Shortcut data</source>
-        <translation type="unfinished"></translation>
+        <translation>Dados do atalho</translation>
     </message>
     <message>
         <source>Shortcut input combinations</source>
-        <translation type="unfinished"></translation>
+        <translation>Combinações de teclas do atalho</translation>
     </message>
     <message>
         <source>Unassigned</source>
@@ -3903,11 +3903,11 @@ Sem essa opção ativada, usar os atalhos globais do Mumble em aplicações priv
     </message>
     <message>
         <source>checked</source>
-        <translation type="unfinished"></translation>
+        <translation>verificado</translation>
     </message>
     <message>
         <source>unchecked</source>
-        <translation type="unfinished"></translation>
+        <translation>não verificado</translation>
     </message>
 </context>
 <context>
@@ -3932,19 +3932,19 @@ Sem essa opção ativada, usar os atalhos globais do Mumble em aplicações priv
     <name>GlobalShortcutTarget</name>
     <message>
         <source>Whisper Target</source>
-        <translation>Alvo do Sussurro</translation>
+        <translation>Alvo da conversa particular</translation>
     </message>
     <message>
         <source>Channel Target</source>
-        <translation>Canal Alvo</translation>
+        <translation>Alvo do canal</translation>
     </message>
     <message>
         <source>Restrict to Group</source>
-        <translation>Restringir para Grupo</translation>
+        <translation>Restringir ao grupo</translation>
     </message>
     <message>
         <source>If specified, only members of this group will receive the whisper.</source>
-        <translation>Se especificado, apenas membros desse grupo receberão o sussurro.</translation>
+        <translation>Se esta opção for selecionada, apenas os membros deste grupo receberão a mensagem particular.</translation>
     </message>
     <message>
         <source>List of users</source>
@@ -3956,7 +3956,7 @@ Sem essa opção ativada, usar os atalhos globais do Mumble em aplicações priv
     </message>
     <message>
         <source>Remove</source>
-        <translation>Eliminar</translation>
+        <translation>Remover</translation>
     </message>
     <message>
         <source>Modifiers</source>
@@ -3964,31 +3964,31 @@ Sem essa opção ativada, usar os atalhos globais do Mumble em aplicações priv
     </message>
     <message>
         <source>Do not send positional audio information when using this whisper shortcut.</source>
-        <translation>Não enviar informação de áudio posicional quando usar este atalho de sussurro.</translation>
+        <translation>Não enviar as informações do áudio posicional ao utilizar este atalho da ‘Conversar em particular’.</translation>
     </message>
     <message>
         <source>Ignore positional audio</source>
-        <translation>Ignorar áudio posicional</translation>
+        <translation>Ignorar o áudio posicional</translation>
     </message>
     <message>
         <source>Shout to Linked channels</source>
-        <translation>Gritar para canais vinculados</translation>
+        <translation>Falar nos canais que estão vinculados</translation>
     </message>
     <message>
         <source>Shout to subchannels</source>
-        <translation>Gritar para subcanais</translation>
+        <translation>Falar nos subcanais</translation>
     </message>
     <message>
         <source>The whisper will also be transmitted to linked channels.</source>
-        <translation>O sussurro também será transmitido para canais vinculados.</translation>
+        <translation>A conversa em particular também será transmitida para os canais que estão vinculados.</translation>
     </message>
     <message>
         <source>The whisper will also be sent to the subchannels of the channel target.</source>
-        <translation>O sussurro também será enviado para subcanais no canal alvo.</translation>
+        <translation>A conversa em particular também será enviada para os subcanais no canal de destino.</translation>
     </message>
     <message>
         <source>Shout/Whisper to:</source>
-        <translation>Gritar/Sussurrar para:</translation>
+        <translation>Falar/Conversar em particular com:</translation>
     </message>
     <message>
         <source>Current selection</source>
@@ -3996,11 +3996,11 @@ Sem essa opção ativada, usar os atalhos globais do Mumble em aplicações priv
     </message>
     <message>
         <source>When shouting to channel:</source>
-        <translation>Ao gritar para canal:</translation>
+        <translation>Ao falar no canal:</translation>
     </message>
     <message>
         <source>Shout to linked channels</source>
-        <translation>Gritar para canais ligados</translation>
+        <translation>Falar nos canais que estão vinculados</translation>
     </message>
     <message>
         <source>Channel</source>
@@ -4033,7 +4033,7 @@ Sem essa opção ativada, usar os atalhos globais do Mumble em aplicações priv
     <name>JackAudioSystem</name>
     <message>
         <source>Hardware Ports</source>
-        <translation>Portas de Hardware</translation>
+        <translation>Portas do computador</translation>
     </message>
     <message>
         <source>Mono</source>
@@ -4048,14 +4048,14 @@ Sem essa opção ativada, usar os atalhos globais do Mumble em aplicações priv
     <name>LCD</name>
     <message>
         <source>Not connected</source>
-        <translation>Não conectado</translation>
+        <translation>Não está conectado</translation>
     </message>
 </context>
 <context>
     <name>LCDConfig</name>
     <message>
         <source>Enable this device</source>
-        <translation>Ativar esse dispositivo</translation>
+        <translation>Ativar este dispositivo</translation>
     </message>
     <message>
         <source>LCD</source>
@@ -4076,12 +4076,12 @@ Sem essa opção ativada, usar os atalhos globais do Mumble em aplicações priv
 This field describes the size of an LCD device. The size is given either in pixels (for Graphic LCDs) or in characters (for Character LCDs).&lt;/p&gt;
 &lt;h3&gt;Enabled:&lt;/h3&gt;
 &lt;p&gt;This decides whether Mumble should draw to a particular LCD device.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Esta é a lista de dispositivos LCD disponíveis no seu sistema. Ela lista dispositivos pelo nome, mas também inclui o tamanho do visor. O Mumble suporta saídas em vários dispositivos LCD ao mesmo tempo.&lt;/p&gt;
+        <translation>&lt;p&gt;Esta é a lista dos dispositivos LCD que estão disponíveis no seu sistema operacional. Esta lista exibe os dispositivos pelo nome e também inclui o tamanho da tela. O Mumble permite a saída das informações de vários dispositivos LCD ao mesmo tempo.&lt;/p&gt;
 &lt;h3&gt;Tamanho:&lt;/h3&gt;
 &lt;p&gt;
-Este campo descreve o tamanho de um dispositivo LCD. O tamanho é dado em pixels (para LCDs Gráficos) ou em caracteres (para LCDs de Caracteres).&lt;/p&gt;
+Este campo descreve o tamanho de um dispositivo LCD. O tamanho é indicado em pixels (para os LCDs gráficos) ou em caracteres (para os LCDs de caracteres).&lt;/p&gt;
 &lt;h3&gt;Ativo:&lt;/h3&gt;
-&lt;p&gt;Decide se o Mumble deve ou não desenhar em determinado dispositivo LCD.&lt;/p&gt;</translation>
+&lt;p&gt;Define se o Mumble deve ou não exibir as informações de um determinado dispositivo LCD.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Size</source>
@@ -4097,31 +4097,31 @@ Este campo descreve o tamanho de um dispositivo LCD. O tamanho é dado em pixels
     </message>
     <message>
         <source>Minimum Column Width</source>
-        <translation>Largura Mínima da Coluna</translation>
+        <translation>Largura mínima da coluna</translation>
     </message>
     <message>
         <source>&lt;p&gt;This option decides the minimum width a column in the User View.&lt;/p&gt;
 &lt;p&gt;If too many people are speaking at once, the User View will split itself into columns. You can use this option to pick a compromise between number of users shown on the LCD, and width of user names.&lt;/p&gt;
 </source>
-        <translation>&lt;p&gt;Decide a largura mínima de uma coluna na Visualização de Usuário.&lt;/p&gt;
-&lt;p&gt;Se muitas pessoas estão falando ao mesmo tempo, a Visualização de usuário se dividirá em colunas. Você pode usar essa opção para escolher um meio-termo entre o número de usuários mostrados no LCD, e o comprimento dos nomes de usuário.&lt;/p&gt;
+        <translation>&lt;p&gt;Esta opção permite definir a largura mínima de uma coluna da ‘Exibição de Usuários’.&lt;/p&gt;
+&lt;p&gt;Se muitas pessoas estiverem falando ao mesmo tempo, a ‘Exibição de Usuários’ será dividida em colunas. Você pode utilizar esta opção para encontrar um equilíbrio entre a quantidade dos usuários que são exibidos no LCD e a largura dos nomes dos usuários.&lt;/p&gt;
 </translation>
     </message>
     <message>
         <source>This setting decides the width of column splitter.</source>
-        <translation>Decide a largura do divisor de colunas.</translation>
+        <translation>Esta opção permite definir a largura do separador das colunas.</translation>
     </message>
     <message>
         <source>Splitter Width</source>
-        <translation>Largura do divisor</translation>
+        <translation>Largura do separador</translation>
     </message>
     <message>
         <source>Minimum column width</source>
-        <translation>Largura mínima de colunas</translation>
+        <translation>Largura mínima das colunas</translation>
     </message>
     <message>
         <source>Splitter width</source>
-        <translation>Largura de divisórias</translation>
+        <translation>Largura do separador</translation>
     </message>
 </context>
 <context>
@@ -4140,63 +4140,63 @@ Este campo descreve o tamanho de um dispositivo LCD. O tamanho é dado em pixels
     </message>
     <message>
         <source>Information</source>
-        <translation>Informação</translation>
+        <translation>Informações</translation>
     </message>
     <message>
         <source>Other self-muted/deafened</source>
-        <translation>A outra pessoa se emudeceu/ensurdeceu</translation>
+        <translation>A outra pessoa está silenciada ou está com áudio desativado</translation>
     </message>
     <message>
         <source>User recording state changed</source>
-        <translation>Usuária mudou o estado de gravação</translation>
+        <translation>O(A) usuário(a) alterou o estado da gravação</translation>
     </message>
     <message>
         <source>User kicked (you or by you)</source>
-        <translation>Usuária expulsa (você ou por você)</translation>
+        <translation>O(A) usuário(a) foi expulso(a) por você</translation>
     </message>
     <message>
         <source>User kicked</source>
-        <translation>Usuária expulsa</translation>
+        <translation>O(A) usuário(a) foi expulso(a)</translation>
     </message>
     <message>
         <source>You self-muted</source>
-        <translation>Você emudeceu-se</translation>
+        <translation>Você se silenciou</translation>
     </message>
     <message>
         <source>User muted (you)</source>
-        <translation>Usuário emudecido (você)</translation>
+        <translation>O(A) usuário(a) foi silenciado(a) por você</translation>
     </message>
     <message>
         <source>User muted (by you)</source>
-        <translation>Usuário emudecido (por você)</translation>
+        <translation>O(A) usuário(a) foi silenciado(a) por você mesmo</translation>
     </message>
     <message>
         <source>User muted (other)</source>
-        <translation>Usuário emudecido (outro)</translation>
+        <translation>O(A) usuário(a) foi silenciado(a) por outra pessoa</translation>
     </message>
     <message>
         <source>You self-unmuted</source>
-        <translation>Você desemudeceu-se</translation>
+        <translation>Você desativou o seu silenciamento</translation>
     </message>
     <message>
         <source>You self-deafened</source>
-        <translation>Você ensurdeceu-se</translation>
+        <translation>Você desativou o seu áudio</translation>
     </message>
     <message>
         <source>You self-undeafened</source>
-        <translation>Você desensurdeceu-se</translation>
+        <translation>Você reativou o seu áudio</translation>
     </message>
     <message>
         <source>User renamed</source>
-        <translation>Usuário renomeado</translation>
+        <translation>O(A) usuário(a) foi renomeado(a)</translation>
     </message>
     <message>
         <source>User connected and entered channel</source>
-        <translation>Usuário conectou e entrou no canal</translation>
+        <translation>O(A) usuário(a) se conectou e entrou no canal</translation>
     </message>
     <message>
         <source>User left channel and disconnected</source>
-        <translation>Usuário deixou o canal e desconectou</translation>
+        <translation>O(A) usuário(a) saiu do canal e se desconectou</translation>
     </message>
     <message>
         <source>Private text message</source>
@@ -4208,53 +4208,53 @@ Este campo descreve o tamanho de um dispositivo LCD. O tamanho é dado em pixels
     </message>
     <message>
         <source>[[ Invalid size ]]</source>
-        <translation>[[ Tamanho Inválido ]]</translation>
+        <translation>[[ O tamanho não é válido ]]</translation>
     </message>
     <message>
         <source>[[ Text object too large to display ]]</source>
-        <translation>[[ Objeto de texto muito grande para mostrar ]]</translation>
+        <translation>[[ O objeto de texto é grande demais para ser exibido ]]</translation>
     </message>
     <message>
         <source>[Date changed to %1]
 </source>
-        <translation>[Data alterada para %1]
+        <translation>[A data foi alterada para %1]
 </translation>
     </message>
     <message>
         <source>link to %1</source>
-        <translation>link para %1</translation>
+        <translation>vincular para o %1</translation>
     </message>
     <message>
         <source>FTP link to %1</source>
-        <translation>Endereço FTP para %1</translation>
+        <translation>O endereço de FTP para o %1</translation>
     </message>
     <message>
         <source>player link</source>
-        <translation>link para jogador</translation>
+        <translation>vincular para o jogador</translation>
     </message>
     <message>
         <source>channel link</source>
-        <translation>link para canal</translation>
+        <translation>vincular para o canal</translation>
     </message>
     <message>
         <source>%1 link</source>
-        <translation>link para %1</translation>
+        <translation>O %1 para ser vinculado</translation>
     </message>
     <message>
         <source>Server connected</source>
-        <translation>Servidor conectado</translation>
+        <translation>O servidor foi conectado</translation>
     </message>
     <message>
         <source>Server disconnected</source>
-        <translation>Servidor desconectado</translation>
+        <translation>O servidor foi desconectado</translation>
     </message>
     <message>
         <source>User joined server</source>
-        <translation>Usuário se juntou ao servidor</translation>
+        <translation>O usuário se juntou ao servidor</translation>
     </message>
     <message>
         <source>User left server</source>
-        <translation>Usuário deixou o servidor</translation>
+        <translation>O usuário deixou o servidor</translation>
     </message>
     <message>
         <source>User joined channel</source>
@@ -4274,19 +4274,19 @@ Este campo descreve o tamanho de um dispositivo LCD. O tamanho é dado em pixels
     </message>
     <message>
         <source>You joined channel</source>
-        <translation>Você Ingressou no Canal</translation>
+        <translation>Você entrou no canal</translation>
     </message>
     <message>
         <source>You joined channel (moved)</source>
-        <translation>Você Ingressou no Canal (movido)</translation>
+        <translation>Você entrou no canal (movido)</translation>
     </message>
     <message>
         <source>User started listening to channel</source>
-        <translation>Usuário começou a ouvir o canal</translation>
+        <translation>O usuário começou a ouvir o canal</translation>
     </message>
     <message>
         <source>User stopped listening to channel</source>
-        <translation>Usuário parou de ouvir o canal</translation>
+        <translation>O usuário parou de ouvir o canal</translation>
     </message>
     <message>
         <source>Plugin message</source>
@@ -4294,61 +4294,61 @@ Este campo descreve o tamanho de um dispositivo LCD. O tamanho é dado em pixels
     </message>
     <message>
         <source>[embedded content]</source>
-        <translation type="unfinished"></translation>
+        <translation>[conteúdo incorporado]</translation>
     </message>
 </context>
 <context>
     <name>LogConfig</name>
     <message>
         <source>Toggle console for %1 events</source>
-        <translation>Alternar console para eventos %1</translation>
+        <translation>Alternar o console para os eventos %1</translation>
     </message>
     <message>
         <source>Toggle pop-up notifications for %1 events</source>
-        <translation>Alternar notificações de pop-up para eventos %1</translation>
+        <translation>Alternar as notificações da caixa de diálogo para os eventos %1</translation>
     </message>
     <message>
         <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>Alternar Texto-para-Fala para eventos %1</translation>
+        <translation>Alternar entre a conversão do ‘Texto para fala’ para os eventos do tipo %1</translation>
     </message>
     <message>
         <source>Click here to toggle sound notification for %1 events</source>
-        <translation>Clique aqui para alternar notificações de som para eventos %1</translation>
+        <translation>Clique aqui para alternar as notificações dos sons de eventos %1</translation>
     </message>
     <message>
         <source>Toggle window highlight (if not active) for %1 events</source>
-        <translation>Alternar realce de janela (se inativo) para eventos %1</translation>
+        <translation>Alternar o destaque da janela (se não estiver ativo) para os eventos %1</translation>
     </message>
     <message>
         <source>Path to sound file used for sound notifications in the case of %1 events&lt;br /&gt;Single click to play&lt;br /&gt;Double-click to change</source>
-        <translation>Caminho para o arquivo de som usado para notificações sonoras no caso de eventos %1&lt;br /&gt;Clique único para tocar&lt;br /&gt;Clique duplo para alterar</translation>
+        <translation>O caminho para o arquivo do som que será utilizado para as notificações sonoras para os eventos do tipo %1&lt;br /&gt;Clique uma vez para reproduzir o som&lt;br /&gt;Clique duas vezes para alterar o som</translation>
     </message>
     <message>
         <source>Click here to toggle console output for %1 events.&lt;br /&gt;If checked, this option makes Mumble output all %1 events in its message log.</source>
-        <translation>Clique aqui para alterar a saída do console para eventos %1.&lt;br /&gt;Se marcado, o Mumble escreverá todos os eventos %1 no seu registro de mensagens.</translation>
+        <translation>Clique aqui para alternar a exibição dos eventos do tipo %1.&lt;br /&gt;Se esta opção for selecionada, o Mumble exibirá todos os eventos do tipo %1 no seu registro de mensagens.</translation>
     </message>
     <message>
         <source>Click here to toggle pop-up notifications for %1 events.&lt;br /&gt;If checked, a notification pop-up will be created by Mumble for every %1 event.</source>
         <oldsource>Click here to toggle pop-up notifications for %1 events.&lt;br /&gt;If checked, a notification pop-up will be created by mumble for every %1 event.</oldsource>
-        <translation>Clique aqui para alternar as notificações de pop-up para eventos %1.&lt;br /&gt;Se marcado, uma pop-up de notificação será criada pelo Mumble para cada evento %1.</translation>
+        <translation>Clique aqui para alternar as notificações da caixa de diálogo para os eventos do tipo %1.&lt;br /&gt;Se esta opção for selecionada, uma caixa de diálogo de notificação será criada pelo Mumble para cada evento do tipo %1.</translation>
     </message>
     <message>
         <source>Click here to toggle window highlight for %1 events.&lt;br /&gt;If checked, Mumble&apos;s window will be highlighted for every %1 event, if not active.</source>
-        <translation>Clique aqui para alternar realce de janela para eventos %1. &lt;br /&gt;Se marcado, a janela do Mumble será destacada para cara evento %1, se inativa.</translation>
+        <translation>Clique aqui para alternar o destaque da janela para os eventos do tipo %1. &lt;br /&gt;Se esta opção for selecionada, a janela do Mumble será destacada ou realçada para cara evento do tipo %1, caso a janela não esteja ativa.</translation>
     </message>
     <message>
         <source>Path to sound file used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Double-click to change&lt;br /&gt;Ensure that sound notifications for these events are enabled or this field will not have any effect.</source>
-        <translation>Caminho para o arquivo de som usado para notificações de som no caso de eventos %1.&lt;br /&gt;Clique uma vez para tocar&lt;br /&gt;Clique duas vezes para alterar&lt;br /&gt;Certifique-se de que notificações sonoras para estes eventos estão ativas ou esse campo não terá efeito.</translation>
+        <translation>O caminho para o arquivo do som que será utilizado para as notificações sonoras para os eventos do tipo %1.&lt;br /&gt;Clique uma vez para reproduzir o som.&lt;br /&gt;Clique duas vezes para alterar o som.&lt;br /&gt;Certifique-se de que notificações sonoras para estes eventos estejam ativas ativadas, caso contrário, este campo não terá efeito.</translation>
     </message>
     <message>
         <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
         <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>Clique aqui para alternar Texto-para-Fala para eventos %1.&lt;br /&gt;Se marcado, o Mumble usa Texto-para-Fala para ler eventos %1 para você. Texto-para-Fala também é capaz de ler o conteúdo do evento, o que não é possível para arquivos sonoros. Texto-para-Fala e arquivos sonoros não podem ser usados ao mesmo tempo.</translation>
+        <translation>Clique aqui para alternar entre a funcionalidade da conversão do ‘Texto para fala’ para os eventos do tipo %1.&lt;br /&gt;Se esta opção for selecionada, o Mumble utilizará a conversão do ‘Texto para fala’ para ler em voz alta para você os eventos do tipo %1. A funcionalidade da conversão do ‘Texto para fala’ também é capaz de ler o conteúdo do evento, o que não é possível com os arquivos de som. A funcionalidade da conversão do ‘Texto para fala’ e os arquivos de som e não podem ser utilizados ao mesmo tempo.</translation>
     </message>
     <message>
         <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
-        <translation>Clique aqui para alternar notificações sonoras para eventos %1.&lt;br /&gt;Se marcado, o Mumble usará um arquivo de som predefinido por você para indicar eventos %1. Arquivos de som e Texto-para-Fala não podem ser usados ao mesmo tempo.</translation>
+        <translation>Clique aqui para alternar entre as notificações sonoras para os eventos do tipo %1.&lt;br /&gt;Se esta opção for selecionada, o Mumble utilizará um arquivo de som predefinido por você para indicar os eventos do tipo %1. Os arquivos de som e a funcionalidade da conversão do ‘Texto para fala’ não podem ser utilizados ao mesmo tempo.</translation>
     </message>
     <message>
         <source>Messages</source>
@@ -4364,15 +4364,15 @@ Este campo descreve o tamanho de um dispositivo LCD. O tamanho é dado em pixels
     </message>
     <message>
         <source>Notification</source>
-        <translation>Notificação</translation>
+        <translation>Notificações</translation>
     </message>
     <message>
         <source>Text-To-Speech</source>
-        <translation>Texto-para-Fala</translation>
+        <translation>Texto para fala</translation>
     </message>
     <message>
         <source>Soundfile</source>
-        <translation>Arquivo sonoro</translation>
+        <translation>Arquivo de som</translation>
     </message>
     <message>
         <source>Path</source>
@@ -4380,27 +4380,27 @@ Este campo descreve o tamanho de um dispositivo LCD. O tamanho é dado em pixels
     </message>
     <message>
         <source>Text To Speech</source>
-        <translation>Texto-para-Fala</translation>
+        <translation>Texto para fala</translation>
     </message>
     <message>
         <source>Volume of Text-To-Speech Engine</source>
-        <translation>Volume do motor de Texto-para-Fala</translation>
+        <translation>Volume da funcionalidade da conversão do ‘Texto para fala’</translation>
     </message>
     <message>
         <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Este é o volume usado para síntese da fala.&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Este é o volume utilizado para a síntese da fala.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Length threshold</source>
-        <translation>Limite de duração</translation>
+        <translation>Limite do tamanho</translation>
     </message>
     <message>
         <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>Limite de tamanho de mensagem para o motor de Texto-para-Fala</translation>
+        <translation>O limite do tamanho da mensagem para a funcionalidade da conversão do ‘Texto para fala’</translation>
     </message>
     <message>
         <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;Este é o limite usado para o motor de Texto-para-Fala.&lt;/b&gt;&lt;br /&gt;Mensagens maiores do que o limite não serão lidas até o fim.</translation>
+        <translation>&lt;b&gt;Este é o limite do tamanho que será utilizado na funcionalidade da conversão do ‘Texto para fala’.&lt;/b&gt;&lt;br /&gt;As mensagens que excederem este limite não serão lidas em voz alta até o fim do texto.</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4408,23 +4408,23 @@ Este campo descreve o tamanho de um dispositivo LCD. O tamanho é dado em pixels
     </message>
     <message>
         <source>If checked you will only hear whispers from users you added to your friend list.</source>
-        <translation>Se marcado você só ouvirá sussurros de usuários na sua lista de amigos.</translation>
+        <translation>Se esta opção estiver selecionada, você só ouvirá a conversa em particular dos usuários que adicionou à sua lista de amigos.</translation>
     </message>
     <message>
         <source>Only accept whispers from friends</source>
-        <translation>Só aceitar sussurros de amigos</translation>
+        <translation>Só aceitar a conversa em particular dos amigos</translation>
     </message>
     <message>
         <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>Se ativado mensagens de texto que enviar serão lidas pela TPF</translation>
+        <translation>Se esta opção for selecionada, as mensagens de texto que você enviar serão lidas por meio da funcionalidade da conversão do ‘Texto para fala’</translation>
     </message>
     <message>
         <source>Read back own messages</source>
-        <translation>Ler próprias mensagens</translation>
+        <translation>Ler as suas próprias mensagens</translation>
     </message>
     <message>
         <source>Chat Log</source>
-        <translation>Registro de conversa</translation>
+        <translation>Registro da conversa</translation>
     </message>
     <message>
         <source>Maximum chat length</source>
@@ -4440,39 +4440,39 @@ Este campo descreve o tamanho de um dispositivo LCD. O tamanho é dado em pixels
     </message>
     <message>
         <source>Highlight</source>
-        <translation>Realce</translation>
+        <translation>Destaque</translation>
     </message>
     <message>
         <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation>Se habilitado, TTS não ditará escopo da mensagem.</translation>
+        <translation>Se esta opção for ativada, a funcionalidade da conversão do ‘Texto para fala’ não ditará o conteúdo da mensagem.</translation>
     </message>
     <message>
         <source>Omit Message Scope</source>
-        <translation>Omitir escopo da mensagem</translation>
+        <translation>Omitir o conteúdo da mensagem</translation>
     </message>
     <message>
         <source>If enabled, TTS will not dictate the message author.</source>
-        <translation>Se habilitado, TTS não ditará escopo da mensagem do autor..</translation>
+        <translation>Se esta opção for ativada, a funcionalidade da conversão do ‘Texto para fala’ não ditará o conteúdo da mensagem do autor.</translation>
     </message>
     <message>
         <source>Omit Message Author</source>
-        <translation>Omitir mensagem do autor</translation>
+        <translation>Omitir o conteúdo da mensagem do autor</translation>
     </message>
     <message>
         <source>If checked the time at the beginning of a message will be displayed in the 24-hour format.
 
 The setting only applies for new messages, the already shown ones will retain the previous time format.</source>
-        <translation>Se marcado o tempo no começo da mensagem será exibido no formato 24-horas.
+        <translation>Se esta opção for selecionada, o horário no início de uma mensagem será exibido no formato de 24 horas.
 
-Essa configuração só se aplica para novas mensagens. As mensagens já exibidas permanecem no formato anterior.</translation>
+Esta configuração só se aplica para as novas mensagens. As mensagens que já foram exibidas permanecerão no formato anterior.</translation>
     </message>
     <message>
         <source>Use 24-hour clock</source>
-        <translation>Usar relógio no formato 24 horas</translation>
+        <translation>Utilizar o relógio no formato de 24 horas</translation>
     </message>
     <message>
         <source>How far individual messages are spaced out from one another.</source>
-        <translation>Quão distantes mensagens individuais ficam uma da outra.</translation>
+        <translation>A distância em que as mensagens individuais ficam umas das outras.</translation>
     </message>
     <message>
         <source>Message margins</source>
@@ -4480,7 +4480,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Chat message margins</source>
-        <translation>Margens de mensagens de chat</translation>
+        <translation>Margens das mensagens do bate-papo</translation>
     </message>
     <message>
         <source>Limit</source>
@@ -4488,11 +4488,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Misc.</source>
-        <translation>Div.</translation>
+        <translation>Outras opções</translation>
     </message>
     <message>
         <source>Number of users that will trigger message limiting functionality.</source>
-        <translation>Número de usuários que irão acionar a funcionalidade de limite de mensagens.</translation>
+        <translation>Quantidade de usuários que poderão acionar a funcionalidade do limite das mensagens.</translation>
     </message>
     <message>
         <source>users on the server.</source>
@@ -4500,39 +4500,39 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Limit notifications when there are more than</source>
-        <translation>Limitar notificações quando houver mais que</translation>
+        <translation>Limitar as notificações quando houver mais que</translation>
     </message>
     <message>
         <source>Click here to toggle message limiting for all events - If using this option be sure to change the user limit below.</source>
-        <translation>Clique aqui para alternar o limite de mensagens para todos os eventos - Se estiver usando essa opção, certifique-se de alterar o limite de usuário abaixo.</translation>
+        <translation>Clique aqui para ativar ou desativar o limite das mensagens para todos os eventos. Se esta opção estiver ativada, não se esqueça de alterar o quantidade de usuários abaixo.</translation>
     </message>
     <message>
         <source>Toggle message limiting behavior for %1 events </source>
-        <translation>Alternar o comportamento do limite de mensagens para %1 eventos </translation>
+        <translation>Alternar o comportamento do limite das mensagens para %1 eventos </translation>
     </message>
     <message>
         <source>Click to enable Text-to-Speech</source>
-        <translation>Clique para ativar o Texto-para-Fala</translation>
+        <translation>Clique para ativar o ‘Texto para fala’</translation>
     </message>
     <message>
         <source>Enable Text-to-Speech</source>
-        <translation>Ativar Texto-para-Fala</translation>
+        <translation>Ativar o ‘Texto para fala’</translation>
     </message>
     <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
-        <translation>Clique aqui para alternar o limite para %1 evento(s).&lt;br /&gt;Se ativado, as notificações para este tipo de evento não vão ser reproduzidas quando o número de usuários no servidor superar o limite definido.</translation>
+        <translation>Clique aqui para alternar o limite dos eventos do tipo %1.&lt;br /&gt;Se esta opção for ativada, as notificações para este tipo de evento não serão reproduzidas quando a quantidade de usuários no servidor ultrapassar o limite que foi definido.</translation>
     </message>
     <message>
         <source>Message Volume</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume das mensagens</translation>
     </message>
     <message>
         <source>Volume adjustment for audio cues</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajuste do volume para avisos sonoros</translation>
     </message>
     <message>
         <source>&lt;b&gt;This is the volume adjustment for audio cues.&lt;/b&gt;&lt;br /&gt;A value of 0 dB means no change to the sound sample.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Esta opção é do ajuste do volume para avisos sonoros.&lt;/b&gt;&lt;br /&gt;Um valor de 0 dB significa que não há alteração no som do arquivo de áudio.</translation>
     </message>
     <message>
         <source> dB</source>
@@ -4540,23 +4540,23 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Text-to-Speech volume</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume do ‘Texto para fala’</translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajuste do volume das notificações</translation>
     </message>
     <message>
         <source>Volume adjustment for notification sounds</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajuste do volume para o som das notificações</translation>
     </message>
     <message>
         <source>&lt;b&gt;This is the volume adjustment for notification sounds.&lt;/b&gt;&lt;br /&gt;A value of 0 dB means no change to the sound sample.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Esta opção é do ajuste do volume para sons das notificações.&lt;/b&gt;&lt;br /&gt;Um valor de 0 dB significa que não há alteração no som do arquivo de áudio.</translation>
     </message>
     <message>
         <source>Audio cue volume adjustment</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajuste do volume dos avisos sonoros</translation>
     </message>
     <message>
         <source> %</source>
@@ -4564,71 +4564,71 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Notification sound volume adjustment</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajuste do volume do som das notificações</translation>
     </message>
     <message>
         <source>Log message types and actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipos das mensagem do registro e das ações</translation>
     </message>
     <message>
         <source>Use up and down keys to navigate through the message types. Use left and right keys to navigate between notification possibilities for a single message type.</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilize as teclas direcionais para cima e para baixo para navegar pelos tipos das mensagem, bem como, utilize as teclas direcionais para a esquerda e para a direita para navegar entre as opções das notificações para um determinado tipo de mensagem.</translation>
     </message>
     <message>
         <source>Set length threshold</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir o limite de caracteres</translation>
     </message>
     <message>
         <source>Text to speech volume</source>
-        <translation type="unfinished"></translation>
+        <translation>Volume do ‘Texto para fala’</translation>
     </message>
     <message>
         <source>Maximum chat log length</source>
-        <translation type="unfinished"></translation>
+        <translation>Tamanho máximo do histórico do bate-papo</translation>
     </message>
     <message>
         <source>User limit for notifications</source>
-        <translation type="unfinished"></translation>
+        <translation>Limite de usuários para as notificações</translation>
     </message>
     <message>
         <source>Message type</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo da mensagem</translation>
     </message>
     <message>
         <source>Log message to console checkbox</source>
-        <translation type="unfinished"></translation>
+        <translation>Caixa de seleção para registrar as mensagens no console</translation>
     </message>
     <message>
         <source>Display pop-up notification for message checkbox</source>
-        <translation type="unfinished"></translation>
+        <translation>Caixa de seleção para exibir a mensagem da notificação na caixa de diálogo</translation>
     </message>
     <message>
         <source>Highlight window for message checkbox</source>
-        <translation type="unfinished"></translation>
+        <translation>Caixa de seleção para destacar a janela da mensagem</translation>
     </message>
     <message>
         <source>Read message using text to speech checkbox</source>
-        <translation type="unfinished"></translation>
+        <translation>Caixa de seleção para ler a mensagem utilizando a funcionalidade da conversão do ‘Texto para fala’</translation>
     </message>
     <message>
         <source>Limit message notification if user count is high checkbox</source>
-        <translation type="unfinished"></translation>
+        <translation>Caixa de seleção para limitar as notificações das mensagens caso a quantidade de usuários seja elevado</translation>
     </message>
     <message>
         <source>Play sound file for message checkbox</source>
-        <translation type="unfinished"></translation>
+        <translation>Caixa de seleção para reproduzir o arquivo de som da mensagem</translation>
     </message>
     <message>
         <source>Path to sound file</source>
-        <translation type="unfinished"></translation>
+        <translation>Caminho para o arquivo de áudio</translation>
     </message>
     <message>
         <source>checked</source>
-        <translation type="unfinished"></translation>
+        <translation>selecionado</translation>
     </message>
     <message>
         <source>unchecked</source>
-        <translation type="unfinished"></translation>
+        <translation>desselecionado</translation>
     </message>
     <message>
         <source>decibels</source>
@@ -4639,7 +4639,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     <name>LookConfig</name>
     <message>
         <source>System default</source>
-        <translation>Padrão do sistemas</translation>
+        <translation>Padrão do sistema</translation>
     </message>
     <message>
         <source>None</source>
@@ -4659,7 +4659,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Do Nothing</source>
-        <translation>Nada fazer</translation>
+        <translation>Não fazer nada</translation>
     </message>
     <message>
         <source>Move</source>
@@ -4671,15 +4671,15 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>This sets which channels to automatically expand. &lt;i&gt;None&lt;/i&gt; and &lt;i&gt;All&lt;/i&gt; will expand no or all channels, while &lt;i&gt;Only with users&lt;/i&gt; will expand and collapse channels as users join and leave them.</source>
-        <translation>Especifica quais canais expandir automaticamente. &lt;i&gt;Nenhum&lt;/i&gt; e &lt;i&gt;Todos&lt;/i&gt; expandira ou não todos os canais, enquanto &lt;i&gt;Apenas com usuários&lt;/i&gt; expandirá e compactará canais conforme usuários entram e saem.</translation>
+        <translation>Esta opção permite especificar quais canais devem ser expandidos automaticamente. As opções ‘&lt;i&gt;Nenhum&lt;/i&gt;’ e ‘&lt;i&gt;Todos&lt;/i&gt;’ expandem, respectivamente, nenhum ou todos os canais, enquanto que ‘&lt;i&gt;Apenas com usuários&lt;/i&gt;’ expande e compacta os canais conforme os usuários entram ou saem dos canais.</translation>
     </message>
     <message>
         <source>List users above subchannels (requires restart).</source>
-        <translation>Listar usuários acima dos subcanais (exige reinício).</translation>
+        <translation>Listar os usuários acima dos subcanais (esta opção necessita a reinicialização do programa).</translation>
     </message>
     <message>
         <source>&lt;b&gt;If set, users will be shown above subchannels in the channel view.&lt;/b&gt;&lt;br /&gt;A restart of Mumble is required to see the change.</source>
-        <translation>&lt;b&gt;Se marcado, usuários serão mostrados acima dos subcanais na visão dos canais.&lt;/b&gt;&lt;br /&gt;Um reinicio do Mumble é necessário para ver a alteração.</translation>
+        <translation>&lt;b&gt;Se esta opção for ativada, os usuários serão exibidos acima dos subcanais na visualização dos canais.&lt;/b&gt;&lt;br /&gt;É necessário reiniciar o Mumble para que a alteração entre em vigor.</translation>
     </message>
     <message>
         <source>Users above Channels</source>
@@ -4687,11 +4687,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Show number of users in each channel</source>
-        <translation>Mostrar número de usuários em cada canal</translation>
+        <translation>Exibir a quantidade de usuários em cada canal</translation>
     </message>
     <message>
         <source>Show channel user count</source>
-        <translation>Mostrar contagem de usuários no canal</translation>
+        <translation>Exibir a quantidade de usuários no canal</translation>
     </message>
     <message>
         <source>Language</source>
@@ -4699,11 +4699,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Language to use (requires restart)</source>
-        <translation>Idioma a usar (exige reinicio)</translation>
+        <translation>Idioma a ser utilizado (esta opção necessita a reinicialização do programa)</translation>
     </message>
     <message>
         <source>&lt;b&gt;This sets which language Mumble should use.&lt;/b&gt;&lt;br /&gt;You have to restart Mumble to use the new language.</source>
-        <translation>&lt;b&gt;Escolhe qual idioma o Mumble deve usar.&lt;/b&gt;&lt;br /&gt;Você deve reiniciar o Mumble para usar o novo idioma.</translation>
+        <translation>&lt;b&gt;Esta opção permite definir qual idioma o Mumble deve utilizar.&lt;/b&gt;&lt;br /&gt;Você tem que reiniciar o Mumble para utilizar o novo idioma.</translation>
     </message>
     <message>
         <source>Look and Feel</source>
@@ -4727,16 +4727,16 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Custom</source>
-        <translation>Pessoal</translation>
+        <translation>Personalizada</translation>
     </message>
     <message>
         <source>This changes the behavior when moving channels.</source>
-        <translation>Altera o comportamento ao mover canais.</translation>
+        <translation>Esta opção permite alterar o comportamento ao mover os canais.</translation>
     </message>
     <message>
         <source>This sets the behavior of channel drags; it can be used to prevent accidental dragging. &lt;i&gt;Move&lt;/i&gt; moves the channel without prompting. &lt;i&gt;Do Nothing&lt;/i&gt; does nothing and prints an error message. &lt;i&gt;Ask&lt;/i&gt; uses a message box to confirm if you really wanted to move the channel.</source>
         <oldsource>This sets the behavior of channel drags; it can be used to prevent accidental dragging. &lt;i&gt;Move Channel&lt;/i&gt; moves the channel without prompting. &lt;i&gt;Do Nothing&lt;/i&gt; does nothing and prints an error message. &lt;i&gt;Ask&lt;/i&gt; uses a message box to confirm if you really wanted to move the channel.</oldsource>
-        <translation>Configura o comportamento da moção de canais; pode ser usado para evitar moções acidentais. &lt;i&gt;Mover&lt;/i&gt; move o canal sem perguntar. &lt;i&gt;Não fazer nada&lt;/i&gt; não faz nada e mostra uma mensagem de erro. &lt;i&gt;Perguntar&lt;/i&gt; usa uma caixa de mensagem para confirmar se você realmente quer mover o canal.</translation>
+        <translation>Esta opção permite definir o comportamento da ação de mover ou arrastar os canais e pode ser utilizada para evitar as ações acidentais. As opções são: ‘&lt;i&gt;Mover&lt;/i&gt;’ permite mover um canal sem solicitar a confirmação, ‘&lt;i&gt;Não fazer nada&lt;/i&gt;’ não realiza nenhuma ação e exibe uma mensagem de erro ou ‘&lt;i&gt;Perguntar&lt;/i&gt;’ utiliza uma caixa de mensagem para confirmar se você realmente deseja mover o canal.</translation>
     </message>
     <message>
         <source>Expand</source>
@@ -4744,11 +4744,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>When to automatically expand channels</source>
-        <translation>Quando expandir canais automaticamente</translation>
+        <translation>Ação de quando expandir os canais automaticamente</translation>
     </message>
     <message>
         <source>Channel Dragging</source>
-        <translation>Moção de canais</translation>
+        <translation>Mover um canal</translation>
     </message>
     <message>
         <source>Always On Top</source>
@@ -4756,19 +4756,19 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>&lt;b&gt;If set, minimizing the Mumble main window will cause it to be hidden and accessible only from the tray. Otherwise, it will be minimized as a window normally would.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Se marcado, minimizar a janela principal do Mumble fará com que ela seja escondida e acessível apenas através da bandeja. De outro modo, ela será minimizada como uma janela normalmente seria.&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Se esta opção for selecionada, ao minimizar a janela principal do Mumble ficará oculta e poderá ser acessada apenas por meio da bandeja do sistema (ou tabuleiro do sistema). Caso contrário, ela será minimizada na barra de ferramentas como uma janela normalmente seria.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Hide in tray when minimized</source>
-        <translation>Esconder na bandeja quando minimizado</translation>
+        <translation>Ocultar a janela na bandeja do sistema ao minimizá-la</translation>
     </message>
     <message>
         <source>Hide the main Mumble window in the tray when it is minimized.</source>
-        <translation>Esconder a janela principal do Mumble na bandeja quando minimizada.</translation>
+        <translation>Ocultar a janela principal do Mumble na bandeja do sistema quando ela for minimizada.</translation>
     </message>
     <message>
         <source>This setting controls when the application will be always on top.</source>
-        <translation>Esta configuração controla quando o aplicativo ficará sempre visível.</translation>
+        <translation>Esta configuração permite controlar quando o programa ficará sempre visível em primeiro plano.</translation>
     </message>
     <message>
         <source>Never</source>
@@ -4780,63 +4780,63 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>In minimal view</source>
-        <translation>Na visão mínima</translation>
+        <translation>Na exibição mínima</translation>
     </message>
     <message>
         <source>In normal view</source>
-        <translation>Na visão normal</translation>
+        <translation>Na exibição normal</translation>
     </message>
     <message>
         <source>Displays talking status in system tray</source>
-        <translation>Mostrar estado de fala na bandeja de sistema</translation>
+        <translation>Exibir o estado da fala na bandeja do sistema</translation>
     </message>
     <message>
         <source>Show talking status in tray icon</source>
-        <translation>Mostrar estado de fala no ícone da bandeja</translation>
+        <translation>Exibir o estado da fala no ícone da bandeja do sistema</translation>
     </message>
     <message>
         <source>This setting controls in which situations the application will stay always on top. If you select &lt;i&gt;Never&lt;/i&gt; the application will not stay on top. &lt;i&gt;Always&lt;/i&gt; will always keep the application on top. &lt;i&gt;In minimal view&lt;/i&gt; / &lt;i&gt;In normal view&lt;/i&gt; will only keep the application always on top when minimal view is activated / deactivated.</source>
-        <translation>Controla em que situações o aplicativo ficará sempre visível. Se você escolher &lt;i&gt;Nunca&lt;/i&gt; o aplicativo não ficará sempre visível. &lt;i&gt;Sempre&lt;/i&gt; manterá o aplicativo sempre visível. &lt;i&gt;Na visão mínima&lt;/i&gt; / &lt;i&gt;Na visão normal&lt;/i&gt; apenas manterá o aplicativo sempre visível quando a visão mínima estiver ativa /inativa.</translation>
+        <translation>Esta opção permite controlar em quais situações o programa permanecerá sempre visível e em primeiro plano. As opções são: ‘&lt;i&gt;Nunca&lt;/i&gt;’ o programa não ficará sempre visível e em primeiro plano, ‘&lt;i&gt;Sempre&lt;/i&gt;’ o programa ficará sempre visível e em primeiro plano ou ‘&lt;i&gt;Na exibição mínima&lt;/i&gt;’ / ‘&lt;i&gt;Na exibição normal&lt;/i&gt;’ o programa ficará sempre visível e em primeiro plano quando o modo de ‘Exibição mínima’ estiver ativado ou desativado.</translation>
     </message>
     <message>
         <source>Show context menu in menu bar</source>
-        <translation>Mostra o menu de contexto na barra de menus</translation>
+        <translation>Exibir o menu de contexto na barra dos menus</translation>
     </message>
     <message>
         <source>Apply some high contrast optimizations for visually impaired users</source>
-        <translation>Aplica otimizações de alto contraste para usuários com deficiência visual</translation>
+        <translation>Aplicar as otimizações do alto contraste para os usuários com deficiência visual</translation>
     </message>
     <message>
         <source>Optimize for high contrast</source>
-        <translation>Otimiza para alto contraste</translation>
+        <translation>Otimizar para alto contraste</translation>
     </message>
     <message>
         <source>Application</source>
-        <translation>Aplicativo</translation>
+        <translation>Programa</translation>
     </message>
     <message>
         <source>Adds user and channel context menus into the menu bar</source>
-        <translation>Adicionar menus de contexto de usuário e canal na barra de menu</translation>
+        <translation>Adicionar os menus de contexto do usuário e do canal na barra dos menus</translation>
     </message>
     <message>
         <source>Tray Icon</source>
-        <translation>Ícone da bandeja</translation>
+        <translation>Ícone da bandeja do sistema</translation>
     </message>
     <message>
         <source>Channel Tree</source>
-        <translation>Árvore de canais</translation>
+        <translation>Árvore dos canais</translation>
     </message>
     <message>
         <source>Use selected item as the chat bar target</source>
-        <translation>Usar item selecionado como o alvo da barra de conversa</translation>
+        <translation>Utilizar o item que foi selecionado como o destino da barra de bate-papo</translation>
     </message>
     <message>
         <source>Filter automatically hides empty channels</source>
-        <translation>O filtro oculta canais vazios automaticamente</translation>
+        <translation>O filtro oculta automaticamente os canais que estiverem vazios</translation>
     </message>
     <message>
         <source>Show transmit mode dropdown in toolbar</source>
-        <translation>Mostrar modo de transmissão na barra de ferramentas</translation>
+        <translation>Exibir o menu suspenso do modo de transmissão na barra de ferramentas</translation>
     </message>
     <message>
         <source>Theme</source>
@@ -4844,127 +4844,127 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>&lt;b&gt;Configures which theme the Mumble user interface should be styled with&lt;/b&gt;&lt;br /&gt;Mumble will pick up themes from certain directories and display them in this list. The one you select will be used to customize the visual appearance of Mumble. This includes colors, icons and more.</source>
-        <translation>&lt;b&gt;Configura com qual tema a interface de usuário do Mumble deve ser estilizada&lt;/b&gt;&lt;br /&gt;Mumble detectará temas de determinados diretórios e os exibirá nesta lista. O tema que você selecionar selecionado será usado para personalizar a aparência do Mumble. Isso inclui cores, ícones e mais.</translation>
+        <translation>&lt;b&gt;Esta opção permite configurar o tema a ser estilizado na interface gráfica do Mumble&lt;/b&gt;&lt;br /&gt;O Mumble detecta os temas em determinados diretórios e os exibe nesta lista. O tema que você selecionar será utilizado para personalizar a aparência do Mumble, incluindo a cor, os ícones e os outros elementos.</translation>
     </message>
     <message>
         <source>User Dragging</source>
-        <translation>Arrasto de Usuário</translation>
+        <translation>Mover um usuário</translation>
     </message>
     <message>
         <source>This changes the behavior when moving users.</source>
-        <translation>Isso altera o comportamento ao mover usuários.</translation>
+        <translation>Esta opção permite alterar o comportamento ao mover os usuários.</translation>
     </message>
     <message>
         <source>This sets the behavior of user drags; it can be used to prevent accidental dragging. &lt;i&gt;Move&lt;/i&gt; moves the user without prompting. &lt;i&gt;Do Nothing&lt;/i&gt; does nothing and prints an error message. &lt;i&gt;Ask&lt;/i&gt; uses a message box to confirm if you really wanted to move the user.</source>
-        <translation>Isso define o comportamento de arrasto de usuário; ele pode ser usado para evitar arrasto acidental. &lt;i&gt;Mover&lt;/i&gt; move o usuário sem confirmação. &lt;i&gt;Fazer nada&lt;/i&gt; faz nada e produz uma mensagem de erro. &lt;i&gt;Perguntar&lt;/i&gt; usa uma caixa de diálogo para confirmar o desejo de mover o usuário.</translation>
+        <translation>Esta opção permite definir o comportamento da ação de mover ou arrastar os usuário e pode ser utilizada para evitar as ações acidentais. As opções são: ‘&lt;i&gt;Mover&lt;/i&gt;’ permite mover um usuário sem solicitar a confirmação, ‘&lt;i&gt;Não fazer nada&lt;/i&gt;’ não realiza nenhuma ação e exibe uma mensagem de erro ou ‘&lt;i&gt;Perguntar&lt;/i&gt;’ utiliza uma caixa de mensagem para confirmar se você realmente deseja mover um usuário.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Enable Developer menu&lt;/b&gt;&lt;br /&gt;This enables the &quot;Developer&quot;-menu in Mumble. This menu is used for developer-specific features, such as the Developer Console.</source>
-        <translation>&lt;b&gt;Ativar menu de Desenvolvedor&lt;/b&gt;&lt;br /&gt;Isso ativa o menu de &quot;Desenvolvedor&quot; no Mumble. Esse menu é usado para recursos específicos de desenvolvimento, como no Console de Desenvolvedor.</translation>
+        <translation>&lt;b&gt;Ativar o menu de desenvolvedor&lt;/b&gt;&lt;br /&gt;Esta opção permite ativar o menu de desenvolvedor no Mumble, este menu é utilizado para as funcionalidades que são voltadas aos desenvolvedores, como o ‘Console de desenvolvedor’.</translation>
     </message>
     <message>
         <source>Enable Developer menu</source>
-        <translation>Ativar menu de Desenvolvedor</translation>
+        <translation>Ativar o menu de desenvolvedor</translation>
     </message>
     <message>
         <source>When in custom layout mode, checking this disables rearranging.</source>
-        <translation>No modo de disposição pessoal, marcar isso desativa a reordenação.</translation>
+        <translation>No modo de disposição pessoal, ao selecionar esta opção irá desativar a reordenação.</translation>
     </message>
     <message>
         <source>Lock layout</source>
-        <translation>Trancar Disposição</translation>
+        <translation>Travar a disposição</translation>
     </message>
     <message>
         <source>Talking UI</source>
-        <translation>IU de Falantes</translation>
+        <translation>Interface de voz</translation>
     </message>
     <message>
         <source>A user that is silent for the given amount of seconds will be removed from the Talkin UI.</source>
-        <translation>Um usuário que está calado pela quantia informada de segundos será removido da UI de Falantes.</translation>
+        <translation>Um usuário que permanecer em silêncio pelo período de tempo especificado (em segundos) será removido da ‘Interface de voz’.</translation>
     </message>
     <message>
         <source>Remove silent user after</source>
-        <translation>Remover usuário calado após</translation>
+        <translation>Remover o usuário que estiver em silêncio após</translation>
     </message>
     <message>
         <source>If this is checked, the local user (yourself) will always be visible in the TalkingUI (regardless of talking state).</source>
-        <translation>Se a opção está marcada, o usuário local (você mesmo) sempre estará visível na UI de Falantes (independentemente do estado de fala).</translation>
+        <translation>Se esta opção for selecionada, o usuário local (você) sempre ficará visível na opção da ‘Interface de voz’, independentemente de estar falando ou não.</translation>
     </message>
     <message>
         <source>Always keep local user visible</source>
-        <translation>Sempre manter usuário local visíveil</translation>
+        <translation>Sempre manter o usuário local visível</translation>
     </message>
     <message>
         <source>How many characters from the original name to display at the beginning of an abbreviated name.</source>
-        <translation>Quantos caracteres do nome original exibir no começo de um nome abreviado.</translation>
+        <translation>Quantidade de caracteres do nome original que deve ser exibido no início de um nome abreviado.</translation>
     </message>
     <message>
         <source>String to separate a channel name from its parent&apos;s.</source>
-        <translation>String para separar um nome de canal de seus pais.</translation>
+        <translation>Sequência de caracteres para separar o nome de um canal do nome do seu canal pai.</translation>
     </message>
     <message>
         <source>Channel separator</source>
-        <translation>Separador de cana</translation>
+        <translation>Separador de canal</translation>
     </message>
     <message>
         <source>Abbreviated prefix characters</source>
-        <translation>Caracteres prefixo de abreviaturas</translation>
+        <translation>Caracteres do prefixo do nome abreviado</translation>
     </message>
     <message>
         <source>The names of how many parent channels should be included in the channel&apos;s name when displaying it in the TalkingUI?</source>
-        <translation>Os nomes de quantos canais pais devem ser incluídos no nome do canal ao exibi-lo na UI dos falantes?</translation>
+        <translation>Quantos nomes dos canais pai devem ser incluídos no nome do canal ao exibi-lo na ‘Interface de voz’?</translation>
     </message>
     <message>
         <source>How many characters from the original name to display at the end of an abbreviated name.</source>
-        <translation>Quantos caracteres do nome original exibir no final de um nome abreviado.</translation>
+        <translation>Quantidade de caracteres do nome original que deve ser exibido no final de um nome abreviado.</translation>
     </message>
     <message>
         <source>Abbreviated postfix characters</source>
-        <translation>Caracteres de sufixo de abreviaturas</translation>
+        <translation>Caracteres do sufixo do nome abreviado</translation>
     </message>
     <message>
         <source>Whether to also allow abbreviating the current channel of a user (instead of only its parent channels).</source>
-        <translation>Se também deve-se permitir abreviar o canal atual de um usuário (ao invés de apenas seus canais pais).</translation>
+        <translation>Se também deve ser permitido abreviar o nome do canal atual de um usuário ao invés de apenas os nomes dos seus canais pais.</translation>
     </message>
     <message>
         <source>Abbreviate current channel name</source>
-        <translation>Abreviar nome de canal atual</translation>
+        <translation>Abreviar o nome do canal atual</translation>
     </message>
     <message>
         <source>Channel hierarchy depth</source>
-        <translation>Profundidade de hierarquia de canais</translation>
+        <translation>Profundidade da hierarquia dos canais</translation>
     </message>
     <message>
         <source>Abbreviation replacement</source>
-        <translation>Substituição de abreviaturas</translation>
+        <translation>Texto de substituição a ser abreviado</translation>
     </message>
     <message>
         <source>Whether the channel (hierarchy) name should be abbreviated, if it exceeds the specified maximum length.</source>
-        <translation>Se o nome de canal (hierarquia) deve ser abreviado, se ele exceder o comprimento especificado.</translation>
+        <translation>Se o nome do canal (hierarquia) deve ser abreviado caso exceda o comprimento máximo que foi especificado.</translation>
     </message>
     <message>
         <source>Abbreviate channel names</source>
-        <translation>Abreviar nomes de canal</translation>
+        <translation>Abreviar os nomes dos canais</translation>
     </message>
     <message>
         <source>The preferred maximum length of a channel (hierarchy) name in the Talking UI. Note that this is not a hard limit though.</source>
-        <translation>O comprimento máximo de um nome de canal (hierarquia) na UI de Falantes. Note que esse não é um limite absoluto.</translation>
+        <translation>Comprimento máximo preferencial para o nome de um canal (hierarquia) na ‘Interface de voz’. Vale ressaltar, contudo, que este não é um limite absoluto.</translation>
     </message>
     <message>
         <source>Max. channel name length</source>
-        <translation>Comprimento máx. de nome de canal</translation>
+        <translation>Comprimento máximo do nome do canal</translation>
     </message>
     <message>
         <source>Relative font size to use in the Talking UI in percent.</source>
-        <translation>Tamanho relativo de fonte em porcento a usar na UI de Falantes.</translation>
+        <translation>Tamanho relativo da fonte em porcentagem a ser utilizada na ‘Interface de voz’.</translation>
     </message>
     <message>
         <source>Rel. font size (%)</source>
-        <translation>Tamanho de fonte rel. (%)</translation>
+        <translation>Tamanho relativo da fonte (%)</translation>
     </message>
     <message>
         <source>String that gets used instead of the cut-out part of an abbreviated name.</source>
-        <translation>String que é usada ao invés da parte removida de um nome abreviado.</translation>
+        <translation>Sequência de caracteres utilizada no lugar da parte omitida de um nome abreviado.</translation>
     </message>
     <message>
         <source>Prefix character count</source>
@@ -4976,31 +4976,31 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Show the local volume adjustment for each user (if any).</source>
-        <translation>Exigir o ajuste de volume local para cada usuário (se algum).</translation>
+        <translation>Exigir o ajuste do volume local para cada usuário (se houver).</translation>
     </message>
     <message>
         <source>Show volume adjustments</source>
-        <translation>Exigir ajustes de volume</translation>
+        <translation>Exibir o ajuste do volume</translation>
     </message>
     <message>
         <source>Whether to show all of the local user&apos;s listeners (ears) in the TalkingUI (and thereby also the channels they are in). </source>
-        <translation>Se mostrar todos os ouvintes (orelhas) do usuário local na UI de Falantes (e portanto também os canais em que eles estão). </translation>
+        <translation>Se deve exibir todos os ouvintes (ouvidos) do usuário local na ‘Interface de voz’, e consequentemente, também os canais em que eles estão conectados. </translation>
     </message>
     <message>
         <source>Show local user&apos;s listeners (ears)</source>
-        <translation>Exibir ouvintes do usuário local (orelhas)</translation>
+        <translation>Exibir os ouvintes (ouvidos) do usuário local</translation>
     </message>
     <message>
         <source>Hide the username for each user if they have a nickname.</source>
-        <translation>Oculta o nome de usuário de cada usuário se eles tiverem um apelido.</translation>
+        <translation>Ocultar o nome do(a) usuário(a) de cada pessoa se eles possuem um apelido.</translation>
     </message>
     <message>
         <source>Show nicknames only</source>
-        <translation>Mostrar somente apelidos</translation>
+        <translation>Exibir somente os apelidos</translation>
     </message>
     <message>
         <source>Channel Hierarchy String</source>
-        <translation>Sequência de Hierarquia dos Canais</translation>
+        <translation>Sequência da hierarquia dos canais</translation>
     </message>
     <message>
         <source>Search</source>
@@ -5008,123 +5008,123 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>The action to perform when a user is activated (via double-click or enter) in the search dialog.</source>
-        <translation>A ação a ser executada quando um usuário é ativado (por duplo clique ou Enter) na caixa de pesquisa.</translation>
+        <translation>A ação a ser executada quando um usuário é ativado por meio do clique duplo ou da ação da tecla ‘Enter’ na caixa de diálogo da pesquisa.</translation>
     </message>
     <message>
         <source>Action (User):</source>
-        <translation>Ação (Usuário):</translation>
+        <translation>Ação do usuário:</translation>
     </message>
     <message>
         <source>The action to perform when a channel is activated (via double-click or enter) in the search dialog.</source>
-        <translation type="unfinished"></translation>
+        <translation>A ação a ser executada quando um canal é ativado por meio do clique duplo ou da ação da tecla ‘Enter’ na caixa de diálogo da pesquisa.</translation>
     </message>
     <message>
         <source>Action (Channel):</source>
-        <translation>Ação (Canal):</translation>
+        <translation>Ação do canal:</translation>
     </message>
     <message>
         <source>Quit Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Comportamento no caso de uma desistência</translation>
     </message>
     <message>
         <source>This setting controls the behavior of clicking on the X in the top right corner.</source>
-        <translation type="unfinished"></translation>
+        <translation>Esta opção permite controlar o comportamento ao clicar no ‘X’ localizado no canto superior direito.</translation>
     </message>
     <message>
         <source>This setting controls the behavior when closing Mumble. You can choose between being asked for confirmation, minimize instead if closing or just closing without any additional prompt. Optionally, the first two options can only apply when you are currently connected to a server (in that case, Mumble will quit without asking, when not connected to any server).</source>
-        <translation type="unfinished"></translation>
+        <translation>Esta opção permite controlar o comportamento ao fechar o Mumble. Você pode optar por solicitar uma confirmação, minimizar o programa em vez de fechá-lo, ou simplesmente fechá-lo sem qualquer uma mensagem de aviso. Opcionalmente, as duas primeiras opções podem ser aplicadas apenas quando você estiver conectado a um servidor, neste caso, o Mumble será fechado sem solicitar a confirmação caso você não esteja conectado a nenhum servidor.</translation>
     </message>
     <message>
         <source>Always Ask</source>
-        <translation type="unfinished"></translation>
+        <translation>Sempre perguntar</translation>
     </message>
     <message>
         <source>Ask when connected</source>
-        <translation type="unfinished"></translation>
+        <translation>Perguntar quando conectar</translation>
     </message>
     <message>
         <source>Always Minimize</source>
-        <translation type="unfinished"></translation>
+        <translation>Perguntar sempre ao minimizar</translation>
     </message>
     <message>
         <source>Minimize when connected</source>
-        <translation type="unfinished"></translation>
+        <translation>Minimizar quando conectar</translation>
     </message>
     <message>
         <source>Always Quit</source>
-        <translation type="unfinished"></translation>
+        <translation>Sempre sair</translation>
     </message>
     <message>
         <source> seconds</source>
-        <translation type="unfinished"></translation>
+        <translation> segundos</translation>
     </message>
     <message>
         <source>If this is checked, users will always be visible in the TalkingUI (regardless of talking state).</source>
-        <translation type="unfinished"></translation>
+        <translation>Se esta opção for selecionada, os usuários estarão sempre visíveis na ‘Interface de voz’, independentemente do estado da conversa.</translation>
     </message>
     <message>
         <source>Always keep users visible</source>
-        <translation type="unfinished"></translation>
+        <translation>Manter os usuários sempre visíveis</translation>
     </message>
     <message>
         <source>Channel expand mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modo de expansão do canais</translation>
     </message>
     <message>
         <source>User dragging mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modo de mover um usuário</translation>
     </message>
     <message>
         <source>Channel dragging mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modo de mover um canal</translation>
     </message>
     <message>
         <source>Always on top mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modo da janela sempre visível</translation>
     </message>
     <message>
         <source>Quit behavior mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Sair do modo de comportamento</translation>
     </message>
     <message>
         <source>Channel separator string</source>
-        <translation type="unfinished"></translation>
+        <translation>Texto separador de canais</translation>
     </message>
     <message>
         <source>Maximum channel name length</source>
-        <translation type="unfinished"></translation>
+        <translation>Comprimento máximo do nome do canal</translation>
     </message>
     <message>
         <source>Abbreviation replacement characters</source>
-        <translation type="unfinished"></translation>
+        <translation>Caracteres de substituição das abreviaturas</translation>
     </message>
     <message>
         <source>Relative font size (in percent)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tamanho da fonte relativa em porcentagem</translation>
     </message>
     <message>
         <source>Silent user display time (in seconds)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tempo de exibição em segundos para o usuário</translation>
     </message>
     <message>
         <source>Mumble theme</source>
-        <translation type="unfinished"></translation>
+        <translation>Tema do Mumble</translation>
     </message>
     <message>
         <source>User search action mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modo da ação na busca do usuário</translation>
     </message>
     <message>
         <source>Channel search action mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modo da ação na busca dos canais</translation>
     </message>
     <message>
         <source>Clears the TalkingUI background setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Limpar a configuração do plano de fundo da ‘Interface de voz’.</translation>
     </message>
     <message>
         <source>Clear Background Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Limpar a cor do plano de fundo</translation>
     </message>
     <message>
         <source>Clear</source>
@@ -5132,87 +5132,87 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Color that gets used for the background of the talkingUI.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cor utilizada para o plano de fundo da ‘Interface de voz’.</translation>
     </message>
     <message>
         <source>Choose</source>
-        <translation type="unfinished"></translation>
+        <translation>Escolher</translation>
     </message>
     <message>
         <source>Background color that, if set, overrides the theme background color.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cor do plano de fundo que, se for definida, irá substituir a cor do tema do plano de fundo.</translation>
     </message>
     <message>
         <source>Background Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Cor do plano de fundo</translation>
     </message>
     <message>
         <source>Choose a Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Escolher a cor</translation>
     </message>
     <message>
         <source>Dark theme to use to style the user interface</source>
-        <translation type="unfinished"></translation>
+        <translation>Tema escuro para estilizar a interface do usuário</translation>
     </message>
     <message>
         <source>&lt;b&gt;Configures which theme the Mumble user interface should be styled with when it’s in the Dark theme&lt;/b&gt;&lt;br /&gt;Mumble will pick up themes from certain directories and display them in this list. The one you select will be used to customize the visual appearance of Mumble. This includes colors, icons and more.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Definir o tema a ser aplicado à interface do usuário do Mumble quando o modo escuro (dark theme) estiver ativado&lt;/b&gt;&lt;br /&gt;O Mumble detecta temas presentes em determinados diretórios e os exibe nesta lista. O tema selecionado será utilizado para personalizar a aparência visual do Mumble, incluindo cores, ícones e outros elementos.</translation>
     </message>
     <message>
         <source>Light theme to use to style the user interface</source>
-        <translation type="unfinished"></translation>
+        <translation>Tema claro para estilizar a interface do usuário</translation>
     </message>
     <message>
         <source>Dark Theme</source>
-        <translation type="unfinished"></translation>
+        <translation>Tema escuro</translation>
     </message>
     <message>
         <source>Sets the theme automatically based on the system theme.</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir o tema automaticamente com base no tema do sistema operacional.</translation>
     </message>
     <message>
         <source>Automatic theme based on system theme</source>
-        <translation type="unfinished"></translation>
+        <translation>Tema automático baseado no tema do sistema operacional</translation>
     </message>
     <message>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>Automático</translation>
     </message>
     <message>
         <source>Sets the theme to the configured dark theme setting</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir o tema conforme a configuração do tema escuro que foi escolhido</translation>
     </message>
     <message>
         <source>Dark</source>
-        <translation type="unfinished"></translation>
+        <translation>Escuro</translation>
     </message>
     <message>
         <source>Sets the theme to the configured light theme setting</source>
-        <translation type="unfinished"></translation>
+        <translation>Definir o tema conforme a configuração do tema claro que foi escolhido</translation>
     </message>
     <message>
         <source>Light Theme</source>
-        <translation type="unfinished"></translation>
+        <translation>Tema claro</translation>
     </message>
     <message>
         <source>Light</source>
-        <translation type="unfinished"></translation>
+        <translation>Claro</translation>
     </message>
     <message>
         <source>Open the themes directory in the systems file manager</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir o diretório dos temas no gerenciador de arquivos do sistema operacional</translation>
     </message>
     <message>
         <source>Open Themes Directory</source>
-        <translation type="unfinished"></translation>
+        <translation>Abrir o diretório dos temas</translation>
     </message>
     <message>
         <source>This controls whether Mumble will try to restore the window geometry and state from previous sessions on startup.</source>
-        <translation type="unfinished"></translation>
+        <translation>Esta opção permite controlar se o Mumble tentará restaurar a geometria e o estado da janela, a partir da sessão anterior, ao ser iniciado.</translation>
     </message>
     <message>
         <source>Restore window geometry on startup</source>
-        <translation type="unfinished"></translation>
+        <translation>Restaurar a geometria da janela ao iniciar o programa</translation>
     </message>
 </context>
 <context>
@@ -5224,32 +5224,32 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     <message>
         <source>Push-to-Talk</source>
         <comment>Global Shortcut</comment>
-        <translation>Pressionar-uma-tecla-para-falar</translation>
+        <translation>Pressionar a tecla para falar</translation>
     </message>
     <message>
         <source>Push and hold this button to send voice.</source>
         <comment>Global Shortcut</comment>
-        <translation>Aperte e segura este botão para enviar voz.</translation>
+        <translation>Pressione e mantenha esta tecla pressionada para enviar a sua voz.</translation>
     </message>
     <message>
         <source>This configures the push-to-talk button, and as long as you hold this button down, you will transmit voice.</source>
         <comment>Global Shortcut</comment>
-        <translation>Configura o botão pressionar-para-falar, e enquanto você mantiver este botão pressionado, você transmitira voz.</translation>
+        <translation>Esta opção permite configurar a tecla que servirá para ‘Pressionar a tecla para falar’, enquanto você mantiver esta tecla pressionada, você transmitirá a sua voz.</translation>
     </message>
     <message>
         <source>Reset Audio Processor</source>
         <comment>Global Shortcut</comment>
-        <translation>Resetar processador de áudio</translation>
+        <translation>Redefinir o processador de áudio</translation>
     </message>
     <message>
         <source>Unlink Plugin</source>
         <comment>Global Shortcut</comment>
-        <translation>Desvincular complemento</translation>
+        <translation>Desvincular o complemento</translation>
     </message>
     <message>
         <source>Push-to-Mute</source>
         <comment>Global Shortcut</comment>
-        <translation>Pressionar-para-Emudecer</translation>
+        <translation>Pressionar a tecla para silenciar</translation>
     </message>
     <message>
         <source>Join Channel</source>
@@ -5259,27 +5259,27 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     <message>
         <source>Toggle Overlay</source>
         <comment>Global Shortcut</comment>
-        <translation>Alternar sobreimpressão</translation>
+        <translation>Alternar a sobreposição</translation>
     </message>
     <message>
         <source>Toggle state of in-game overlay.</source>
         <comment>Global Shortcut</comment>
-        <translation>Alternar estado da sobreimpressão em jogo.</translation>
+        <translation>Alternar o estado da sobreposição no jogo.</translation>
     </message>
     <message>
         <source>Toggle Minimal</source>
         <comment>Global Shortcut</comment>
-        <translation>Alternar mínimo</translation>
+        <translation>Alternar para a exibição mínima</translation>
     </message>
     <message>
         <source>Volume Up (+10%)</source>
         <comment>Global Shortcut</comment>
-        <translation>Aumentar volume (+10%)</translation>
+        <translation>Aumentar o volume (+10%)</translation>
     </message>
     <message>
         <source>Volume Down (-10%)</source>
         <comment>Global Shortcut</comment>
-        <translation>Baixar volume (-10%)</translation>
+        <translation>Diminuir o volume (-10%)</translation>
     </message>
     <message>
         <source>Mumble</source>
@@ -5304,42 +5304,42 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     <message>
         <source>Mute Self</source>
         <comment>Global Shortcut</comment>
-        <translation>Ficar Mudo</translation>
+        <translation>Silenciar a si mesmo</translation>
     </message>
     <message>
         <source>Set self-mute status.</source>
         <comment>Global Shortcut</comment>
-        <translation>Configura seu estado de emudecimento.</translation>
+        <translation>Configurar o estado de silenciar a si mesmo.</translation>
     </message>
     <message>
         <source>This will set or toggle your muted status. If you turn this off, you will also disable self-deafen.</source>
         <comment>Global Shortcut</comment>
-        <translation>Configura ou altera o seu estado de emudecido. Se você desativar isto, você também desativará o ensurdecimento.</translation>
+        <translation>Esta opção permite configurar ou alterar o seu estado de silenciado ou mudo. Se você desativar esta opção, também irá desativar o seu áudio.</translation>
     </message>
     <message>
         <source>Deafen Self</source>
         <comment>Global Shortcut</comment>
-        <translation>Ficar Surdo</translation>
+        <translation>Desativar o áudio</translation>
     </message>
     <message>
         <source>Set self-deafen status.</source>
         <comment>Global Shortcut</comment>
-        <translation>Configura estado de ensurdecimento.</translation>
+        <translation>Definir o estado do seu auto-silenciamento.</translation>
     </message>
     <message>
         <source>This will set or toggle your deafened status. If you turn this on, you will also enable self-mute.</source>
         <comment>Global Shortcut</comment>
-        <translation>Configura ou altera o seu estado surdo. Se você ativar isso, você também ativar o emudecimento.</translation>
+        <translation>Esta opção permite configurar ou alterar o seu estado do áudio desativado ou auto-silenciamento. Se você ativar esta opção, também irá alterar o seu estado de silenciar a si mesmo.</translation>
     </message>
     <message>
         <source>Whisper/Shout</source>
         <oldsource>Whisper</oldsource>
-        <translation>Sussurrar/Gritar</translation>
+        <translation>Conversar em particular/Falar</translation>
     </message>
     <message>
         <source>&lt;center&gt;Not connected&lt;/center&gt;</source>
         <oldsource>Not connected</oldsource>
-        <translation>&lt;center&gt;Não conectado&lt;/center&gt;</translation>
+        <translation>&lt;center&gt;Não está conectado&lt;/center&gt;</translation>
     </message>
     <message>
         <source>Clear</source>
@@ -5347,19 +5347,19 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Opening URL %1</source>
-        <translation>Abrindo URL %1</translation>
+        <translation>Abrindo o URL %1</translation>
     </message>
     <message>
         <source>File does not exist</source>
-        <translation>Arquivo não existe</translation>
+        <translation>O arquivo não existe</translation>
     </message>
     <message>
         <source>Settings merged from file.</source>
-        <translation>Configurações combinadas de arquivo.</translation>
+        <translation>As configurações foram mescladas a partir do arquivo.</translation>
     </message>
     <message>
         <source>URL scheme is not &apos;mumble&apos;</source>
-        <translation>Forma de URL não é &apos;mumble&apos;</translation>
+        <translation>O esquema do URL não é do ‘mumble’</translation>
     </message>
     <message>
         <source>Connecting to %1</source>
@@ -5367,7 +5367,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Enter username</source>
-        <translation>Especifique o nome de usuário</translation>
+        <translation>Insira o nome do(a) usuário(a)</translation>
     </message>
     <message>
         <source>Connecting to server %1.</source>
@@ -5375,7 +5375,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Reconnecting.</source>
-        <translation>Reconectando.</translation>
+        <translation>Tentando se reconectar ao servidor.</translation>
     </message>
     <message>
         <source>Transmit Mode set to Continuous</source>
@@ -5387,57 +5387,57 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>&lt;p&gt;You are about to register yourself on this server. This action cannot be undone, and your username cannot be changed once this is done. You will forever be known as &apos;%1&apos; on this server.&lt;/p&gt;&lt;p&gt;Are you sure you want to register yourself?&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Você está prestes a se registrar nesse servidor. Esta ação não pode ser desfeita, e, seu nome de usuário não pode ser alterado após isso ser feito. Para sempre você será conhecido como &apos;%1&apos; nesse servidor.&lt;/p&gt;&lt;p&gt;Você tem certeza de que quer se registrar?&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Você está prestes a se cadastrar neste servidor. Esta ação não poderá ser desfeita e, uma vez concluída, o seu nome de usuário não poderá ser modificado. Você será conhecido(a) para sempre como ‘%1’ neste servidor.&lt;/p&gt;&lt;p&gt;Você tem certeza de que quer se registrar com este nome?&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Register user %1</source>
-        <translation>Registrar usuário %1</translation>
+        <translation>Registrar o(a) usuário(a) %1</translation>
     </message>
     <message>
         <source>&lt;p&gt;You are about to register %1 on the server. This action cannot be undone, the username cannot be changed, and as a registered user, %1 will have access to the server even if you change the server password.&lt;/p&gt;&lt;p&gt;From this point on, %1 will be authenticated with the certificate currently in use.&lt;/p&gt;&lt;p&gt;Are you sure you want to register %1?&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Você está para registrar %1 no servidor. Essa ação não pode ser desfeita, o nome de usuário não pode ser alterado e como um usuário registrado, %1 terá acesso ao servidor mesmo se você trocar a senha do servidor.&lt;/p&gt;&lt;p&gt;Deste ponto em diante, %1 será autenticado com o certificado em uso atualmente.&lt;/p&gt;&lt;p&gt;Você tem certeza de que quer registrar %1?&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Você está prestes a se registrar com o nome ‘%1’ no servidor. Esta ação não poderá ser desfeita, o nome do(a) usuário(a) não poderá ser modificado e, com um usuário registrado, o(a) ‘%1’ terá acesso ao servidor mesmo que você modifique a senha do servidor.&lt;/p&gt;&lt;p&gt;A partir deste momento, o(a) ‘%1’ será autenticado por meio do certificado que está sendo utilizado atualmente.&lt;/p&gt;&lt;p&gt;Você tem certeza de que quer se registrar com o nome ‘%1’?&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Kicking user %1</source>
-        <translation>Expulsando usuário %1</translation>
+        <translation>Expulsando o(a) usuário(a) %1</translation>
     </message>
     <message>
         <source>View comment on user %1</source>
-        <translation>Ver comentário no usuário %1</translation>
+        <translation>Exibir o comentário do(a) usuário(a) %1</translation>
     </message>
     <message>
         <source>Message to channel %1</source>
-        <translation>Mensagem para canal %1</translation>
+        <translation>Mensagem para o canal %1</translation>
     </message>
     <message>
         <source>Connected.</source>
-        <translation>Conectado.</translation>
+        <translation>Foi conectado ao servidor.</translation>
     </message>
     <message>
         <source>&lt;li&gt;Expected certificate digest (SHA-1):	%1&lt;/li&gt;</source>
-        <translation>&lt;li&gt;Resumo de certificado (SHA-1) esperado:	%1&lt;/li&gt;</translation>
+        <translation>&lt;li&gt;Resumo do certificado esperado (SHA-1):	%1&lt;/li&gt;</translation>
     </message>
     <message>
         <source>Server presented a certificate which failed verification.</source>
-        <translation>Servidor apresentou um certificado que falhou na verificação.</translation>
+        <translation>O servidor apresentou um certificado que não foi aprovado na verificação.</translation>
     </message>
     <message>
         <source>&lt;p&gt;%1&lt;/p&gt;&lt;ul&gt;%2&lt;/ul&gt;&lt;p&gt;The specific errors with this certificate are:&lt;/p&gt;&lt;ol&gt;%3&lt;/ol&gt;&lt;p&gt;Do you wish to accept this certificate anyway?&lt;br /&gt;(It will also be stored so you won&apos;t be asked this again.)&lt;/p&gt;</source>
-        <translation>&lt;p&gt;%1&lt;/p&gt;&lt;ul&gt;%2&lt;/ul&gt;&lt;p&gt;Os erros específicos com esse certificado são:&lt;/p&gt;&lt;ol&gt;%3&lt;/ol&gt;&lt;p&gt;Você quer aceitar o certificado mesmo assim?&lt;br /&gt;(Ele também sera armazenado então você não será perguntado novamente.)&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;%1&lt;/p&gt;&lt;ul&gt;%2&lt;/ul&gt;&lt;p&gt;Os erros específicos com este certificado são:&lt;/p&gt;&lt;ol&gt;%3&lt;/ol&gt;&lt;p&gt;Você quer aceitar este certificado mesmo assim?&lt;br /&gt;(Este certificado será armazenado para que você não seja questionado novamente sobre esta situação.)&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Server connection failed.</source>
-        <translation>Conexão com o servidor falhou.</translation>
+        <translation>Ocorreu uma falha na conexão com o servidor.</translation>
     </message>
     <message>
         <source>&lt;center&gt;Type message to channel &apos;%1&apos; here&lt;/center&gt;</source>
         <oldsource>Type message to channel &apos;%1&apos; here</oldsource>
-        <translation>&lt;center&gt;Digite a mensagem para o canal &apos;%1&apos; aqui&lt;/center&gt;</translation>
+        <translation>&lt;center&gt;Digite aqui a mensagem para o canal ‘%1’&lt;/center&gt;</translation>
     </message>
     <message>
         <source>&lt;center&gt;Type message to user &apos;%1&apos; here&lt;/center&gt;</source>
         <oldsource>Type message to user &apos;%1&apos; here</oldsource>
-        <translation>&lt;center&gt;Digite a mensagem para o usuário &apos;%1&apos; aqui&lt;/center&gt;</translation>
+        <translation>&lt;center&gt;Digite aqui a mensagem para o usuário ‘%1’&lt;/center&gt;</translation>
     </message>
     <message>
         <source>Choose image file</source>
@@ -5445,15 +5445,15 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Failed to load image</source>
-        <translation>Falha ao carregar imagem</translation>
+        <translation>Ocorreu uma falha ao tentar carregar a imagem</translation>
     </message>
     <message>
         <source>Could not open file for reading.</source>
-        <translation>Não pude abrir o arquivo para leitura.</translation>
+        <translation>Não foi possível abrir o arquivo para realizar a leitura.</translation>
     </message>
     <message>
         <source>Image format not recognized.</source>
-        <translation>Formato de imagem não reconhecido.</translation>
+        <translation>O formato da imagem não foi reconhecido.</translation>
     </message>
     <message>
         <source>&amp;User</source>
@@ -5466,22 +5466,22 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     <message>
         <source>Use in conjunction with Whisper to.</source>
         <comment>Global Shortcut</comment>
-        <translation>Use em conjunto com o Sussurrar para.</translation>
+        <translation>Utilize em conjunto com a conversa particular para</translation>
     </message>
     <message>
         <source>This will switch the states of the in-game overlay.</source>
         <comment>Global Shortcut</comment>
-        <translation>Alterna os estados da sobreimpressão em jogo.</translation>
+        <translation>Esta opção permite alternar os estados da sobreposição no jogo.</translation>
     </message>
     <message>
         <source>Link Channel</source>
         <comment>Global Shortcut</comment>
-        <translation>Ligar Canal</translation>
+        <translation>Vínculo do canal</translation>
     </message>
     <message>
         <source>Cycle Transmit Mode</source>
         <comment>Global Shortcut</comment>
-        <translation>Mudar Modo de Transmissão</translation>
+        <translation>Modo de transmissão cíclica</translation>
     </message>
     <message>
         <source>Set Transmit Mode to Push-To-Talk</source>
@@ -5501,17 +5501,17 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     <message>
         <source>Send Text Message</source>
         <comment>Global Shortcut</comment>
-        <translation>Enviar Mensagem de Texto</translation>
+        <translation>Enviar a mensagem de texto</translation>
     </message>
     <message>
         <source>Send Clipboard Text Message</source>
         <comment>Global Shortcut</comment>
-        <translation>Enviar Mensagem da Área de Transferência</translation>
+        <translation>Enviar a mensagem de texto da área de transferência</translation>
     </message>
     <message>
         <source>This will send your Clipboard content to the channel you are currently in.</source>
         <comment>Global Shortcut</comment>
-        <translation>Isso enviará o conteúdo da área de transferência para o canal em que você está atualmente.</translation>
+        <translation>Esta opção permite enviar o conteúdo da sua área de transferência para o canal em que você está neste exato momento.</translation>
     </message>
     <message>
         <source>Continuous</source>
@@ -5531,19 +5531,19 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Save Image As...</source>
-        <translation>Salvar Imagem Como...</translation>
+        <translation>Salvar a imagem como...</translation>
     </message>
     <message>
         <source>Save Image File</source>
-        <translation>Salvar Arquivo de Imagem</translation>
+        <translation>Salvar o arquivo da imagem</translation>
     </message>
     <message>
         <source>Could not save image: %1</source>
-        <translation>Impossível salvar imagem: %1</translation>
+        <translation>Não foi possível salvar a imagem %1</translation>
     </message>
     <message>
         <source>Change your comment</source>
-        <translation>Alterar seu comentário</translation>
+        <translation>Alterar o seu comentário</translation>
     </message>
     <message>
         <source>Transmit Mode set to Voice Activity</source>
@@ -5555,11 +5555,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>&amp;View Certificate</source>
-        <translation>&amp;Ver certificado</translation>
+        <translation>&amp;Exibir o certificado</translation>
     </message>
     <message>
         <source>Enter reason</source>
-        <translation>Especifique o motivo</translation>
+        <translation>Especificar o motivo</translation>
     </message>
     <message>
         <source>Sending message to %1</source>
@@ -5600,19 +5600,19 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Unmuted and undeafened.</source>
-        <translation>Desemudecido e desensurdecido.</translation>
+        <translation>Com o som ativado e sem estar com o áudio desativado.</translation>
     </message>
     <message>
         <source>Unmuted.</source>
-        <translation>Desemudecido.</translation>
+        <translation>Com o som ativado.</translation>
     </message>
     <message>
         <source>Muted.</source>
-        <translation>Mudo.</translation>
+        <translation>Silenciado.</translation>
     </message>
     <message>
         <source>Muted and deafened.</source>
-        <translation>Mudo e surdo.</translation>
+        <translation>Silenciado e com o áudio desativado.</translation>
     </message>
     <message>
         <source>Deafened.</source>
@@ -5656,7 +5656,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Username in use</source>
-        <translation>Nome de usuário em uso</translation>
+        <translation>O nome do(a) usuário(a) está em uso</translation>
     </message>
     <message>
         <source>Wrong certificate or password</source>
@@ -5728,7 +5728,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>&amp;Mute</source>
-        <translation>E&amp;mudecer</translation>
+        <translation>&amp;Silenciar</translation>
     </message>
     <message>
         <source>&amp;Deafen</source>
@@ -5736,7 +5736,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>&amp;Local Mute</source>
-        <translation>Emudecer &amp;localmente</translation>
+        <translation>Silenciar &amp;Localmente</translation>
     </message>
     <message>
         <source>Send a Text Message</source>
@@ -5796,11 +5796,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Mute user</source>
-        <translation>Emudecer usuário</translation>
+        <translation>Silenciar o usuário</translation>
     </message>
     <message>
         <source>Mute or unmute user on server. Unmuting a deafened user will also undeafen them.</source>
-        <translation>Emudecer ou desemudecer usuário no servidor. Desemudecer um usuário surdo também vai desensurdecê-lo.</translation>
+        <translation>Silenciar ou remover o silenciamento de um usuário no servidor. Ao remover o silenciamento de um usuário que está com o áudio desativado também irá reativar o áudio desta pessoa.</translation>
     </message>
     <message>
         <source>Kick and ban user (with reason)</source>
@@ -5816,15 +5816,15 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Deafen or undeafen user on server. Deafening a user will also mute them.</source>
-        <translation>Ensurdecer ou desensurdecer usuário no servidor. Ensurdecer um usuário também irá emudecê-lo.</translation>
+        <translation>Ativar ou desativar o áudio de um usuário no servidor. Ao utilizar esta opção em um usuário, esta pessoa também será silenciada.</translation>
     </message>
     <message>
         <source>Mute user locally</source>
-        <translation>Emudecer usuário localmente</translation>
+        <translation>Silenciar o usuário localmente</translation>
     </message>
     <message>
         <source>Mute or unmute user locally. Use this on other users in the same room.</source>
-        <translation>Emudecer ou desemudecer usuário localmente. Use esta opção em outros usuários na mesma sala.</translation>
+        <translation>Silenciar ou retirar o silenciamento de um usuário localmente. Utilize esta opção nos outros usuários que estejam na mesma sala.</translation>
     </message>
     <message>
         <source>This links your current channel to the selected channel. If users in a channel have permission to speak in the other channel, users can now hear each other. This is a permanent link, and will last until manually unlinked or the server is restarted. Please see the shortcuts for push-to-link.</source>
@@ -5866,31 +5866,31 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Mute yourself</source>
-        <translation>Emudecer-se</translation>
+        <translation>Silenciar a você mesmo</translation>
     </message>
     <message>
         <source>Mute or unmute yourself. When muted, you will not send any data to the server. Unmuting while deafened will also undeafen.</source>
-        <translation>Emudecer ou desemudecer-se. Quando mudo, você não enviará nenhum dado ao servidor. Desemudecer enquanto surdo também irá lhe desensurdecer.</translation>
+        <translation>Ativar ou desativar o seu microfone. Quando o microfone estiver desativado, você não enviará nenhum dado ao servidor. Ao ativar o microfone enquanto estiver com o áudio desativado também irá reativar o áudio.</translation>
     </message>
     <message>
         <source>Deafen yourself</source>
-        <translation>Ensurdecer-se</translation>
+        <translation>Desativar o seu áudio</translation>
     </message>
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
-        <translation>Ensurdecer ou desensurdecer-se. Quando ensurdecido, você não irá ouvir nada. Ensurdecer-se também o irá emudecer.</translation>
+        <translation>Ativar ou desativar o áudio para si mesmo. Ao ativar esta opção, você não irá ouvir nada e também irá silenciar o seu microfone.</translation>
     </message>
     <message>
         <source>&amp;Text-To-Speech</source>
-        <translation>&amp;Texto-para-Fala</translation>
+        <translation>&amp;Texto para fala</translation>
     </message>
     <message>
         <source>Toggle Text-To-Speech</source>
-        <translation>Alternar Texto-para-Fala</translation>
+        <translation>Alternar para o ‘Texto para fala’</translation>
     </message>
     <message>
         <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>Ativar ou desativar o motor de texto-para-fala. Apenas mensagens ativadas para TPF no diálogo de configuração serão realmente faladas.</translation>
+        <translation>Ativar ou desativar a funcionalidade da conversão do ‘Texto para fala’. Apenas as mensagens que estiverem ativadas da conversão do ‘Texto para fala’ na janela das ‘Configurações’ serão realmente lidas em voz alta.</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -5898,7 +5898,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Pops up a small dialog with information about your current audio input.</source>
-        <translation>Pop-up um pequeno diálogo com informação sobre a sua entrada de áudio atual.</translation>
+        <translation>A caixa de diálogo exibe uma pequena janela com as informações sobre a sua entrada de áudio atual.</translation>
     </message>
     <message>
         <source>Forcibly unlink plugin</source>
@@ -5934,7 +5934,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Click this to enter &quot;What&apos;s This?&quot; mode. Your cursor will turn into a question mark. Click on any button, menu choice or area to show a description of what it is.</source>
-        <translation>Clique aqui para entrar no modo &quot;O que é isto?&quot;. Seu cursor vai virar um ponto de interrogação. Clique em qualquer botão, escolha de menu ou área para mostrar uma descrição do que isto é.</translation>
+        <translation>Clique aqui para entrar no modo ‘O que é isto?’. O seu cursor irá se transformar em um ponto de interrogação. Clique em qualquer botão, em uma opção do menu ou em uma área que serve para exibir uma descrição sobre o que é isto.</translation>
     </message>
     <message>
         <source>Information about Mumble</source>
@@ -5970,7 +5970,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Connects to the Mumble webpage to check if a new version is available, and notifies you with an appropriate download URL if this is the case.</source>
-        <translation>Conecta à página web do Mumble para verificar se uma nova versão está disponível, e notifica você com uma URL para baixá-la se for o caso.</translation>
+        <translation>Conecta à página web do Mumble para verificar se uma nova versão está disponível, e notifica você com uma URL (Uniform Resource Locator ou Localizador Uniforme de Recursos) para baixá-la se for o caso.</translation>
     </message>
     <message>
         <source>Sends a text message to all users in a channel.</source>
@@ -6042,7 +6042,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>&amp;Minimal View</source>
-        <translation>Visão &amp;mínima</translation>
+        <translation>Exibição &amp;mínima</translation>
     </message>
     <message>
         <source>Toggle minimal window modes</source>
@@ -6054,11 +6054,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>You muted and deafened %1.</source>
-        <translation>Você emudeceu e ensurdeceu %1.</translation>
+        <translation>Você silenciou e tornou o(a) %1 incapaz de ouvir.</translation>
     </message>
     <message>
         <source>You unmuted and undeafened %1.</source>
-        <translation>Você desemudeceu e desensurdeceu %1.</translation>
+        <translation>Você reativou o microfone e o áudio do(a) %1.</translation>
     </message>
     <message>
         <source>You undeafened %1.</source>
@@ -6070,11 +6070,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>%1 muted and deafened by %2.</source>
-        <translation>%1 emudecido e ensurdecido por %2.</translation>
+        <translation>O(A) %1 foi silenciado(a) e o áudio foi desativado por %2.</translation>
     </message>
     <message>
         <source>%1 unmuted and undeafened by %2.</source>
-        <translation>%1 desemudecido e desensurdecido por %2.</translation>
+        <translation>O(A) %1 teve o microfone e o áudio reativados por %2.</translation>
     </message>
     <message>
         <source>%1 undeafened by %2.</source>
@@ -6098,7 +6098,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>%1 is now muted and deafened.</source>
-        <translation>%1 agora está mudo e surdo.</translation>
+        <translation>O(A) %1 agora está silenciado(a) e com o áudio desativado.</translation>
     </message>
     <message>
         <source>Your account information can not be verified currently. Please try again later</source>
@@ -6162,11 +6162,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>%1 is now muted.</source>
-        <translation>%1 agora está mudo.</translation>
+        <translation>O(A) %1 agora está silenciado(a).</translation>
     </message>
     <message>
         <source>%1 is now unmuted.</source>
-        <translation>%1 agora está desemudecido.</translation>
+        <translation>O microfone do(a) %1 foi reativado.</translation>
     </message>
     <message>
         <source>Recording started</source>
@@ -6226,11 +6226,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>You were unmuted and undeafened by %1.</source>
-        <translation>Você foi desemudecido e desensurdecido por %1.</translation>
+        <translation>Você teve o microfone e o áudio reativados por %1.</translation>
     </message>
     <message>
         <source>You were muted by %1.</source>
-        <translation>Você foi emudecido por %1.</translation>
+        <translation>Você foi silenciado por %1.</translation>
     </message>
     <message>
         <source>You were undeafened by %1.</source>
@@ -6255,7 +6255,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>According to the server&apos;s configuration, your username is considered invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>De acordo com as configurações do servidor, o nome do(a) usuário(a) não é válido.</translation>
     </message>
     <message>
         <source>Denied: According to the server&apos;s configuration, the channel name is considered invalid.</source>
@@ -6263,11 +6263,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>According to the server&apos;s configuration, the username %1 is considered invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>De acordo com as configurações do servidor, o nome do(a) usuário(a) ‘%1’ não é válido.</translation>
     </message>
     <message>
         <source>According to the server&apos;s configuration, the username is considered invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>De acordo com as configurações do servidor, o nome do(a) usuário(a) não é válido.</translation>
     </message>
     <message>
         <source>You moved %1 to %2.</source>
@@ -6312,11 +6312,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>You were unmuted by %1.</source>
-        <translation>Você foi desemudecido por %1.</translation>
+        <translation>O seu microfone foi reativado por %1.</translation>
     </message>
     <message>
         <source>You muted %1.</source>
-        <translation>Você emudeceu %1.</translation>
+        <translation>Você silenciou o(a) %1.</translation>
     </message>
     <message>
         <source>You unsuppressed %1.</source>
@@ -6324,11 +6324,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>You unmuted %1.</source>
-        <translation>Você desemudeceu %1.</translation>
+        <translation>Você reativou o microfone do(a) %1.</translation>
     </message>
     <message>
         <source>%1 muted by %2.</source>
-        <translation>%1 emudecido por %2.</translation>
+        <translation>O(A) %1 foi silenciado(a) por %2.</translation>
     </message>
     <message>
         <source>%1 unsuppressed by %2.</source>
@@ -6336,28 +6336,28 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>%1 unmuted by %2.</source>
-        <translation>%1 desemudecido por %2.</translation>
+        <translation>O(A) %1 teve o seu áudio reativado por %2.</translation>
     </message>
     <message>
         <source>You were muted and deafened by %1.</source>
         <oldsource>You were deafened by %1.</oldsource>
-        <translation>Você foi emudecido e ensurdecido por %1.</translation>
+        <translation>Você foi silenciado e teve o seu áudio desativado por %1.</translation>
     </message>
     <message>
         <source>You were kicked from the server by %1: %2.</source>
-        <translation>Você foi expulso do servidor por %1: %2.</translation>
+        <translation>Você foi expulso do servidor %2 por %1.</translation>
     </message>
     <message>
         <source>%3 was kicked from the server by %1: %2.</source>
-        <translation>%3 foi expulso do servidor por %1: %2.</translation>
+        <translation>O(A) %3 foi expulso do servidor %2 por %1.</translation>
     </message>
     <message>
         <source>You were kicked and banned from the server by %1: %2.</source>
-        <translation>Você foi expulsa e banida do servidor por %1: %2.</translation>
+        <translation>Você foi expulso(a) e banido(a) do servidor %2 por %1.</translation>
     </message>
     <message>
         <source>%3 was kicked and banned from the server by %1: %2.</source>
-        <translation>%3 foi expulsa e banida do servidor por %1: %2.</translation>
+        <translation>O(A) %3 foi expulso(a) e banido(a) do servidor %2 por %1.</translation>
     </message>
     <message>
         <source>You were moved to %1 by %2.</source>
@@ -6389,11 +6389,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
-        <translation>Você possui Arrasto de Usuário definido para &quot;Fazer Nada&quot; então o usuário não foi movido.</translation>
+        <translation>A opção de ‘Mover um usuário’ está definida como ‘Não fazer nada’, portanto, o usuário não pode ser movido.</translation>
     </message>
     <message>
         <source>You have Channel Dragging set to &quot;Do Nothing&quot; so the channel wasn&apos;t moved.</source>
-        <translation>Você possui Moção de Canal ajustado para &quot;Não fazer nada&quot;, então o canal não foi movido.</translation>
+        <translation>A opção de ‘Mover um canal’ está definida como ‘Não fazer nada’, portanto, o canal não pode ser movido.</translation>
     </message>
     <message>
         <source>Unknown Channel Drag mode in UserModel::dropMimeData.</source>
@@ -6425,7 +6425,7 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>View comment in editor</source>
-        <translation>Ver comentário no editor</translation>
+        <translation>Exibir o comentário no editor</translation>
     </message>
     <message>
         <source>Query server for connection information for user</source>
@@ -6461,11 +6461,11 @@ Essa configuração só se aplica para novas mensagens. As mensagens já exibida
     </message>
     <message>
         <source>Change your own comment</source>
-        <translation>Alterar seu próprio comentário</translation>
+        <translation>Alterar o seu próprio comentário</translation>
     </message>
     <message>
         <source>&amp;Copy URL</source>
-        <translation>&amp;Copiar URL</translation>
+        <translation>&amp;Copiar o URL</translation>
     </message>
     <message>
         <source>Copies a link to this channel to the clipboard.</source>
@@ -6623,11 +6623,11 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation>Desativar localmente Texto-Para-Fala para as mensagens de texto desse usuário.</translation>
+        <translation>Desativar localmente a funcionalidade da conversão do ‘Texto para fala’ para as mensagens de texto deste usuário.</translation>
     </message>
     <message>
         <source>Silently disables Text-To-Speech for all text messages from the user.</source>
-        <translation>Silenciosamente desativa Texto-Para-Fala para todas as mensagens de texto da usuária.</translation>
+        <translation>Desativar silenciosamente a conversão do ‘Texto para fala’ para todas as mensagens de texto do usuário.</translation>
     </message>
     <message>
         <source>Tree</source>
@@ -6677,12 +6677,12 @@ no menu contextual do canal.</translation>
     <message>
         <source>Toggle TalkingUI</source>
         <comment>Global shortcut</comment>
-        <translation>Alternar TalkingUI</translation>
+        <translation>Alternar para a ‘Interface de voz’</translation>
     </message>
     <message>
         <source>Toggles the visibility of the TalkingUI.</source>
         <comment>Global Shortcut</comment>
-        <translation>Alterna a visibilidade da IU de Fala.</translation>
+        <translation>Alternar a visibilidade da ‘Interface de voz’.</translation>
     </message>
     <message>
         <source>Toggle the channel filter (Alt+F)</source>
@@ -6707,23 +6707,23 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>Unmute yourself</source>
-        <translation>Desmute a si mesmo</translation>
+        <translation>Ativar o seu microfone</translation>
     </message>
     <message>
         <source>Undeafen yourself</source>
-        <translation>Desensurdecer-se</translation>
+        <translation>Ativar o seu áudio</translation>
     </message>
     <message>
         <source>Show the Positional Audio Viewer</source>
-        <translation type="unfinished"></translation>
+        <translation>Exibir o visualizador do áudio posicional</translation>
     </message>
     <message>
         <source>Shows the Positional Audio Viewer. In it the current information used for positional audio can be inspected. Context and identity are also shown.</source>
-        <translation type="unfinished"></translation>
+        <translation>Esta opção permite exibir o ‘Visualizador do áudio posicional’ que possibilita a você examinar as informações atuais que são utilizadas para o áudio posicional. O contexto e a identidade também são apresentados nesta janela.</translation>
     </message>
     <message>
         <source>Mumble - Minimal View</source>
-        <translation>Mumble - Visão Mínima</translation>
+        <translation>O Mumble no modo de exibição mínima</translation>
     </message>
     <message>
         <source>Invalid settings file encountered.</source>
@@ -6731,7 +6731,7 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>You are currently in minimal view but not connected to a server. Use the context menu to connect to a server or disable minimal view.</source>
-        <translation type="unfinished"></translation>
+        <translation>Você está atualmente no modo de exibição mínima, mas não está conectado a um servidor. Utilize o menu de contexto (é o menu que é exibido ao clicar com o botão direito em cima de um usuário, um canal ou na área do bate-papo) para se conectar a um servidor ou desativar o modo de exibição mínima.</translation>
     </message>
     <message>
         <source>Local Volume Adjustment:</source>
@@ -6739,7 +6739,7 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>This version of Mumble can&apos;t handle URLs for Mumble version %1</source>
-        <translation type="unfinished">Esta versão do Mumble não pode lidar com URLs para o Mumble versão %1</translation>
+        <translation>Esta versão do Mumble não pode lidar com os URLs (Uniform Resource Locator ou Localizador Uniforme de Recursos) para o Mumble versão %1</translation>
     </message>
     <message>
         <source>Listen to Channel</source>
@@ -6921,11 +6921,11 @@ no menu contextual do canal.</translation>
     <message>
         <source>Toggle text to speech</source>
         <comment>Global Shortcut</comment>
-        <translation type="unfinished"></translation>
+        <translation>Alternar para o ‘Texto para fala’</translation>
     </message>
     <message>
         <source>This will enable/disable the text to speech</source>
-        <translation type="unfinished"></translation>
+        <translation>Esta opção permite ativar ou desativar a funcionalidade da conversão do ‘Texto para fala’</translation>
     </message>
     <message>
         <source>Open about dialog</source>
@@ -6956,7 +6956,7 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>That sound was the mute cue. It activates when you speak while muted. Would you like to keep it enabled?</source>
-        <translation type="unfinished"></translation>
+        <translation>Este som serve para avisar que o microfone foi silenciado. O som é acionado quando você fala enquanto está com o microfone desativado. Você quer mantê-lo ativado?</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -7020,7 +7020,7 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>Positional &amp;Audio Viewer</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizador do &amp;áudio posicional</translation>
     </message>
     <message>
         <source>&amp;About</source>
@@ -7088,7 +7088,7 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>Talking &amp;UI</source>
-        <translation>IU de &amp;Falantes</translation>
+        <translation>Interface de vo&amp;z</translation>
     </message>
     <message>
         <source>&amp;Join User&apos;s Channel</source>
@@ -7104,7 +7104,7 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>Disable Te&amp;xt-To-Speech</source>
-        <translation type="unfinished"></translation>
+        <translation>Desativar o ‘Te&amp;xto para fala’</translation>
     </message>
     <message>
         <source>&amp;Search...</source>
@@ -7191,7 +7191,7 @@ no menu contextual do canal.</translation>
     <message>
         <source>When using the push-to-talk transmission mode, this will act as the push-to-talk action. Otherwise, it will act as a push-to-mute action.</source>
         <comment>Global Shortcut</comment>
-        <translation type="unfinished"></translation>
+        <translation>Ao utilizar a transmissão no modo que serve para ‘Pressionar a tecla para falar’, isto funcionará como a ação de ‘Pressionar a tecla para falar’. Caso contrário, funcionará como a ação de ‘Pressionar a tecla para silenciar’.</translation>
     </message>
     <message>
         <source>Open Image</source>
@@ -7322,7 +7322,7 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>Graphical positional audio simulation view</source>
-        <translation>Visualização de simulação de áudio posicional gráfica</translation>
+        <translation>Visualização gráfica da simulação do áudio posicional</translation>
     </message>
     <message>
         <source>This visually represents the positional audio configuration that is currently being used</source>
@@ -7354,27 +7354,27 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>Context string</source>
-        <translation type="unfinished"></translation>
+        <translation>Texto de contexto</translation>
     </message>
     <message>
         <source>Use the &quot;set&quot; button to apply the context string</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilize o botão ‘Definir’ para aplicar o texto de contexto</translation>
     </message>
     <message>
         <source>Apply the context string</source>
-        <translation type="unfinished"></translation>
+        <translation>Aplicar o texto de contexto</translation>
     </message>
     <message>
         <source>Apply the identity string</source>
-        <translation type="unfinished"></translation>
+        <translation>Aplicar o texto de identidade</translation>
     </message>
     <message>
         <source>Identity string</source>
-        <translation type="unfinished"></translation>
+        <translation>Texto de identidade</translation>
     </message>
     <message>
         <source>Use the &quot;set&quot; button to apply the identity string</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilize o botão ‘Definir’ para aplicar o texto de identidade</translation>
     </message>
 </context>
 <context>
@@ -7390,7 +7390,7 @@ no menu contextual do canal.</translation>
     <message>
         <source>Use TCP compatibility mode</source>
         <oldsource>Use TCP compatability mode</oldsource>
-        <translation>Usar modo de compatibilidade TCP</translation>
+        <translation>Utilizar modo de compatibilidade do TCP</translation>
     </message>
     <message>
         <source>&lt;b&gt;Enable TCP compatibility mode&lt;/b&gt;.&lt;br /&gt;This will make Mumble use only TCP when communicating with the server. This will increase overhead and cause lost packets to produce noticeable pauses in communication, so this should only be used if you are unable to use the default (which uses UDP for voice and TCP for control).</source>
@@ -7434,11 +7434,11 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>Hostname</source>
-        <translation>Nome de host</translation>
+        <translation>Nome do hospedeiro</translation>
     </message>
     <message>
         <source>Hostname of the proxy</source>
-        <translation>Nome de host do proxy</translation>
+        <translation>Nome do hospedeiro no proxy</translation>
     </message>
     <message>
         <source>Force TCP mode</source>
@@ -7454,7 +7454,7 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>Use Quality of Service</source>
-        <translation>Usar qualidade de serviços (QoS)</translation>
+        <translation>Utilizar a qualidade dos serviços (QoS)</translation>
     </message>
     <message>
         <source>Don&apos;t send certificate to server and don&apos;t save passwords. (Not saved).</source>
@@ -7474,7 +7474,7 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Hostname of the proxy.&lt;/b&gt;&lt;br /&gt;This field specifies the hostname of the proxy you wish to tunnel network traffic through.</source>
-        <translation>&lt;b&gt;Endereço do servidor proxy.&lt;/b&gt;&lt;br /&gt;Este campo especifica o nome de host do proxy que você deseja enviar o tráfego.</translation>
+        <translation>&lt;b&gt;Endereço do servidor proxy.&lt;/b&gt;&lt;br /&gt;Este campo especifica o nome do hospedeiro no proxy que você deseja enviar o tráfego.</translation>
     </message>
     <message>
         <source>Port</source>
@@ -7490,15 +7490,15 @@ no menu contextual do canal.</translation>
     </message>
     <message>
         <source>Username</source>
-        <translation>Usuário</translation>
+        <translation>Nome do(a) usuário(a)</translation>
     </message>
     <message>
         <source>Username for proxy authentication</source>
-        <translation>Usuário para autenticação no proxy</translation>
+        <translation>Nome do(a) usuário(a) para a autenticação do proxy</translation>
     </message>
     <message>
         <source>&lt;b&gt;Username for proxy authentication.&lt;/b&gt;&lt;br /&gt;This specifies the username you use for authenticating yourself with the proxy. In case the proxy does not use authentication, or you want to connect anonymously, simply leave this field blank.</source>
-        <translation>&lt;b&gt;Nome de usuário para autenticação no proxy.&lt;/b&gt;&lt;br /&gt;Isto especifica o nome de usuário que você usa para se autenticar no proxy. Caso o proxy não utilize autenticação, ou se você desejar se conectar anonimamente, simplesmente deixe este campo em branco.</translation>
+        <translation>&lt;b&gt;Nome do(a) usuário(a) para a autenticação no proxy.&lt;/b&gt;&lt;br /&gt;Esta opção permite especificar o nome do usuário que você utiliza para se autenticar no proxy. Caso o proxy não exija a autenticação, ou se você quer realizar uma conexão anônima, basta deixar este campo em branco ou vazio.</translation>
     </message>
     <message>
         <source>Password</source>
@@ -7596,7 +7596,7 @@ Evita que o cliente envie informações potencialmente capazes de identificaçã
     </message>
     <message>
         <source>Proxy hostname</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome do hospedeiro no proxy</translation>
     </message>
     <message>
         <source>Proxy port</source>
@@ -7604,7 +7604,7 @@ Evita que o cliente envie informações potencialmente capazes de identificaçã
     </message>
     <message>
         <source>Proxy username</source>
-        <translation type="unfinished"></translation>
+        <translation>Nome do(a) usuário(a) do proxy</translation>
     </message>
     <message>
         <source>Proxy password</source>
@@ -7623,7 +7623,7 @@ Evita que o cliente envie informações potencialmente capazes de identificaçã
     </message>
     <message>
         <source>Whisper</source>
-        <translation>Sussurro</translation>
+        <translation>Conversar em particular</translation>
     </message>
     <message>
         <source>Shout</source>
@@ -7662,7 +7662,7 @@ Evita que o cliente envie informações potencialmente capazes de identificaçã
     </message>
     <message>
         <source>Always show yourself</source>
-        <translation>Sempre mostrar si próprio</translation>
+        <translation>Sempre exibir a si mesmo</translation>
     </message>
     <message>
         <source>Configure recently active time (%1 seconds)...</source>
@@ -7715,7 +7715,7 @@ Evita que o cliente envie informações potencialmente capazes de identificaçã
     <message>
         <source>For more options, right click a user.</source>
         <oldsource>For more options, rightclick a user.</oldsource>
-        <translation>Para mais opções, clique com o botão inverso em um usuário.</translation>
+        <translation>Para exibir mais opções, clique com o botão direito em cima de um usuário.</translation>
     </message>
     <message>
         <source>Launcher Filter</source>
@@ -7806,9 +7806,9 @@ Clique no botão abaixo para instalar a sobreposição.</translation>
         <source>Mumble has detected an old version of the overlay support files installed on your computer.
 
 To upgrade these files to their latest versions, click the button below.</source>
-        <translation>O Mumble detectou uma versão antigo dos arquivos de suporte da sobreposição instalados no computador.
+        <translation>O Mumble detectou uma versão antiga dos arquivos de suporte da sobreposição instalados no computador.
 
-Para atualizar estes arquivos para suas últimas versões, clique no botão abaixo.</translation>
+Para atualizar estes arquivos para as versões mais recentes, clique no botão abaixo.</translation>
     </message>
     <message>
         <source>Upgrade Mumble Overlay</source>
@@ -7923,11 +7923,11 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>User is whispering to you privately</source>
-        <translation>Usuário está sussurrando para você privadamente</translation>
+        <translation>Um usuário está conversando em particular com você de maneira privada</translation>
     </message>
     <message>
         <source>Private Whisper</source>
-        <translation>Sussurro privado</translation>
+        <translation>Conversa particular</translation>
     </message>
     <message>
         <source>User is shouting to your channel</source>
@@ -7935,7 +7935,7 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>Channel Whisper</source>
-        <translation>Sussurro ao canal</translation>
+        <translation>Conversar em particular no canal</translation>
     </message>
     <message>
         <source>Zoom</source>
@@ -7963,7 +7963,7 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>Username</source>
-        <translation>Nome de usuário</translation>
+        <translation>Nome do(a) usuário(a)</translation>
     </message>
     <message>
         <source>Name of user&apos;s channel, if outside your current channel</source>
@@ -7975,11 +7975,11 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>Muted or deafened</source>
-        <translation>Mudo ou surdo</translation>
+        <translation>Silenciado ou áudio desativado</translation>
     </message>
     <message>
         <source>Mute state</source>
-        <translation>Estado mudo</translation>
+        <translation>Estado silenciado</translation>
     </message>
     <message>
         <source>Bounding box, automatically shrunk to minimum size to contain all visible elements</source>
@@ -8378,7 +8378,7 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>Download-URL</source>
-        <translation type="unfinished"></translation>
+        <translation>Baixar do URL</translation>
     </message>
     <message>
         <source>Do you want to update the selected plugins?</source>
@@ -8416,11 +8416,11 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     <name>PositionalAudioViewer</name>
     <message>
         <source>Positional Audio Viewer</source>
-        <translation type="unfinished"></translation>
+        <translation>Visualizador do áudio posicional</translation>
     </message>
     <message>
         <source>Camera direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Direção da câmera</translation>
     </message>
     <message>
         <source>X</source>
@@ -8436,27 +8436,27 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>Player position</source>
-        <translation type="unfinished"></translation>
+        <translation>Posição do jogador</translation>
     </message>
     <message>
         <source>Player axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Eixo do jogador</translation>
     </message>
     <message>
         <source>Player direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Direção do jogador</translation>
     </message>
     <message>
         <source>Camera axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Eixo da câmera</translation>
     </message>
     <message>
         <source>Camera position</source>
-        <translation type="unfinished"></translation>
+        <translation>Posição da câmera</translation>
     </message>
     <message>
         <source>Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Informações</translation>
     </message>
     <message>
         <source>Context</source>
@@ -8497,15 +8497,15 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     <name>QObject</name>
     <message>
         <source>Talking UI</source>
-        <translation>UI de Falantes</translation>
+        <translation>Interface de voz</translation>
     </message>
     <message>
         <source>Echo cancellation is not supported for the interface combination &quot;%1&quot; (in) and &quot;%2&quot; (out).</source>
-        <translation>Cancelamento de eco não é suportado para a configuração de interface &quot;%1&quot; (entrada) e &quot;%2&quot; (saída).</translation>
+        <translation>A atenuação do eco não é compatível com as configurações da interface de entrada ‘%1’ e com a interface de saída ‘%2’.</translation>
     </message>
     <message>
         <source>Local Mute</source>
-        <translation>Emudecimento Local</translation>
+        <translation>Silenciar localmente</translation>
     </message>
     <message>
         <source>Ignore Messages</source>
@@ -8513,7 +8513,7 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>Disable Text-To-Speech</source>
-        <translation>Desativar Texto-Para-Fala</translation>
+        <translation>Desativar o ‘Texto para fala’</translation>
     </message>
     <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
@@ -8529,7 +8529,7 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>Talking (muted)</source>
-        <translation>Falando (emudecida)</translation>
+        <translation>Você está falando com o microfone desativado</translation>
     </message>
     <message>
         <source>All messages</source>
@@ -8541,11 +8541,11 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>Toggle pop-up notifications for all events</source>
-        <translation>Alternar notificações pop-up para todosos eventos</translation>
+        <translation>Alternar as notificações da caixa de diálogo para todos os eventos</translation>
     </message>
     <message>
         <source>Toggle window highlight (if not active) for all events</source>
-        <translation>Alternar realce de janela (se inativo) para todos os eventos</translation>
+        <translation>Alternar o destaque da janela para todos os eventos (se não estiver ativo)</translation>
     </message>
     <message>
         <source>Click here to toggle sound notifications for all events</source>
@@ -8553,7 +8553,7 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>Toggle Text-to-Speech for all events</source>
-        <translation>Alternar Texto-Para-Fala para todos os eventos</translation>
+        <translation>Alternar do ‘Texto para fala’ para todos os eventos</translation>
     </message>
     <message>
         <source>RNNoise is not available due to a sample rate mismatch.</source>
@@ -8577,11 +8577,11 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>The URL uses a scheme that has been blocked for security reasons.</source>
-        <translation>O URL usa um esquema que foi bloqueado por motivos de segurança.</translation>
+        <translation>O URL (Uniform Resource Locator ou Localizador Uniforme de Recursos) utiliza um esquema que foi bloqueado por motivos de segurança.</translation>
     </message>
     <message>
         <source>Blocked URL: &quot;%1&quot;</source>
-        <translation>URL bloqueada: &quot;%1&quot;</translation>
+        <translation>O endereço de URL %1 foi bloqueado</translation>
     </message>
     <message>
         <source>Default Device</source>
@@ -8593,7 +8593,7 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>If enabled this tries to cancel out echo from the audio stream.</source>
-        <translation>Se ativado, tenta cancelar o eco do fluxo de áudio.</translation>
+        <translation>Se esta opção for ativada, tentará atenuar o eco do fluxo do áudio.</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -8601,11 +8601,11 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>Echo cancellation is disabled.</source>
-        <translation>Cancelamento de eco está desativado.</translation>
+        <translation>A atenuação do eco está desativada.</translation>
     </message>
     <message>
         <source>Mixed echo cancellation (speex)</source>
-        <translation>Cancelamento do eco no modo ‘misto’ (speex)</translation>
+        <translation>Atenuação do eco no modo ‘misto’ (speex)</translation>
     </message>
     <message>
         <source>Mixed has low CPU impact, but only works well if your speakers are equally loud and equidistant from the microphone.</source>
@@ -8613,15 +8613,15 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>Multichannel echo cancellation (speex)</source>
-        <translation>Cancelamento de eco multicanal (speex)</translation>
+        <translation>Atenuação do eco no multicanal (speex)</translation>
     </message>
     <message>
         <source>Multichannel echo cancellation provides much better echo cancellation, but at a higher CPU cost. Multichannel echo cancellation requires more CPU, so you should try mixed first.</source>
-        <translation>O cancelamento do eco no multicanal oferece um resultado muito melhor, porém com um custo maior de processamento. Como o cancelamento do eco no multicanal exige mais processamento, então é melhor tentar primeiro o modo ‘misto’.</translation>
+        <translation>A atenuação do eco no multicanal oferece um resultado muito melhor, porém com um custo maior de processamento. Como o cancelamento do eco no multicanal exige mais processamento, então é melhor tentar primeiro o modo ‘misto’.</translation>
     </message>
     <message>
         <source>The provided URL uses an invalid version format: &quot;%1&quot;</source>
-        <translation>O URL fornecido usa um formato de versão inválido: &quot;% 1&quot;</translation>
+        <translation>O URL que foi fornecido utiliza o formato % 1 que não é válido nesta versão do programa</translation>
     </message>
     <message>
         <source>The directories in which Mumble searches for extra translation files are:
@@ -8635,7 +8635,7 @@ Para atualizar estes arquivos para suas últimas versões, clique no botão abai
     </message>
     <message>
         <source>EXPERIMENTAL: Acoustic echo cancellation (Apple).</source>
-        <translation type="unfinished"></translation>
+        <translation>Esta é uma opção experimental: Atenuação do eco acústico (Apple).</translation>
     </message>
     <message>
         <source>The support for this option is experimental only! This option works best when using built-in microphone and speaker.</source>
@@ -8704,11 +8704,11 @@ You can register them again.</source>
     </message>
     <message>
         <source>muted and deafened</source>
-        <translation>Mudo e surdo</translation>
+        <translation>o microfone está silenciado e o está áudio desativado</translation>
     </message>
     <message>
         <source>muted</source>
-        <translation>Mudo</translation>
+        <translation>silenciado</translation>
     </message>
     <message>
         <source>locally muted</source>
@@ -8716,7 +8716,7 @@ You can register them again.</source>
     </message>
     <message>
         <source>unmuted</source>
-        <translation type="unfinished"></translation>
+        <translation>o microfone está ativado</translation>
     </message>
     <message>
         <source>recording</source>
@@ -8784,7 +8784,7 @@ See &lt;a href=&quot;https://github.com/mumble-voip/mumble&quot;&gt;the project 
     <name>ResponsiveImageDialog</name>
     <message>
         <source>Image Preview</source>
-        <translation type="unfinished"></translation>
+        <translation>Pré-visualização da imagem</translation>
     </message>
 </context>
 <context>
@@ -8888,7 +8888,7 @@ See &lt;a href=&quot;https://github.com/mumble-voip/mumble&quot;&gt;the project 
     </message>
     <message>
         <source>Enter search String...</source>
-        <translation type="unfinished"></translation>
+        <translation>Digite aqui o termo da sua busca...</translation>
     </message>
     <message>
         <source>Options</source>
@@ -8916,7 +8916,7 @@ See &lt;a href=&quot;https://github.com/mumble-voip/mumble&quot;&gt;the project 
     </message>
     <message>
         <source>Whether the search string should be interpreted as a regular expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Se o texto da busca deve ser interpretada como uma expressão regular</translation>
     </message>
     <message>
         <source>&amp;RegEx</source>
@@ -8936,7 +8936,7 @@ See &lt;a href=&quot;https://github.com/mumble-voip/mumble&quot;&gt;the project 
     </message>
     <message>
         <source>Search string</source>
-        <translation type="unfinished"></translation>
+        <translation>Texto da busca</translation>
     </message>
     <message>
         <source>Search results</source>
@@ -8951,7 +8951,7 @@ See &lt;a href=&quot;https://github.com/mumble-voip/mumble&quot;&gt;the project 
     <name>ServerHandler</name>
     <message>
         <source>Unable to resolve hostname</source>
-        <translation>Impossível resolver nome de host</translation>
+        <translation>Não foi possível resolver o nome do hospedeiro</translation>
     </message>
     <message>
         <source>Server is not responding to TCP pings</source>
@@ -8990,7 +8990,7 @@ See &lt;a href=&quot;https://github.com/mumble-voip/mumble&quot;&gt;the project 
     </message>
     <message>
         <source>&lt;b&gt;Host:&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Anfitrião:&lt;/b&gt;</translation>
+        <translation>&lt;b&gt;Hospedeiro:&lt;/b&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Port:&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -9118,7 +9118,7 @@ See &lt;a href=&quot;https://github.com/mumble-voip/mumble&quot;&gt;the project 
     </message>
     <message>
         <source>&amp;View Certificate</source>
-        <translation type="unfinished">&amp;Ver certificado</translation>
+        <translation>&amp;Exibir o certificado</translation>
     </message>
     <message>
         <source>&amp;OK</source>
@@ -9133,11 +9133,11 @@ See &lt;a href=&quot;https://github.com/mumble-voip/mumble&quot;&gt;the project 
     </message>
     <message>
         <source>LAN</source>
-        <translation>LAN</translation>
+        <translation>Rede local</translation>
     </message>
     <message>
         <source>Public Internet</source>
-        <translation>Internet Pública</translation>
+        <translation>Internet pública</translation>
     </message>
 </context>
 <context>
@@ -9290,9 +9290,9 @@ See &lt;a href=&quot;https://github.com/mumble-voip/mumble&quot;&gt;the project 
 &lt;br /&gt;
 An access token is a text string, which can be used as a password for very simple access management on channels. Mumble will remember the tokens you&apos;ve used and resend them to the server next time you reconnect, so you don&apos;t have to enter these every time.
 </source>
-        <translation>&lt;b&gt;Esta é uma lista editável de credenciais de acesso no servidor conectado.&lt;/b&gt;
+        <translation>&lt;b&gt;Esta é uma lista editável de credenciais de acesso ao servidor conectado.&lt;/b&gt;
 &lt;br /&gt;
-Uma credencial de acesso é uma cadeia de caracteres de texto, que podem ser usada como uma senha para um gerenciamento de acesso simples nos canais. O Mumble lembrará das credenciais que você usar e irá reenviá-las para o servidor na próxima vez que você conectar, então você não precisa digitá-las sempre.
+Uma credencial de acesso (token) é uma sequência de texto que pode ser utilizada como uma senha para um gerenciamento de acesso simples nos canais. O Mumble memorizará as credenciais que você utilizar e irá reenviá-las para o servidor na próxima vez que você se conectar, então você não precisará digitá-las todas as vezes que iniciar o programa.
 </translation>
     </message>
     <message>
@@ -9646,11 +9646,11 @@ Uma credencial de acesso é uma cadeia de caracteres de texto, que podem ser usa
     </message>
     <message>
         <source>Whispering directly to you.</source>
-        <translation>Sussurrando diretamente a você.</translation>
+        <translation>Conversando em particular diretamente com você.</translation>
     </message>
     <message>
         <source>Not talking.</source>
-        <translation>Não falando.</translation>
+        <translation>Não está falando.</translation>
     </message>
     <message>
         <source>This is a channel on the server. The icon indicates the state of the channel:</source>
@@ -9682,23 +9682,23 @@ Uma credencial de acesso é uma cadeia de caracteres de texto, que podem ser usa
     </message>
     <message>
         <source>Muted (manually muted by self)</source>
-        <translation>Mudo (manualmente por si)</translation>
+        <translation>Foi silenciado manualmente pelo próprio usuário</translation>
     </message>
     <message>
         <source>Muted (manually muted by admin)</source>
-        <translation>Mudo (manualmente pelo admin)</translation>
+        <translation>Foi silenciado manualmente pelo administrador</translation>
     </message>
     <message>
         <source>Muted (not allowed to speak in current channel)</source>
-        <translation>Mudo (não permitido de falar no canal atual)</translation>
+        <translation>Foi silenciado porque não possui permissão para falar no canal atual</translation>
     </message>
     <message>
         <source>Muted (muted by you, only on your machine)</source>
-        <translation>Mudo (por você, apenas na sua máquina)</translation>
+        <translation>Foi silenciado por você mesmo e apenas no seu computador</translation>
     </message>
     <message>
         <source>Muted (push-to-mute)</source>
-        <translation>Emudecido (pressione-para-emudecer)</translation>
+        <translation>Foi silenciado pela ação de ‘Pressionar a tecla para silenciar’</translation>
     </message>
     <message>
         <source>Deafened (by self)</source>
@@ -9758,7 +9758,7 @@ Uma credencial de acesso é uma cadeia de caracteres de texto, que podem ser usa
     </message>
     <message>
         <source>Talking while being muted on your end</source>
-        <translation>Falando enquanto está mudo do seu lado</translation>
+        <translation>Falar enquanto o seu microfone está desativado</translation>
     </message>
     <message>
         <source>This is a channel listener. The corresponding user hears everything you say in this channel.</source>
@@ -9821,11 +9821,11 @@ Uma credencial de acesso é uma cadeia de caracteres de texto, que podem ser usa
     <name>ViewCert</name>
     <message>
         <source>Certificate Chain Details</source>
-        <translation>Detalhes da Cadeia de Certificados</translation>
+        <translation>Detalhes da cadeia dos certificados</translation>
     </message>
     <message>
         <source>Certificate chain</source>
-        <translation>Cadeia de certificado</translation>
+        <translation>Cadeia dos certificados</translation>
     </message>
     <message>
         <source>Certificate details</source>
@@ -9833,7 +9833,7 @@ Uma credencial de acesso é uma cadeia de caracteres de texto, que podem ser usa
     </message>
     <message>
         <source>Common Name</source>
-        <translation>Nome Comum</translation>
+        <translation>Nome comum</translation>
     </message>
     <message>
         <source>Organization</source>
@@ -9857,7 +9857,7 @@ Uma credencial de acesso é uma cadeia de caracteres de texto, que podem ser usa
     </message>
     <message>
         <source>Valid from: %1</source>
-        <translation>Válido de: %1</translation>
+        <translation>Válido a partir de: %1</translation>
     </message>
     <message>
         <source>Valid to: %1</source>
@@ -9889,7 +9889,7 @@ Uma credencial de acesso é uma cadeia de caracteres de texto, que podem ser usa
     </message>
     <message>
         <source>Email: %1</source>
-        <translation>Email: %1</translation>
+        <translation>E-mail: %1</translation>
     </message>
     <message>
         <source>DNS: %1</source>
@@ -9901,7 +9901,7 @@ Uma credencial de acesso é uma cadeia de caracteres de texto, que podem ser usa
     </message>
     <message>
         <source>Unit Name</source>
-        <translation>Nome de Unidade</translation>
+        <translation>Nome de unidade</translation>
     </message>
 </context>
 <context>
@@ -10007,7 +10007,7 @@ Uma credencial de acesso é uma cadeia de caracteres de texto, que podem ser usa
     </message>
     <message>
         <source>Inserts the hostname</source>
-        <translation>Insira o nome de host</translation>
+        <translation>Insira o nome do hospedeiro</translation>
     </message>
     <message>
         <source>Recorder still running</source>
@@ -10053,7 +10053,7 @@ Por favor, contate seu administrador de servidor para mais informações.</trans
     </message>
     <message>
         <source>Multichannel + Transport (JACK)</source>
-        <translation type="unfinished"></translation>
+        <translation>Multicanal + Transporte (JACK)</translation>
     </message>
     <message>
         <source>Transport (JACK, standalone)</source>
