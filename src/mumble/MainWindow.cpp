@@ -3944,7 +3944,7 @@ void MainWindow::customEvent(QEvent *evt) {
 
 void MainWindow::on_qteLog_anchorClicked(const QUrl &url) {
 	if (!handleSpecialContextMenu(url, QCursor::pos(), true)) {
-#if defined(Q_OS_MAC) && defined(USE_OVERLAY)
+#if defined(Q_OS_MACOS) && defined(USE_OVERLAY)
 		// Clicking a link can cause the user's default browser to pop up while
 		// we're intercepting all events. This can be very confusing (because
 		// the user can't click on anything before they dismiss the overlay
