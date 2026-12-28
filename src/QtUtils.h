@@ -7,12 +7,15 @@
 #define MUMBLE_QTUTILS_H_
 
 #include <QCryptographicHash>
+#include <QHostAddress>
 #include <QString>
 #include <QStringList>
 
 #include <filesystem>
 #include <memory>
 #include <type_traits>
+
+#include <ipxx/Address.hpp>
 
 class QObject;
 
@@ -27,6 +30,15 @@ namespace QtUtils {
 	 * This function is intended to be used in smart-pointers holding QObjects.
 	 */
 	void deleteQObject(QObject *object);
+
+	/**
+	 * Converts a QHostAddress object to a ipxx::Address one.
+	 */
+	ipxx::Address fromAddress(const QHostAddress &);
+	/**
+	 * Converts a ipxx::Address object to a QHostAddress one.
+	 */
+	QHostAddress toAddress(const ipxx::Address &);
 
 	QString decode_utf8_qssl_string(const QString &input);
 
@@ -81,6 +93,10 @@ namespace QtUtils {
 		QString m_str;
 	};
 
+	inline std::size_t qHash(const CaseInsensitiveQString &str, std::size_t seed = 0) {
+		return ::qHash(static_cast< const QString & >(str).toLower(), seed);
+	}
+
 	/**
 	 * Creates a platform agnostic path from a QString
 	 */
@@ -88,11 +104,6 @@ namespace QtUtils {
 
 } // namespace QtUtils
 } // namespace mumble
-
-inline std::size_t qHash(const mumble::QtUtils::CaseInsensitiveQString &str, std::size_t seed = 0) {
-	const QString &lower = static_cast< const QString & >(str).toLower();
-	return static_cast< std::size_t (*)(const QString &, std::size_t) >(&qHash)(lower, seed);
-}
 
 template< typename T > using qt_unique_ptr = std::unique_ptr< T, decltype(&mumble::QtUtils::deleteQObject) >;
 

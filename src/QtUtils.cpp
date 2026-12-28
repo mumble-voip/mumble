@@ -5,6 +5,7 @@
 
 #include "QtUtils.h"
 
+#include <QNetworkInterface>
 #include <QObject>
 #include <QStringList>
 #include <QUrl>
@@ -25,6 +26,42 @@ namespace QtUtils {
 			return decode_utf8_qssl_string(list.at(0));
 		}
 		return QString();
+	}
+
+	ipxx::Address fromAddress(const QHostAddress &address) {
+		if (address.protocol() == QAbstractSocket::UnknownNetworkLayerProtocol) {
+			return {};
+		}
+
+		const Q_IPV6ADDR bytes = address.toIPv6Address();
+		const QString scopeId  = address.scopeId();
+		if (scopeId.isEmpty()) {
+			return ipxx::Address(bytes.c);
+		}
+
+		bool numeric     = false;
+		const auto scope = scopeId.toUInt(&numeric);
+		if (numeric) {
+			return ipxx::Address(bytes.c, scope);
+		}
+
+		const int index = QNetworkInterface::interfaceIndexFromName(scopeId);
+		return ipxx::Address(bytes.c, index > 0 ? static_cast< std::uint32_t >(index) : 0);
+	}
+
+	QHostAddress toAddress(const ipxx::Address &address) {
+		if (address.isNull()) {
+			return {};
+		}
+
+		sockaddr_storage storage{};
+		address.toSockAddr(storage);
+		QHostAddress result(reinterpret_cast< const sockaddr * >(&storage));
+		if (address.isV6() && address.scope() != 0) {
+			result.setScopeId(QString::number(address.scope()));
+		}
+
+		return result;
 	}
 
 	CaseInsensitiveQString::CaseInsensitiveQString(const QString &str) : m_str(str) {}
