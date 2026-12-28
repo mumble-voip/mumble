@@ -19,8 +19,10 @@
 #include <cstdio>
 #include <exception>
 #include <limits>
+#include <map>
 #include <memory>
 #include <unordered_set>
+#include <utility>
 
 #include <nlohmann/json.hpp>
 
@@ -160,50 +162,79 @@ namespace db {
 			throw FormatException("JSON-import: JSON is missing top-level \"tables\" object");
 		}
 
-		const nlohmann::json tables = json["tables"];
+		const nlohmann::json &tables = json["tables"];
 
 		if (!tables.is_object()) {
 			throw FormatException("JSON-import: Top-level \"tables\" entry is not of type object");
 		}
 
+		std::map< std::string, Table * > pendingTables;
+		std::vector< nlohmann::json::const_iterator > missingTables;
 		for (auto it = tables.begin(); it != tables.end(); ++it) {
-			std::string tableName = it.key();
-
-			auto tableIt = std::find_if(m_tables.begin(), m_tables.end(), find_by_name{ tableName });
-
-			Table *table;
-			bool tableIsNew = false;
-			if (tableIt == m_tables.end()) {
-				if (createMissingTables) {
-					// Create table on-the-fly
-					table_id id = addTable(std::make_unique< Table >(m_sql, m_backend, tableName));
-
-					table      = m_tables[id].get();
-					tableIsNew = true;
-				} else {
-					throw FormatException("JSON-import: Unknown table \"" + tableName + "\"");
-				}
-			} else {
-				table = tableIt->get();
-			}
-
-			const nlohmann::json &body = it.value();
-
-			if (!body.is_object()) {
+			const std::string &tableName = it.key();
+			if (!it.value().is_object()) {
 				throw FormatException(std::string("JSON-import: Specification for table \"") + tableName
 									  + "\" is not an object");
 			}
 
-			// First ensure the table is empty
-			if (!tableIsNew) {
-				table->clear();
+			if (Table *table = getTable(tableName)) {
+				pendingTables.emplace(tableName, table);
+			} else if (createMissingTables) {
+				missingTables.push_back(it);
+			} else {
+				throw FormatException("JSON-import: Unknown table \"" + tableName + "\"");
 			}
+		}
 
-			// Then import new data into the table
-			table->importFromJSON(body, tableIsNew);
+		std::vector< Table * > orderedTables;
+		orderedTables.reserve(pendingTables.size());
+		while (!pendingTables.empty()) {
+			const std::size_t remaining = pendingTables.size();
+			for (auto it = pendingTables.begin(); it != pendingTables.end();) {
+				const std::vector< ForeignKey > &keys = it->second->getForeignKeys();
+				const bool waitsForParent = std::any_of(keys.begin(), keys.end(), [&](const ForeignKey &key) {
+					const std::string &parent = key.getForeignTableName();
+					return parent != it->first && pendingTables.find(parent) != pendingTables.end();
+				});
+				if (waitsForParent) {
+					++it;
+				} else {
+					orderedTables.push_back(it->second);
+					it = pendingTables.erase(it);
+				}
+			}
+			if (remaining == pendingTables.size()) {
+				throw FormatException("JSON-import: Circular foreign key references between tables");
+			}
+		}
+
+		// MySQL's CREATE TABLE implicitly commits, so create missing tables before replacing existing data.
+		std::vector< std::unique_ptr< Table > > createdTables;
+		m_tables.reserve(m_tables.size() + missingTables.size());
+		for (const nlohmann::json::const_iterator &it : missingTables) {
+			auto table = std::make_unique< Table >(m_sql, m_backend, it.key());
+			table->setDatabase(this);
+			table->importFromJSON(it.value(), true);
+			if (m_backend == Backend::MySQL) {
+				MUMBLE_WORKAROUND_MYSQL_IMPLICIT_COMMIT(transaction);
+				addTable(std::move(table));
+			} else {
+				createdTables.push_back(std::move(table));
+			}
+		}
+
+		// Clear children before parents so cascading deletes cannot remove rows from the import.
+		for (auto it = orderedTables.rbegin(); it != orderedTables.rend(); ++it) {
+			(*it)->clear();
+		}
+		for (Table *table : orderedTables) {
+			table->importFromJSON(tables.at(table->getName()));
 		}
 
 		transaction.commit();
+		for (std::unique_ptr< Table > &table : createdTables) {
+			addTable(std::move(table));
+		}
 	}
 
 	nlohmann::json Database::exportToJSON() const {
