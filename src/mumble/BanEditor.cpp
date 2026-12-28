@@ -174,7 +174,7 @@ void BanEditor::on_qpbAdd_clicked() {
 void BanEditor::on_qpbUpdate_clicked() {
 	int idx = qlwBans->currentRow();
 	if (idx >= 0) {
-		const Ban &old = *atIndex(idx);
+		const Ban old = *atIndex(idx);
 		m_bans.erase(old);
 
 		bool ok;
