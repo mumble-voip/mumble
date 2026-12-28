@@ -1536,21 +1536,23 @@ void MainWindow::setupView(bool toggle_minimize) {
 		storeState(showit);
 	}
 
-	Qt::WindowFlags f = Qt::Window;
-	if (!showit) {
-		if (Global::get().s.bHideFrame) {
-			f |= Qt::FramelessWindowHint;
+	const Qt::WindowFlags oldFlags = windowFlags();
+	Qt::WindowFlags f              = oldFlags;
+	const bool hideFrame           = !showit && Global::get().s.bHideFrame;
+	const bool alwaysOnTop         = Global::get().s.aotbAlwaysOnTop == Settings::OnTopAlways
+		|| (Global::get().s.bMinimalView && Global::get().s.aotbAlwaysOnTop == Settings::OnTopInMinimal)
+		|| (!Global::get().s.bMinimalView && Global::get().s.aotbAlwaysOnTop == Settings::OnTopInNormal);
+
+	f.setFlag(Qt::FramelessWindowHint, hideFrame);
+	f.setFlag(Qt::WindowStaysOnTopHint, alwaysOnTop);
+
+	if (!graphicsProxyWidget() && f != oldFlags) {
+		const bool wasVisible = isVisible();
+		setWindowFlags(f);
+		if (wasVisible) {
+			show();
 		}
 	}
-
-	if (Global::get().s.aotbAlwaysOnTop == Settings::OnTopAlways
-		|| (Global::get().s.bMinimalView && Global::get().s.aotbAlwaysOnTop == Settings::OnTopInMinimal)
-		|| (!Global::get().s.bMinimalView && Global::get().s.aotbAlwaysOnTop == Settings::OnTopInNormal)) {
-		f |= Qt::WindowStaysOnTopHint;
-	}
-
-	if (!graphicsProxyWidget())
-		setWindowFlags(f);
 
 	if (Global::get().s.bShowContextMenuInMenuBar) {
 		bool found = false;
