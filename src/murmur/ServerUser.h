@@ -14,7 +14,6 @@
 
 #include "ClientType.h"
 #include "Connection.h"
-#include "HostAddress.h"
 #include "MumbleProtocol.h"
 #include "ServerUserInfo.h"
 #include "Timer.h"
@@ -32,6 +31,9 @@
 #include <memory>
 #include <mutex>
 #include <vector>
+
+#include <ipxx/Address.hpp>
+#include <ipxx/Endpoint.hpp>
 
 // Unfortunately, this needs to be "large enough" to hold
 // enough frames to account for both short-term and
@@ -118,6 +120,11 @@ protected:
 
 	Timer m_lastActivityTimer;
 
+	ipxx::Address m_tcpAddress;
+	ipxx::Address m_tcpAddressLocal;
+
+	ipxx::Endpoint m_udpEndpoint;
+
 public:
 	enum State { Rejected, Connected, Authenticating, Authenticated };
 	std::atomic< State > sState;
@@ -128,6 +135,12 @@ public:
 	std::int64_t activityTime() const;
 	void resetActivityTime();
 
+	constexpr auto &tcpAddress() const { return m_tcpAddress; }
+	constexpr auto &tcpAddressLocal() const { return m_tcpAddressLocal; }
+
+	constexpr auto &udpEndpoint() const { return m_udpEndpoint; }
+	constexpr auto setUDPEndpoint(const ipxx::Endpoint &endpoint) { m_udpEndpoint = endpoint; }
+
 	void sendMessage(const ::google::protobuf::Message &msg, mumble::Protocol::TCPMessageType msgType);
 	void sendMessage(const ::google::protobuf::Message &msg, mumble::Protocol::TCPMessageType msgType,
 					 QByteArray &cache);
@@ -135,8 +148,6 @@ public:
 	float dUDPPingAvg, dUDPPingVar;
 	float dTCPPingAvg, dTCPPingVar;
 	quint32 uiUDPPackets, uiTCPPackets;
-
-	HostAddress haAddress;
 
 	/// Holds whether the user is using TCP
 	/// or UDP for voice packets.
@@ -168,8 +179,6 @@ public:
 	SOCKET sUdpSocket;
 #endif
 	BandwidthRecord bwr;
-	struct sockaddr_storage saiUdpAddress;
-	struct sockaddr_storage saiTcpLocalAddress;
 
 	/// qmCrypt locks access to csCrypt.
 	std::mutex qmCrypt;

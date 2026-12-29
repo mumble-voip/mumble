@@ -138,8 +138,9 @@ static void userToUser(const ::User *p, ::MumbleServer::User &mp) {
 	mp.tcponly = u->aiUdpFlag.loadRelaxed() == 0;
 
 	::MumbleServer::NetAddress addr(16, 0);
+	const auto bytes = u->tcpAddress().v6();
 	for (unsigned int i = 0; i < 16; ++i) {
-		addr[i] = u->haAddress.getByteRepresentation()[i];
+		addr[i] = bytes[i];
 	}
 
 	mp.address = addr;
@@ -179,12 +180,16 @@ static void groupToGroup(const ::Group *g, ::MumbleServer::Group &mg) {
 
 static void banToBan(const ::Ban &b, ::MumbleServer::Ban &mb) {
 	::MumbleServer::NetAddress addr(16, 0);
-	for (unsigned int i = 0; i < 16; ++i) {
-		addr[i] = b.haAddress.getByteRepresentation()[i];
+	if (!b.subnet.isNull()) {
+		const auto address = b.subnet.address();
+		const auto bytes   = address.v6();
+		for (std::uint8_t i = 0; i < 16; ++i) {
+			addr[i] = bytes[i];
+		}
 	}
 
 	mb.address  = addr;
-	mb.bits     = b.iMask;
+	mb.bits     = b.subnet.isNull() ? 0 : (b.subnet.address().isV4() ? b.subnet.prefix() + 96 : b.subnet.prefix());
 	mb.name     = iceString(b.qsUsername);
 	mb.hash     = iceString(b.qsHash);
 	mb.reason   = iceString(b.qsReason);
@@ -193,14 +198,26 @@ static void banToBan(const ::Ban &b, ::MumbleServer::Ban &mb) {
 }
 
 static void banToBan(const ::MumbleServer::Ban &mb, ::Ban &b) {
-	if (mb.address.size() != 16) {
-		b.haAddress.reset();
-	} else {
-		for (unsigned int i = 0; i < 16; ++i) {
-			b.haAddress.setByte(i, mb.address[i]);
+	// Ice always carries the prefix in the 128-bit form.
+	// A mapped IPv4 /n is stored as n + 96, so a /32 arrives as 128 and a /0 as 96.
+	// Anything below 96 on a mapped address is not a valid IPv4 prefix.
+	// It is the no-IP case (certificate-only) or an invalid combination, and the subnet stays null.
+	b.subnet = {};
+	if (mb.address.size() == 16 && mb.bits >= 0 && mb.bits <= 128) {
+		ipxx::Address::V6 bytes;
+		for (std::uint8_t i = 0; i < 16; ++i) {
+			bytes[i] = static_cast< std::uint8_t >(mb.address[i]);
+		}
+		const ipxx::Address address(bytes);
+		if (address.isV4()) {
+			if (mb.bits >= 96) {
+				b.subnet.set(address, static_cast< std::uint8_t >(mb.bits - 96));
+			}
+		} else if (mb.bits <= 128) {
+			b.subnet.set(address, static_cast< std::uint8_t >(mb.bits));
 		}
 	}
-	b.iMask      = mb.bits;
+
 	b.qsUsername = u8(mb.name);
 	b.qsHash     = u8(mb.hash);
 	b.qsReason   = u8(mb.reason);

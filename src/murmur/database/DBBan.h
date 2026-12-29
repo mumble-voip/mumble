@@ -11,6 +11,10 @@
 #include <cstdint>
 #include <optional>
 #include <string>
+#include <utility>
+
+#include <ipxx/Address.hpp>
+#include <ipxx/Subnet.hpp>
 
 namespace mumble {
 namespace server {
@@ -20,16 +24,8 @@ namespace server {
 		 * A small struct representing what the database needs to know / knows about a ban
 		 */
 		struct DBBan {
-			using ipv6_type = std::array< std::uint8_t, 16 >;
-
-			static constexpr ipv6_type INVALID_IP = ipv6_type();
-
-			unsigned int serverID = {};
-			/**
-			 * The base address encoded as an IPv6 address (16 bytes in network order)
-			 */
-			std::optional< ipv6_type > baseAddress                         = {};
-			std::optional< std::uint8_t > prefixLength                     = {};
+			unsigned int serverID                                          = {};
+			ipxx::Subnet subnet                                            = {};
 			std::optional< std::string > bannedUserCertHash                = {};
 			std::optional< std::string > bannedUserName                    = {};
 			std::optional< std::string > reason                            = {};
@@ -39,15 +35,18 @@ namespace server {
 			DBBan() = default;
 			DBBan(unsigned int serverID);
 
-			void setIP(ipv6_type address, std::uint8_t prefix);
+			void setIP(ipxx::Address address, std::uint8_t prefix);
 			void setCertHash(std::string &certHash);
 
-			static std::string ipv6ToString(const ipv6_type &address);
-			static ipv6_type ipv6FromString(const std::string &str);
-			static ipv6_type ipv4ToIpv6(const std::array< std::uint8_t, 4 > &address,
-										bool convertHostToNetworkByteOrder = false);
-			static std::uint8_t subNetMaskToPrefixLength(std::uint8_t mask);
+			static std::string ipv6ToString(ipxx::Address::ViewConst address);
+			static ipxx::Address::V6 ipv6FromString(const std::string &str);
 
+			static constexpr std::uint8_t v4StoredOffset = 96;
+
+			/** The address and prefix as the database stores them. */
+			static std::pair< std::string, std::uint8_t > toStored(const ipxx::Subnet &subnet);
+			/** A subnet from the database form. A zero address with a cert hash is null. */
+			static ipxx::Subnet fromStored(const std::string &baseAddress, std::uint8_t prefixLength, bool hasCert);
 
 			friend bool operator==(const DBBan &lhs, const DBBan &rhs);
 			friend bool operator!=(const DBBan &lhs, const DBBan &rhs);

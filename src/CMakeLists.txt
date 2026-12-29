@@ -14,7 +14,11 @@ option(zeroconf "Build support for zeroconf (mDNS/DNS-SD)." ON)
 
 option(tracy "Enable the tracy profiler." OFF)
 
-find_package("Qt6" 6.2
+find_package("ipxx"
+	REQUIRED
+)
+
+find_package("Qt6" 6.4
 	COMPONENTS
 		Core
 		Network
@@ -61,7 +65,6 @@ set(SHARED_SOURCES
 	"EnvUtils.cpp"
 	"ExceptionUtils.cpp"
 	"FFDHE.cpp"
-	"HostAddress.cpp"
 	"HTMLFilter.cpp"
 	"License.cpp"
 	"Logger.cpp"
@@ -73,7 +76,6 @@ set(SHARED_SOURCES
 	"ProcessResolver.cpp"
 	"ProtoUtils.cpp"
 	"SelfSignedCertificate.cpp"
-	"ServerAddress.cpp"
 	"ServerResolver.cpp"
 	"ServerResolverRecord.cpp"
 	"SSL.cpp"
@@ -97,7 +99,6 @@ set(SHARED_HEADERS
 	"EnvUtils.h"
 	"ExceptionUtils.h"
 	"FFDHE.h"
-	"HostAddress.h"
 	"HTMLFilter.h"
 	"License.h"
 	"Logger.h"
@@ -108,7 +109,6 @@ set(SHARED_HEADERS
 	"ProcessResolver.h"
 	"ProtoUtils.h"
 	"SelfSignedCertificate.h"
-	"ServerAddress.h"
 	"ServerResolver.h"
 	"ServerResolverRecord.h"
 	"SSL.h"
@@ -179,6 +179,7 @@ target_include_directories(shared
 
 target_link_libraries(shared
 	PUBLIC
+		ipxx::ipxx
 		protobuf::libprotobuf
 		OpenSSL::Crypto
 		OpenSSL::SSL

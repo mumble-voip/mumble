@@ -41,6 +41,8 @@
 #include "JSONAssembler.h"
 #include "TestUtils.h"
 
+#include <ipxx/Address.hpp>
+
 #include <nlohmann/json.hpp>
 
 #include <algorithm>
@@ -1385,12 +1387,12 @@ void ServerDatabaseTest::channelLinkTable_general() {
 }
 
 void ServerDatabaseTest::ipAddress_conversions() {
-	std::array< std::uint8_t, 16 > ipv6Address;
+	ipxx::Address::V6 ipv6Address;
 	ipv6Address.fill(0);
 
-	std::string stringRep                      = ::msdb::DBBan::ipv6ToString(ipv6Address);
-	std::string expectedRep                    = "0000:0000:0000:0000:0000:0000:0000:0000";
-	std::array< std::uint8_t, 16 > fetchedAddr = ::msdb::DBBan::ipv6FromString(expectedRep);
+	std::string stringRep         = ::msdb::DBBan::ipv6ToString(ipv6Address);
+	std::string expectedRep       = "0000:0000:0000:0000:0000:0000:0000:0000";
+	ipxx::Address::V6 fetchedAddr = ::msdb::DBBan::ipv6FromString(expectedRep);
 
 	QCOMPARE(stringRep, expectedRep);
 	QCOMPARE(fetchedAddr, ipv6Address);
@@ -1401,20 +1403,6 @@ void ServerDatabaseTest::ipAddress_conversions() {
 	stringRep   = ::msdb::DBBan::ipv6ToString(ipv6Address);
 
 	QCOMPARE(stringRep, expectedRep);
-	QCOMPARE(fetchedAddr, ipv6Address);
-
-	std::array< std::uint8_t, 4 > ipv4Address = { 127, 0, 0, 1 };
-	ipv6Address = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0x7f, 0x00, 0x00, 0x01 };
-	fetchedAddr = ::msdb::DBBan::ipv4ToIpv6(ipv4Address, false);
-
-	std::uint32_t ipv4Numeric = (static_cast< std::uint32_t >(127) << (8 + 8 + 8)) + 1;
-	std::uint8_t *ipv4Ptr     = reinterpret_cast< std::uint8_t * >(&ipv4Numeric);
-	ipv4Address[0]            = ipv4Ptr[0];
-	ipv4Address[1]            = ipv4Ptr[1];
-	ipv4Address[2]            = ipv4Ptr[2];
-	ipv4Address[3]            = ipv4Ptr[3];
-	fetchedAddr               = ::msdb::DBBan::ipv4ToIpv6(ipv4Address, true);
-
 	QCOMPARE(fetchedAddr, ipv6Address);
 }
 
@@ -1434,7 +1422,9 @@ void ServerDatabaseTest::banTable_general() {
 
 	::msdb::DBBan ban(existingServerID);
 
-	ban.setIP({ 0x12, 0x23, 0x34, 0x45, 0x56, 0x67, 0x78, 0x89, 0x9a, 0xab, 0xbc, 0xcd, 0xde, 0xef, 0x1f, 0x2f }, 64);
+	constexpr ipxx::Address::V6 ipv6 = { 0x12, 0x23, 0x34, 0x45, 0x56, 0x67, 0x78, 0x89,
+										 0x9a, 0xab, 0xbc, 0xcd, 0xde, 0xef, 0x1f, 0x2f };
+	ban.setIP(ipxx::Address(ipv6), 64);
 
 	QVERIFY(!table.banExists(ban));
 	QVERIFY(table.getAllBans(existingServerID).empty());
@@ -1443,15 +1433,16 @@ void ServerDatabaseTest::banTable_general() {
 
 	QVERIFY(table.banExists(ban));
 
-	QCOMPARE(table.getBanDetails(ban.serverID, ban.baseAddress, ban.prefixLength, ban.bannedUserCertHash), ban);
+	QCOMPARE(
+		table.getBanDetails(ban.serverID, ban.subnet.address().text(), ban.subnet.prefix(), ban.bannedUserCertHash),
+		ban);
 
 	std::vector<::msdb::DBBan > expectedBans = { ban };
 
 	QCOMPARE(table.getAllBans(existingServerID), expectedBans);
 
 	::msdb::DBBan ban2(existingServerID);
-	ban2.baseAddress        = ban.baseAddress;
-	ban2.prefixLength       = ban.prefixLength;
+	ban2.subnet             = ban.subnet;
 	ban2.bannedUserCertHash = ban.bannedUserCertHash;
 	ban2.bannedUserName     = "Hugo";
 	ban2.reason             = "Hugo didn't behave properly";
@@ -1461,12 +1452,14 @@ void ServerDatabaseTest::banTable_general() {
 	// Since we re-used the server ID, base address, certificate hash, and prefix length, adding this should error
 	QVERIFY_THROWS_EXCEPTION(::mdb::AccessException, table.addBan(ban2));
 
-	ban2.prefixLength.value()++;
+	ban2.subnet.setPrefix(ban2.subnet.prefix() + 1);
 	QVERIFY(!table.banExists(ban2));
 	table.addBan(ban2);
 	QVERIFY(table.banExists(ban2));
 
-	QCOMPARE(table.getBanDetails(ban2.serverID, ban2.baseAddress, ban2.prefixLength, ban2.bannedUserCertHash), ban2);
+	QCOMPARE(
+		table.getBanDetails(ban2.serverID, ban2.subnet.address().text(), ban2.subnet.prefix(), ban2.bannedUserCertHash),
+		ban2);
 
 	expectedBans                            = { ban, ban2 };
 	std::vector<::msdb::DBBan > fetchedBans = table.getAllBans(existingServerID);

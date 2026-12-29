@@ -17,7 +17,6 @@
 #include "Ban.h"
 #include "ChannelListenerManager.h"
 #include "DBWrapper.h"
-#include "HostAddress.h"
 #include "Mumble.pb.h"
 #include "MumbleProtocol.h"
 #include "QtUtils.h"
@@ -56,6 +55,9 @@
 #include <span>
 #include <unordered_set>
 #include <vector>
+
+#include <ipxx/Address.hpp>
+#include <ipxx/Endpoint.hpp>
 
 class Zeroconf;
 class Channel;
@@ -324,8 +326,8 @@ public:
 	///    other thread can write to that data.
 	QReadWriteLock qrwlVoiceThread;
 	QHash< unsigned int, ServerUser * > qhUsers;
-	QHash< QPair< HostAddress, quint16 >, ServerUser * > qhPeerUsers;
-	QHash< HostAddress, QSet< ServerUser * > > qhHostUsers;
+	QHash< ipxx::Endpoint, ServerUser * > qhPeerUsers;
+	QHash< ipxx::Address, QSet< ServerUser * > > qhHostUsers;
 	QHash< unsigned int, Channel * > qhChannels;
 
 	QMutex qmCache;
@@ -387,7 +389,7 @@ public:
 
 	void setLiveConf(const QString &key, const QString &value);
 
-	QString addressToString(const HostAddress &, unsigned short port);
+	QString endpointToString(const ipxx::Endpoint &);
 
 	void log(const QString &) const;
 	void log(ServerUser *u, const QString &) const;

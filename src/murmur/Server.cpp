@@ -13,7 +13,6 @@
 #include "EnvUtils.h"
 #include "Group.h"
 #include "HTMLFilter.h"
-#include "HostAddress.h"
 #include "LegacyPasswordHash.h"
 #include "Meta.h"
 #include "MumbleConstants.h"
@@ -119,15 +118,17 @@ Server::Server(unsigned int snum, const ::mumble::db::ConnectionParameter &conne
 	readParams();
 
 	for (const QHostAddress &qha : qlBind) {
+		const ipxx::Endpoint endpoint(QtUtils::fromAddress(qha), usPort);
+
 		SslServer *ss = new SslServer(this);
 
 		connect(ss, SIGNAL(newConnection()), this, SLOT(newClient()), Qt::QueuedConnection);
 
 		if (!ss->listen(qha, usPort)) {
-			log(QString("Server: TCP Listen on %1 failed: %2").arg(addressToString(qha, usPort), ss->errorString()));
+			log(QString("Server: TCP Listen on %1 failed: %2").arg(endpointToString(endpoint), ss->errorString()));
 			bValid = false;
 		} else {
-			log(QString("Server listening on %1").arg(addressToString(qha, usPort)));
+			log(QString("Server listening on %1").arg(endpointToString(endpoint)));
 		}
 		qlServer << ss;
 	}
@@ -136,6 +137,8 @@ Server::Server(unsigned int snum, const ::mumble::db::ConnectionParameter &conne
 		return;
 
 	for (SslServer *ss : qlServer) {
+		const ipxx::Endpoint endpoint(QtUtils::fromAddress(ss->serverAddress()), usPort);
+
 		sockaddr_storage addr;
 #ifdef Q_OS_UNIX
 		int tcpsock   = static_cast< int >(ss->socketDescriptor());
@@ -151,10 +154,10 @@ Server::Server(unsigned int snum, const ::mumble::db::ConnectionParameter &conne
 #	ifdef Q_OS_LINUX
 		int sockopt = 1;
 		if (setsockopt(sock, IPPROTO_IP, IP_PKTINFO, &sockopt, sizeof(sockopt)))
-			log(QString("Failed to set IP_PKTINFO for %1").arg(addressToString(ss->serverAddress(), usPort)));
+			log(QString("Failed to set IP_PKTINFO for %1").arg(endpointToString(endpoint)));
 		sockopt = 1;
 		if (setsockopt(sock, IPPROTO_IPV6, IPV6_RECVPKTINFO, &sockopt, sizeof(sockopt)))
-			log(QString("Failed to set IPV6_RECVPKTINFO for %1").arg(addressToString(ss->serverAddress(), usPort)));
+			log(QString("Failed to set IPV6_RECVPKTINFO for %1").arg(endpointToString(endpoint)));
 #	endif
 #else
 #	ifndef SIO_UDP_CONNRESET
@@ -193,11 +196,9 @@ Server::Server(unsigned int snum, const ::mumble::db::ConnectionParameter &conne
 
 			if (::bind(sock, reinterpret_cast< sockaddr * >(&addr), len) == SOCKET_ERROR) {
 #ifdef Q_OS_WIN
-				log(QString("Failed to bind UDP Socket to %1: %2")
-						.arg(addressToString(ss->serverAddress(), usPort), WSAGetLastError()));
+				log(QString("Failed to bind UDP Socket to %1: %2").arg(endpointToString(endpoint), WSAGetLastError()));
 #else
-				log(QString("Failed to bind UDP Socket to %1: %2")
-						.arg(addressToString(ss->serverAddress(), usPort), errno));
+				log(QString("Failed to bind UDP Socket to %1: %2").arg(endpointToString(endpoint), errno));
 #endif
 			} else {
 #ifdef Q_OS_UNIX
@@ -941,14 +942,9 @@ void Server::run() {
 
 				QReadLocker rl(&qrwlVoiceThread);
 
-				quint16 port = (from.ss_family == AF_INET6) ? (reinterpret_cast< sockaddr_in6 * >(&from)->sin6_port)
-															: (reinterpret_cast< sockaddr_in * >(&from)->sin_port);
-				const HostAddress &ha = HostAddress(from);
+				const auto endpoint = ipxx::Endpoint(from);
 
-				const QPair< HostAddress, quint16 > &key = QPair< HostAddress, quint16 >(ha, port);
-
-				ServerUser *u = qhPeerUsers.value(key);
-
+				ServerUser *u = qhPeerUsers.value(endpoint);
 				if (u) {
 					m_udpDecoder.setProtocolVersion(u->m_version);
 				} else {
@@ -992,7 +988,7 @@ void Server::run() {
 					ZoneScopedN(TracyConstants::DECRYPT_UNKNOWN_PEER_ZONE);
 
 					// Unknown peer
-					for (ServerUser *usr : qhHostUsers.value(ha)) {
+					for (ServerUser *usr : qhHostUsers.value(endpoint.address)) {
 						if (checkDecrypt(
 								usr, encrypt, buffer,
 								static_cast< unsigned int >(len))) { // checkDecrypt takes the User's qrwlCrypt lock.
@@ -1004,9 +1000,9 @@ void Server::run() {
 							if (qhUsers.contains(uiSession)) {
 								u             = usr;
 								u->sUdpSocket = sock;
-								memcpy(&u->saiUdpAddress, &from, sizeof(from));
+								u->setUDPEndpoint(endpoint);
 								removeHostUser(u);
-								qhPeerUsers.insert(key, u);
+								qhPeerUsers.insert(endpoint, u);
 							}
 							qrwlVoiceThread.unlock();
 							rl.relock();
@@ -1118,11 +1114,30 @@ void Server::sendMessage(ServerUser &u, const unsigned char *data, int len, QByt
 				return;
 			}
 		}
+
+		// We need to respect the socket's address family.
+		// AF_INET6 supports IPv6. Also IPv4 through the mapped space if IPV6_V6ONLY is zero.
+		// AF_INET only supports IPv4.
+		sockaddr_storage udpSockAddr;
+		socklen_t sockLen = sizeof(udpSockAddr);
+		if (getsockname(u.sUdpSocket, reinterpret_cast< sockaddr * >(&udpSockAddr), &sockLen) != 0) {
+			return;
+		}
+
+		const bool isSocketV6 = udpSockAddr.ss_family == AF_INET6;
+		if (isSocketV6) {
+			auto &in = reinterpret_cast< sockaddr_in6 & >(udpSockAddr);
+			u.udpEndpoint().toSockAddr(in);
+		} else {
+			auto &in = reinterpret_cast< sockaddr_in & >(udpSockAddr);
+			u.udpEndpoint().toSockAddr(in);
+		}
 #ifdef Q_OS_WIN
 		DWORD dwFlow = 0;
-		if (Meta::hQoS)
-			QOSAddSocketToFlow(Meta::hQoS, u.sUdpSocket, reinterpret_cast< struct sockaddr * >(&u.saiUdpAddress),
+		if (Meta::hQoS) {
+			QOSAddSocketToFlow(Meta::hQoS, u.sUdpSocket, reinterpret_cast< struct sockaddr * >(&udpSockAddr),
 							   QOSTrafficTypeVoice, QOS_NON_ADAPTIVE_FLOW, reinterpret_cast< PQOS_FLOWID >(&dwFlow));
+		}
 #endif
 #ifdef Q_OS_LINUX
 		struct msghdr msg;
@@ -1135,36 +1150,39 @@ void Server::sendMessage(ServerUser &u, const unsigned char *data, int len, QByt
 		memset(controldata, 0, sizeof(controldata));
 
 		memset(&msg, 0, sizeof(msg));
-		msg.msg_name    = reinterpret_cast< struct sockaddr * >(&u.saiUdpAddress);
-		msg.msg_namelen = static_cast< socklen_t >(
-			(u.saiUdpAddress.ss_family == AF_INET6) ? sizeof(struct sockaddr_in6) : sizeof(struct sockaddr_in));
+		msg.msg_name = reinterpret_cast< struct sockaddr * >(&udpSockAddr);
+		msg.msg_namelen =
+			static_cast< socklen_t >(isSocketV6 ? sizeof(struct sockaddr_in6) : sizeof(struct sockaddr_in));
 		msg.msg_iov        = iov;
 		msg.msg_iovlen     = 1;
 		msg.msg_control    = controldata;
-		msg.msg_controllen = CMSG_SPACE((u.saiUdpAddress.ss_family == AF_INET6) ? sizeof(struct in6_pktinfo)
-																				: sizeof(struct in_pktinfo));
+		msg.msg_controllen = CMSG_SPACE(isSocketV6 ? sizeof(struct in6_pktinfo) : sizeof(struct in_pktinfo));
 
 		struct cmsghdr *cmsg = CMSG_FIRSTHDR(&msg);
-		HostAddress tcpha(u.saiTcpLocalAddress);
-		if (u.saiUdpAddress.ss_family == AF_INET6) {
-			cmsg->cmsg_level            = IPPROTO_IPV6;
-			cmsg->cmsg_type             = IPV6_PKTINFO;
-			cmsg->cmsg_len              = CMSG_LEN(sizeof(struct in6_pktinfo));
-			struct in6_pktinfo *pktinfo = reinterpret_cast< struct in6_pktinfo * >(CMSG_DATA(cmsg));
-			memset(pktinfo, 0, sizeof(*pktinfo));
-			memcpy(&pktinfo->ipi6_addr.s6_addr[0], tcpha.getByteRepresentation().data(),
-				   sizeof(pktinfo->ipi6_addr.s6_addr));
-		} else {
-			cmsg->cmsg_level           = IPPROTO_IP;
-			cmsg->cmsg_type            = IP_PKTINFO;
-			cmsg->cmsg_len             = CMSG_LEN(sizeof(struct in_pktinfo));
-			struct in_pktinfo *pktinfo = reinterpret_cast< struct in_pktinfo * >(CMSG_DATA(cmsg));
-			memset(pktinfo, 0, sizeof(*pktinfo));
-			if (tcpha.isV6())
-				return;
-			pktinfo->ipi_spec_dst.s_addr = tcpha.toIPv4();
-		}
 
+		if (isSocketV6) {
+			sockaddr_in6 in;
+			u.tcpAddressLocal().toSockAddr(in);
+
+			cmsg->cmsg_level = IPPROTO_IPV6;
+			cmsg->cmsg_type  = IPV6_PKTINFO;
+			cmsg->cmsg_len   = CMSG_LEN(sizeof(struct in6_pktinfo));
+
+			auto pktinfo = reinterpret_cast< struct in6_pktinfo * >(CMSG_DATA(cmsg));
+			memset(pktinfo, 0, sizeof(*pktinfo));
+			pktinfo->ipi6_addr = in.sin6_addr;
+		} else {
+			sockaddr_in in;
+			u.tcpAddressLocal().toSockAddr(in);
+
+			cmsg->cmsg_level = IPPROTO_IP;
+			cmsg->cmsg_type  = IP_PKTINFO;
+			cmsg->cmsg_len   = CMSG_LEN(sizeof(struct in_pktinfo));
+
+			auto pktinfo = reinterpret_cast< struct in_pktinfo * >(CMSG_DATA(cmsg));
+			memset(pktinfo, 0, sizeof(*pktinfo));
+			pktinfo->ipi_spec_dst = in.sin_addr;
+		}
 
 		::sendmsg(u.sUdpSocket, &msg, 0);
 #else
@@ -1174,8 +1192,8 @@ void Server::sendMessage(ServerUser &u, const unsigned char *data, int len, QByt
 		using size_type = std::size_t;
 #	endif
 		::sendto(u.sUdpSocket, buffer, static_cast< size_type >(len + 4), 0,
-				 reinterpret_cast< struct sockaddr * >(&u.saiUdpAddress),
-				 (u.saiUdpAddress.ss_family == AF_INET6) ? sizeof(struct sockaddr_in6) : sizeof(struct sockaddr_in));
+				 reinterpret_cast< struct sockaddr * >(&udpSockAddr),
+				 isSocketV6 ? sizeof(struct sockaddr_in6) : sizeof(struct sockaddr_in));
 #endif
 #ifdef Q_OS_WIN
 		if (Meta::hQoS && dwFlow)
@@ -1433,17 +1451,15 @@ void Server::newClient() {
 		if (!sock)
 			return;
 
-		QHostAddress adr = sock->peerAddress();
+		const QHostAddress adr = sock->peerAddress();
+		const ipxx::Endpoint endpoint(QtUtils::fromAddress(adr), sock->peerPort());
 
 		if (meta->banCheck(adr)) {
-			log(QString("Ignoring connection: %1 (Global ban)")
-					.arg(addressToString(sock->peerAddress(), sock->peerPort())));
+			log(QString("Ignoring connection: %1 (Global ban)").arg(endpointToString(endpoint)));
 			sock->disconnectFromHost();
 			sock->deleteLater();
 			return;
 		}
-
-		HostAddress ha(adr);
 
 		// Get rid of expired bans
 		std::size_t nBans = m_bans.size();
@@ -1456,10 +1472,9 @@ void Server::newClient() {
 		}
 
 		for (const Ban &ban : m_bans) {
-			if (ban.hasValidIP() && ban.haAddress.match(ha, static_cast< unsigned int >(ban.iMask))) {
+			if (ban.hasValidIP() && ban.subnet.contains(endpoint.address)) {
 				log(QString("Ignoring connection: %1, Reason: %2, Username: %3, Hash: %4 (Server ban)")
-						.arg(addressToString(sock->peerAddress(), sock->peerPort()), ban.qsReason, ban.qsUsername,
-							 ban.qsHash));
+						.arg(endpointToString(endpoint), ban.qsReason, ban.qsUsername, ban.qsHash));
 				sock->disconnectFromHost();
 				sock->deleteLater();
 				return;
@@ -1512,8 +1527,6 @@ void Server::newClient() {
 		}
 
 		ServerUser *u = new ServerUser(this, sock);
-		u->haAddress  = ha;
-		HostAddress(sock->localAddress()).toSockaddr(&u->saiTcpLocalAddress);
 
 		if (rollingStatsWindow >= 10) {
 			// Note: We use a minimum rolling window of 10 seconds.
@@ -1540,7 +1553,7 @@ void Server::newClient() {
 			m_handshakeTimeoutTimer.start(interval);
 		}
 
-		log(u, QString("New connection: %1").arg(addressToString(sock->peerAddress(), sock->peerPort())));
+		log(u, QString("New connection: %1").arg(endpointToString(endpoint)));
 
 		u->setToS();
 
@@ -1725,12 +1738,7 @@ void Server::connectionClosed(QAbstractSocket::SocketError err, const QString &r
 		qhUsers.remove(u->uiSession);
 		m_pendingConnections.erase(u);
 		removeHostUser(u);
-
-		quint16 port = (u->saiUdpAddress.ss_family == AF_INET6)
-						   ? (reinterpret_cast< sockaddr_in6 * >(&u->saiUdpAddress)->sin6_port)
-						   : (reinterpret_cast< sockaddr_in * >(&u->saiUdpAddress)->sin_port);
-		const QPair< HostAddress, quint16 > &key = QPair< HostAddress, quint16 >(u->haAddress, port);
-		qhPeerUsers.remove(key);
+		qhPeerUsers.remove(u->udpEndpoint());
 
 		if (old)
 			old->removeUser(u);
@@ -1980,7 +1988,7 @@ void Server::sendProtoExcept(ServerUser *u, const ::google::protobuf::Message &m
 }
 
 void Server::removeHostUser(ServerUser *u) {
-	auto it = qhHostUsers.find(u->haAddress);
+	auto it = qhHostUsers.find(u->tcpAddress());
 	if (it != qhHostUsers.end()) {
 		it->remove(u);
 		if (it->isEmpty()) {
@@ -2345,22 +2353,17 @@ void Server::clearWhisperTargetCache() {
 	}
 }
 
-QString Server::addressToString(const HostAddress &adr, const unsigned short port) {
+QString Server::endpointToString(const ipxx::Endpoint &endpoint) {
 	if (Meta::mp->iObfuscate == 0) {
-		return QString("%1:%2").arg(adr.toString(), QString::number(port));
+		return QString::fromStdString(endpoint.text());
 	}
 
 	QCryptographicHash h(QCryptographicHash::Sha1);
-#if QT_VERSION >= QT_VERSION_CHECK(6, 3, 0)
 	QByteArrayView byteView(reinterpret_cast< const char * >(&Meta::mp->iObfuscate), sizeof(Meta::mp->iObfuscate));
 	h.addData(byteView);
-	h.addData(adr.getByteRepresentation());
-#else
-	h.addData(reinterpret_cast< const char * >(&Meta::mp->iObfuscate), sizeof(Meta::mp->iObfuscate));
-	h.addData(adr.toByteArray());
-#endif
+	h.addData(endpoint.address.v6());
 
-	return QString("<<%1:%2>>").arg(QString::fromLatin1(h.result().toHex()), QString::number(port));
+	return QString("<<%1:%2>>").arg(QString::fromLatin1(h.result().toHex()), QString::number(endpoint.port));
 }
 
 bool Server::validateUserName(const QString &name) {

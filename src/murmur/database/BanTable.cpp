@@ -4,7 +4,9 @@
 // Mumble source tree or at <https://www.mumble.info/LICENSE>.
 
 #include "BanTable.h"
+
 #include "ChronoUtils.h"
+#include "DBBan.h"
 #include "ServerTable.h"
 
 #include "database/AccessException.h"
@@ -87,9 +89,9 @@ namespace server {
 		}
 
 		void BanTable::addBan(const DBBan &ban) {
-			std::string baseAddress   = DBBan::ipv6ToString(ban.baseAddress.value_or(DBBan::INVALID_IP));
-			std::uint8_t prefixLength = ban.prefixLength.value_or(0);
-			std::string userCert      = ban.bannedUserCertHash.value_or("");
+			const auto [baseAddress, prefixLength] = DBBan::toStored(ban.subnet);
+			std::string userCert                   = ban.bannedUserCertHash.value_or("");
+
 			try {
 				auto startEpoch = static_cast< unsigned int >(toEpochSeconds(ban.startDate));
 				auto duration   = static_cast< unsigned int >(ban.duration.count());
@@ -128,8 +130,8 @@ namespace server {
 		}
 
 		void BanTable::removeBan(const DBBan &ban) {
-			removeBan(ban.serverID, DBBan::ipv6ToString(ban.baseAddress.value_or(DBBan::INVALID_IP)),
-					  ban.prefixLength.value_or(0), ban.bannedUserCertHash.value_or(""));
+			removeBan(ban.serverID, DBBan::ipv6ToString(ban.subnet.address().v6()), ban.subnet.prefix(),
+					  ban.bannedUserCertHash.value_or(""));
 		}
 
 		void BanTable::removeBan(unsigned int serverID, const std::string &baseAddress, std::uint8_t prefixLength,
@@ -151,8 +153,8 @@ namespace server {
 		}
 
 		bool BanTable::banExists(const DBBan &ban) {
-			return banExists(ban.serverID, DBBan::ipv6ToString(ban.baseAddress.value_or(DBBan::INVALID_IP)),
-							 ban.prefixLength.value_or(0), ban.bannedUserCertHash.value_or(""));
+			return banExists(ban.serverID, DBBan::ipv6ToString(ban.subnet.address().v6()), ban.subnet.prefix(),
+							 ban.bannedUserCertHash.value_or(""));
 		}
 
 		bool BanTable::banExists(unsigned int serverID, const std::string &baseAddress, std::uint8_t prefixLength,
@@ -184,18 +186,20 @@ namespace server {
 			return getBanDetails(serverID, DBBan::ipv6FromString(baseAddress), prefixLength, bannedUserCertHash);
 		}
 
-		DBBan BanTable::getBanDetails(unsigned int serverID, std::optional< DBBan::ipv6_type > baseAddress,
+		DBBan BanTable::getBanDetails(unsigned int serverID, ipxx::Address::ViewConst baseAddress,
 									  std::optional< std::uint8_t > prefixLength,
 									  std::optional< std::string > bannedUserCertHash) {
 			DBBan ban;
-			ban.serverID           = serverID;
-			ban.baseAddress        = baseAddress;
-			ban.prefixLength       = prefixLength;
+			ban.serverID = serverID;
+			const ipxx::Address address(baseAddress);
+			const auto prefix = (address.isV4() && prefixLength.value_or(0) > 32)
+									? static_cast< std::uint8_t >(prefixLength.value_or(0) - DBBan::v4StoredOffset)
+									: prefixLength.value_or(0);
+			ban.subnet.set(address, prefix);
 			ban.bannedUserCertHash = bannedUserCertHash;
 
-			std::string baseAddressQuery        = DBBan::ipv6ToString(ban.baseAddress.value_or(DBBan::INVALID_IP));
-			std::uint8_t prefixLengthQuery      = ban.prefixLength.value_or(0);
-			std::string bannedUserCertHashQuery = ban.bannedUserCertHash.value_or("");
+			const auto [baseAddressQuery, prefixLengthQuery] = DBBan::toStored(ban.subnet);
+			std::string bannedUserCertHashQuery              = ban.bannedUserCertHash.value_or("");
 
 			try {
 				unsigned int startEpoch;
@@ -263,17 +267,14 @@ namespace server {
 					assert(row.get_properties(5).get_data_type() == soci::dt_long_long);
 					assert(row.get_properties(6).get_data_type() == soci::dt_integer);
 
+					const auto baseAddress  = row.get< std::string >(0);
+					const auto storedPrefix = static_cast< std::uint8_t >(row.get< int >(1));
+					const auto hasCert      = !row.get< std::string >(2).empty();
+
 					DBBan ban;
 					ban.serverID           = serverID;
-					ban.baseAddress        = DBBan::ipv6FromString(row.get< std::string >(0));
-					ban.prefixLength       = static_cast< std::uint8_t >(row.get< int >(1));
+					ban.subnet             = DBBan::fromStored(baseAddress, storedPrefix, hasCert);
 					ban.bannedUserCertHash = row.get< std::string >(2);
-					if (ban.baseAddress.value() == DBBan::INVALID_IP) {
-						ban.baseAddress = std::nullopt;
-					}
-					if (ban.prefixLength.value() == 0) {
-						ban.prefixLength = std::nullopt;
-					}
 					if (ban.bannedUserCertHash.value().empty()) {
 						ban.bannedUserCertHash = std::nullopt;
 					}
@@ -338,8 +339,8 @@ namespace server {
 				for (const DBBan &currentBan : bans) {
 					assert(currentBan.serverID == serverID);
 
-					std::string baseAddress   = DBBan::ipv6ToString(currentBan.baseAddress.value_or(DBBan::INVALID_IP));
-					std::uint8_t prefixLength = currentBan.prefixLength.value_or(0);
+					std::string baseAddress   = DBBan::ipv6ToString(currentBan.subnet.address().v6());
+					std::uint8_t prefixLength = currentBan.subnet.prefix();
 					auto startEpoch           = static_cast< unsigned int >(toEpochSeconds(currentBan.startDate));
 					auto duration             = static_cast< unsigned int >(currentBan.duration.count());
 					std::string userCert      = currentBan.bannedUserCertHash.value_or("");
@@ -462,8 +463,8 @@ namespace server {
 						assert(row.get_indicator(6) == soci::i_ok);
 						assert(row.get_properties(7).get_data_type() == soci::dt_integer);
 
-						bool success          = false;
-						DBBan::ipv6_type ipv6 = ::mdb::utils::hexToBinary< DBBan::ipv6_type >(baseAddress, &success);
+						bool success = false;
+						auto ipv6    = ::mdb::utils::hexToBinary< ipxx::Address::V6 >(baseAddress, &success);
 						if (!success) {
 							throw ::mdb::MigrationException("Encountered invalid hex representation of IPv6 address '"
 															+ baseAddress + "' while migrating table \"" + NAME + "\"");
