@@ -6,12 +6,13 @@
 #include "UserInformation.h"
 
 #include "Audio.h"
-#include "HostAddress.h"
 #include "ProtoUtils.h"
 #include "QtUtils.h"
 #include "ServerHandler.h"
 #include "ViewCert.h"
 #include "Global.h"
+
+#include <ipxx/Address.hpp>
 
 using namespace mumble;
 
@@ -129,10 +130,11 @@ void UserInformation::update(const MumbleProto::UserStats &msg) {
 			qlCertificate->setText(QString());
 		}
 	}
-	if (msg.has_address()) {
-		showcon = true;
-		HostAddress ha(msg.address());
-		qlAddress->setText(ha.toString());
+	if (msg.has_address() && msg.address().size() == ipxx::Address::v6Size) {
+		const auto &raw = msg.address();
+		const ipxx::Address address(
+			ipxx::Address::ViewConst(reinterpret_cast< const std::uint8_t * >(raw.data()), raw.size()));
+		qlAddress->setText(QString::fromStdString(address.text()));
 	}
 	if (msg.has_version()) {
 		showcon = true;

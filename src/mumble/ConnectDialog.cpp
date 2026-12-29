@@ -12,6 +12,7 @@
 #include "Channel.h"
 #include "Database.h"
 #include "MumbleConstants.h"
+#include "QtUtils.h"
 #include "ServerHandler.h"
 #include "ServerResolver.h"
 #include "Utils.h"
@@ -326,7 +327,7 @@ ServerItem::ServerItem(const ServerItem *si) {
 	zeroconfHost   = si->zeroconfHost;
 	zeroconfRecord = si->zeroconfRecord;
 #endif
-	qlAddresses = si->qlAddresses;
+	m_endpoints = si->m_endpoints;
 	bCA         = si->bCA;
 
 	m_version   = si->m_version;
@@ -488,12 +489,13 @@ QVariant ServerItem::data(int column, int role) const {
 		} else if (role == Qt::ToolTipRole) {
 			QStringList ipv4List;
 			QStringList ipv6List;
-			for (const ServerAddress &addr : qlAddresses) {
-				const QString address = addr.host.toString(false).toHtmlEscaped();
-				if (addr.host.isV6()) {
-					ipv6List << address;
+			for (const ipxx::Endpoint &endpoint : m_endpoints) {
+				const ipxx::Address &address = endpoint.address;
+				const auto str               = QString::fromStdString(address.text()).toHtmlEscaped();
+				if (address.isV6()) {
+					ipv6List << str;
 				} else {
-					ipv4List << address;
+					ipv4List << str;
 				}
 			}
 			QString ipv4 = "-";
@@ -1252,7 +1254,7 @@ void ConnectDialog::on_qaFavoriteEdit_triggered() {
 		if ((cde->qsHostname != host) || (cde->usPort != si->usPort)) {
 			stopDns(si);
 
-			si->qlAddresses.clear();
+			si->m_endpoints.clear();
 			si->reset();
 
 			si->usPort = cde->usPort;
@@ -1581,7 +1583,7 @@ void ConnectDialog::timeTick() {
 		unsigned short port = si->usPort;
 		UnresolvedServerAddress unresolved(hostname, port);
 
-		if (si->qlAddresses.isEmpty()) {
+		if (si->m_endpoints.isEmpty()) {
 			if (!hostname.isEmpty()) {
 				qlDNSLookup.removeAll(unresolved);
 				qlDNSLookup.prepend(unresolved);
@@ -1612,11 +1614,11 @@ void ConnectDialog::timeTick() {
 				expanded = expanded && p->isExpanded();
 				p        = p->siParent;
 			}
-		} while (si->qlAddresses.isEmpty() || !expanded);
+		} while (si->m_endpoints.isEmpty() || !expanded);
 	}
 
-	for (const ServerAddress &addr : si->qlAddresses) {
-		sendPing(addr.host.toAddress(), addr.port, si->m_version);
+	for (const ipxx::Endpoint &endpoint : si->m_endpoints) {
+		sendPing(endpoint, si->m_version);
 	}
 }
 
@@ -1675,22 +1677,22 @@ void ConnectDialog::startDns(ServerItem *si) {
 	unsigned short port = si->usPort;
 	UnresolvedServerAddress unresolved(hostname, port);
 
-	if (si->qlAddresses.isEmpty()) {
+	if (si->m_endpoints.isEmpty()) {
 		// Determine if qsHostname is an IP address
 		// or a hostname. If it is an IP address, we
 		// can treat it as resolved as-is.
-		QHostAddress qha(si->qsHostname);
-		bool hostnameIsIPAddress = !qha.isNull();
+		const ipxx::Address address(si->qsHostname.toStdString());
+		const bool hostnameIsIPAddress = !address.isNull();
 		if (hostnameIsIPAddress) {
-			si->qlAddresses.append(ServerAddress(HostAddress(qha), port));
+			si->m_endpoints.append(ipxx::Endpoint(address, port));
 		} else {
-			si->qlAddresses = qhDNSCache.value(unresolved);
+			si->m_endpoints = qhDNSCache.value(unresolved);
 		}
 	}
 
-	if (!si->qlAddresses.isEmpty()) {
-		for (const ServerAddress &addr : si->qlAddresses) {
-			qhPings[addr].insert(si);
+	if (!si->m_endpoints.isEmpty()) {
+		for (const ipxx::Endpoint &endpoint : si->m_endpoints) {
+			qhPings[endpoint].insert(si);
 		}
 		return;
 	}
@@ -1717,12 +1719,12 @@ void ConnectDialog::stopDns(ServerItem *si) {
 		return;
 	}
 
-	for (const ServerAddress &addr : si->qlAddresses) {
-		if (qhPings.contains(addr)) {
-			qhPings[addr].remove(si);
-			if (qhPings[addr].isEmpty()) {
-				qhPings.remove(addr);
-				qhPingRand.remove(addr);
+	for (const ipxx::Endpoint &endpoint : si->m_endpoints) {
+		if (qhPings.contains(endpoint)) {
+			qhPings[endpoint].remove(si);
+			if (qhPings[endpoint].isEmpty()) {
+				qhPings.remove(endpoint);
+				qhPingRand.remove(endpoint);
 			}
 		}
 	}
@@ -1756,25 +1758,25 @@ void ConnectDialog::lookedUp() {
 		return;
 	}
 
-	QSet< ServerAddress > qs;
+	QSet< ipxx::Endpoint > endpoints;
 	for (ServerResolverRecord record : sr->records()) {
-		for (const HostAddress &ha : record.addresses()) {
-			qs.insert(ServerAddress(ha, record.port()));
+		for (const ipxx::Address &address : record.addresses()) {
+			endpoints.insert(ipxx::Endpoint(address, record.port()));
 		}
 	}
 
 	QSet< ServerItem * > waiting = qhDNSWait[unresolved];
 	for (ServerItem *si : waiting) {
-		for (const ServerAddress &addr : qs) {
-			qhPings[addr].insert(si);
+		for (const ipxx::Endpoint &endpoint : endpoints) {
+			qhPings[endpoint].insert(si);
 		}
 
-		si->qlAddresses = qs.values();
+		si->m_endpoints = endpoints.values();
 	}
 
 	qlDNSLookup.removeAll(unresolved);
 	qlDNSLookupBuffer.remove(unresolved);
-	qhDNSCache.insert(unresolved, qs.values());
+	qhDNSCache.insert(unresolved, endpoints.values());
 	qhDNSWait.remove(unresolved);
 
 	for (ServerItem *si : waiting) {
@@ -1786,21 +1788,19 @@ void ConnectDialog::lookedUp() {
 	}
 
 	if (bAllowPing) {
-		for (const ServerAddress &addr : qs) {
-			sendPing(addr.host.toAddress(), addr.port, Version::UNKNOWN);
+		for (const ipxx::Endpoint &endpoint : endpoints) {
+			sendPing(endpoint, Version::UNKNOWN);
 		}
 	}
 }
 
-void ConnectDialog::sendPing(const QHostAddress &host, unsigned short port, Version::full_t protocolVersion) {
-	ServerAddress addr(HostAddress(host), port);
-
+void ConnectDialog::sendPing(const ipxx::Endpoint &endpoint, Version::full_t protocolVersion) {
 	quint64 uiRand;
-	if (qhPingRand.contains(addr)) {
-		uiRand = qhPingRand.value(addr);
+	if (qhPingRand.contains(endpoint)) {
+		uiRand = qhPingRand.value(endpoint);
 	} else {
 		uiRand = QRandomGenerator::global()->generate64() << 32;
-		qhPingRand.insert(addr, uiRand);
+		qhPingRand.insert(endpoint, uiRand);
 	}
 
 	Protocol::PingData pingData;
@@ -1808,34 +1808,34 @@ void ConnectDialog::sendPing(const QHostAddress &host, unsigned short port, Vers
 	pingData.timestamp                    = static_cast< quint64 >(tPing.elapsed().count()) ^ uiRand;
 	pingData.requestAdditionalInformation = true;
 
-	if (!writePing(host, port, protocolVersion, pingData)) {
+	if (!writePing(endpoint, protocolVersion, pingData)) {
 		return;
 	}
 	if (protocolVersion == Version::UNKNOWN) {
 		// Also attempt to use new ping format in case we are pinging a server that only knows the new format
-		writePing(host, port, Protocol::PROTOBUF_INTRODUCTION_VERSION, pingData);
+		writePing(endpoint, Protocol::PROTOBUF_INTRODUCTION_VERSION, pingData);
 	}
 
-
-	const QSet< ServerItem * > &qs = qhPings.value(addr);
+	const QSet< ServerItem * > &qs = qhPings.value(endpoint);
 
 	for (ServerItem *si : qs) {
 		++si->uiSent;
 	}
 }
 
-bool ConnectDialog::writePing(const QHostAddress &host, unsigned short port, Version::full_t protocolVersion,
+bool ConnectDialog::writePing(const ipxx::Endpoint &endpoint, Version::full_t protocolVersion,
 							  const Protocol::PingData &pingData) {
 	m_udpPingEncoder.setProtocolVersion(protocolVersion);
 
 	std::span< const Protocol::byte > encodedPacket = m_udpPingEncoder.encodePingPacket(pingData);
+	const QHostAddress host                         = QtUtils::toAddress(endpoint.address);
 
 	if (bIPv4 && host.protocol() == QAbstractSocket::IPv4Protocol) {
 		qusSocket4->writeDatagram(reinterpret_cast< const char * >(encodedPacket.data()),
-								  static_cast< qint64 >(encodedPacket.size()), host, port);
+								  static_cast< qint64 >(encodedPacket.size()), host, endpoint.port);
 	} else if (bIPv6 && host.protocol() == QAbstractSocket::IPv6Protocol) {
 		qusSocket6->writeDatagram(reinterpret_cast< const char * >(encodedPacket.data()),
-								  static_cast< qint64 >(encodedPacket.size()), host, port);
+								  static_cast< qint64 >(encodedPacket.size()), host, endpoint.port);
 	} else {
 		return false;
 	}
@@ -1847,13 +1847,12 @@ void ConnectDialog::udpReply() {
 	QUdpSocket *sock = qobject_cast< QUdpSocket * >(sender());
 
 	while (sock->hasPendingDatagrams()) {
-		QHostAddress host;
-		unsigned short port;
-
 		std::span< Protocol::byte > buffer = m_udpDecoder.getBuffer();
+		ipxx::Endpoint endpoint;
+		QHostAddress host;
 
 		std::size_t len = static_cast< std::size_t >(sock->readDatagram(
-			reinterpret_cast< char * >(buffer.data()), static_cast< int >(buffer.size()), &host, &port));
+			reinterpret_cast< char * >(buffer.data()), static_cast< int >(buffer.size()), &host, &endpoint.port));
 
 		// Pings are special in that they can be decoded in the new or the old format, if the protocol version is set to
 		// the old format (which UNKNOWN does). Thus by setting the version to UNKNOWN, we effectively enable to decode
@@ -1863,18 +1862,15 @@ void ConnectDialog::udpReply() {
 
 		if (m_udpDecoder.decodePing(buffer.subspan(0, len))
 			&& m_udpDecoder.getMessageType() == Protocol::UDPMessageType::Ping) {
-			if (host.scopeId() == QLatin1String("0"))
-				host.setScopeId(QLatin1String(""));
+			endpoint.address = QtUtils::fromAddress(host);
 
-			ServerAddress address(HostAddress(host), port);
-
-			if (qhPings.contains(address)) {
+			if (qhPings.contains(endpoint)) {
 				Protocol::PingData pingData = m_udpDecoder.getPingData();
 
 				quint64 elapsed =
-					static_cast< quint64 >(tPing.elapsed().count()) - (pingData.timestamp ^ qhPingRand.value(address));
+					static_cast< quint64 >(tPing.elapsed().count()) - (pingData.timestamp ^ qhPingRand.value(endpoint));
 
-				for (ServerItem *si : qhPings.value(address)) {
+				for (ServerItem *si : qhPings.value(endpoint)) {
 					si->m_version    = pingData.serverVersion;
 					quint32 users    = pingData.userCount;
 					quint32 maxusers = pingData.maxUserCount;

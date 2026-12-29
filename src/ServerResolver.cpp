@@ -5,10 +5,14 @@
 
 #include "ServerResolver.h"
 
+#include "QtUtils.h"
+
 #include <QMap>
 
 #include <QtNetwork/QDnsLookup>
 #include <QtNetwork/QHostInfo>
+
+using namespace mumble;
 
 static qint64 normalizeSrvPriority(quint16 priority, quint16 weight) {
 	return static_cast< qint64 >((65535U * priority) + weight);
@@ -88,10 +92,10 @@ void ServerResolverPrivate::hostResolved(QHostInfo hostInfo) {
 	if (hostInfo.error() == QHostInfo::NoError) {
 		QList< QHostAddress > resolvedAddresses = hostInfo.addresses();
 
-		// Convert QHostAddress -> HostAddress.
-		QList< HostAddress > addresses;
+		// Convert QHostAddress -> ipxx::address.
+		QList< ipxx::Address > addresses;
 		for (const QHostAddress &ha : resolvedAddresses) {
-			addresses << HostAddress(ha);
+			addresses << QtUtils::fromAddress(ha);
 		}
 
 		qint64 priority = normalizeSrvPriority(record.priority(), record.weight());
@@ -108,10 +112,10 @@ void ServerResolverPrivate::hostFallbackResolved(QHostInfo hostInfo) {
 	if (hostInfo.error() == QHostInfo::NoError) {
 		QList< QHostAddress > resolvedAddresses = hostInfo.addresses();
 
-		// Convert QHostAddress -> HostAddress.
-		QList< HostAddress > addresses;
+		// Convert QHostAddress -> ipxx::address.
+		QList< ipxx::Address > addresses;
 		for (const QHostAddress &ha : resolvedAddresses) {
-			addresses << HostAddress(ha);
+			addresses << QtUtils::fromAddress(ha);
 		}
 
 		m_resolved << ServerResolverRecord(m_origHostname, m_origPort, 0, addresses);

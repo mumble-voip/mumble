@@ -325,12 +325,7 @@ std::vector< Ban > DBWrapper::getBans(unsigned int serverID) {
 
 		Ban ban;
 
-		if (currentBan.baseAddress) {
-			ban.haAddress = HostAddress(*currentBan.baseAddress);
-		} else {
-			ban.haAddress = HostAddress();
-		}
-		ban.iMask  = currentBan.prefixLength.value_or(0);
+		ban.subnet = currentBan.subnet;
 		ban.qsHash = QString::fromStdString(currentBan.bannedUserCertHash.value_or(""));
 
 		ban.iDuration = static_cast< unsigned int >(currentBan.duration.count());
@@ -367,8 +362,7 @@ void DBWrapper::saveBans(unsigned int serverID, const std::vector< Ban > &bans) 
 		dbBan.startDate =
 			std::chrono::system_clock::time_point(std::chrono::seconds(currentBan.qdtStart.toSecsSinceEpoch()));
 		if (currentBan.hasValidIP()) {
-			dbBan.prefixLength = static_cast< decltype(dbBan.prefixLength) >(currentBan.iMask);
-			dbBan.baseAddress  = currentBan.haAddress.getByteRepresentation();
+			dbBan.subnet = currentBan.subnet;
 		}
 		if (!currentBan.qsHash.isEmpty()) {
 			dbBan.bannedUserCertHash = currentBan.qsHash.toStdString();

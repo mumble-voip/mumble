@@ -31,13 +31,13 @@
 
 #define SERVERSEND_EVENT 3501
 
-#include "HostAddress.h"
 #include "Mumble.pb.h"
 #include "MumbleProtocol.h"
-#include "ServerAddress.h"
 #include "Timer.h"
 
 #include <memory>
+
+#include <ipxx/Endpoint.hpp>
 
 class Connection;
 class CryptState;
@@ -90,7 +90,6 @@ protected:
 	QString qsUserName;
 	QString qsPassword;
 	unsigned short usPort;
-	unsigned short usResolvedPort;
 	bool bUdp;
 	bool bStrong;
 	int connectionID;
@@ -107,8 +106,8 @@ protected:
 	DWORD dwFlowUDP;
 #endif
 
-	HostAddress qhaRemote;
-	HostAddress qhaLocal;
+	ipxx::Endpoint m_remoteEndpoint;
+	ipxx::Endpoint m_localEndpoint;
 	QUdpSocket *qusUdp;
 
 	void handleVoicePacket(const mumble::Protocol::AudioData &audioData);
@@ -126,9 +125,9 @@ public:
 	QByteArray qbaDigest;
 	std::shared_ptr< VoiceRecorder > recorder;
 	QSslSocket *qtsSock;
-	QList< ServerAddress > qlAddresses;
-	QHash< ServerAddress, QString > qhHostnames;
-	ServerAddress saTargetServer;
+	QList< ipxx::Endpoint > m_targets;
+	QHash< ipxx::Endpoint, QString > m_hostnames;
+	ipxx::Endpoint m_target;
 
 	Version::full_t m_version;
 	QString qsRelease;
