@@ -582,7 +582,7 @@ module MumbleServer
 		 *  append to the returned list before calling this method.
 		 * @param bans List of bans.
 		 */
-		idempotent void setBans(BanList bans) throws ServerBootedException, InvalidSecretException, ReadOnlyModeException;
+		idempotent void setBans(BanList bans) throws ServerBootedException, InvalidSecretException, InvalidInputDataException, ReadOnlyModeException;
 
 		/** Kick a user. The user is not banned, and is free to rejoin the server.
 		 * @param session Connection ID of user. See {@link User.session}.
