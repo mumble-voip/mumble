@@ -1306,13 +1306,20 @@ static void impl_Server_setBans(const ::MumbleServer::AMD_Server_setBansPtr cb, 
 	VERIFY_DB_NOT_IN_READONLY;
 	NEED_SERVER;
 	{
-		QWriteLocker wl(&server->qrwlVoiceThread);
-		server->m_bans.clear();
+		std::vector<::Ban > next;
+		next.reserve(bans.size());
 		for (const ::MumbleServer::Ban &mb : bans) {
 			::Ban ban;
 			banToBan(mb, ban);
-			server->m_bans.push_back(std::move(ban));
+			if (!ban.isValid()) {
+				cb->ice_exception(::MumbleServer::InvalidInputDataException());
+				return;
+			}
+			next.push_back(std::move(ban));
 		}
+
+		QWriteLocker wl(&server->qrwlVoiceThread);
+		server->m_bans = std::move(next);
 	}
 
 	server->m_dbWrapper.saveBans(server->iServerNum, server->m_bans);
