@@ -4,7 +4,9 @@
 // Mumble source tree or at <https://www.mumble.info/LICENSE>.
 
 
+#ifdef USE_OVERLAY
 #include "Overlay.h"
+#endif
 
 #include "ConfigDialog.h"
 
@@ -297,9 +299,11 @@ void ConfigDialog::apply() {
 
 	emit settingsAccepted();
 
-	#ifdef Q_OS_WIN
-	exportOverlayExclusions(Global::get().s.os);
-    #endif
+	#ifdef USE_OVERLAY
+		#ifdef Q_OS_WIN
+		exportOverlayExclusions(Global::get().s.os);
+		#endif
+	#endif
 
 }
 

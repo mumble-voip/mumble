@@ -481,8 +481,15 @@ static bool createSharedDataMap();
 // program we're injected into. If such a file exists, it's a hint that
 // we shouldn't inject into it.
 static void checkNoOverlayFile(const std::string &dir) {
-	std::string nooverlay = dir + "\\nooverlay";
-	HANDLE h              = CreateFile(nooverlay.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+	int need = MultiByteToWideChar(CP_UTF8, 0, dir.data(), static_cast< int >(dir.size()), nullptr, 0);
+	if (need <= 0) {
+		return;
+	}
+	std::wstring wdir(need, L'\0');
+	MultiByteToWideChar(CP_UTF8, 0, dir.data(), static_cast< int >(dir.size()), &wdir[0], need);
+
+	std::wstring nooverlay = wdir + L"\\nooverlay";
+	HANDLE h               = CreateFileW(nooverlay.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
                           FILE_ATTRIBUTE_NORMAL, nullptr);
 	if (h != INVALID_HANDLE_VALUE) {
 		CloseHandle(h);
@@ -496,9 +503,15 @@ static void checkNoOverlayFile(const std::string &dir) {
 // the program we're injected into. If such a file exists, it's a hint
 // from the user that they want verbose debugging output from the overlay.
 static void checkDebugOverlayFile(const std::string &dir) {
-	// check for "debugoverlay" file, which would enable overlay debugging
-	std::string debugoverlay = dir + "\\debugoverlay";
-	HANDLE h                 = CreateFile(debugoverlay.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+	int need = MultiByteToWideChar(CP_UTF8, 0, dir.data(), static_cast< int >(dir.size()), nullptr, 0);
+	if (need <= 0) {
+		return;
+	}
+	std::wstring wdir(need, L'\0');
+	MultiByteToWideChar(CP_UTF8, 0, dir.data(), static_cast< int >(dir.size()), &wdir[0], need);
+
+	std::wstring debugoverlay = wdir + L"\\debugoverlay";
+	HANDLE h                  = CreateFileW(debugoverlay.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
                           FILE_ATTRIBUTE_NORMAL, nullptr);
 	if (h != INVALID_HANDLE_VALUE) {
 		CloseHandle(h);
@@ -514,12 +527,12 @@ static void checkDebugOverlayFile(const std::string &dir) {
 //
 // Returns true on success and fills out |absExeName|, |dir| and |exeName|.
 // Returns false on failure, and does not touch |absExeName|, |dir| and |exeName|.
-static bool parseProcName(char *procname, std::string &absExeName, std::string &dir, std::string &exeName) {
+static bool parseProcName(const char *procname, std::string &absExeName, std::string &dir, std::string &exeName) {
 	if (!procname) {
 		return false;
 	}
 
-	char *p = strrchr(procname, '\\');
+	const char *p = strrchr(procname, '\\');
 	if (!p) {
 		return false;
 	}

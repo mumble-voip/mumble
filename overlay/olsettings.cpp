@@ -180,8 +180,12 @@ std::vector< std::string > SettingsGetLaunchers() {
 		vlowercase(regReadMultiString(HKEY_CURRENT_USER, "Software\\Mumble\\Mumble\\overlay", "launchers"));
 	std::vector< std::string > userExcludedLaunchers =
 		vlowercase(regReadMultiString(HKEY_CURRENT_USER, "Software\\Mumble\\Mumble\\overlay", "launchersexclude"));
+	std::sort(defaultLaunchers.begin(), defaultLaunchers.end());
+	std::sort(userExcludedLaunchers.begin(), userExcludedLaunchers.end());
 	std::vector< std::string > actualExcludedLaunchers = vintersect(defaultLaunchers, userExcludedLaunchers);
-	return vexclude(vmerge(defaultLaunchers, userLaunchers), actualExcludedLaunchers);
+	std::vector< std::string > merged = vmerge(defaultLaunchers, userLaunchers);
+	std::sort(merged.begin(), merged.end());
+	return vexclude(merged, actualExcludedLaunchers);
 }
 
 std::vector< std::string > SettingsGetWhitelist() {
@@ -195,9 +199,13 @@ std::vector< std::string > SettingsGetWhitelist() {
 		vlowercase(regReadMultiString(HKEY_CURRENT_USER, "Software\\Mumble\\Mumble\\overlay", "whitelist"));
 	std::vector< std::string > userExcludedWhitelistEntries =
 		vlowercase(regReadMultiString(HKEY_CURRENT_USER, "Software\\Mumble\\Mumble\\overlay", "whitelistexclude"));
+	std::sort(defaultWhitelist.begin(), defaultWhitelist.end());
+	std::sort(userExcludedWhitelistEntries.begin(), userExcludedWhitelistEntries.end());
 	std::vector< std::string > actualExcludedWhitelistEntries =
 		vintersect(defaultWhitelist, userExcludedWhitelistEntries);
-	return vexclude(vmerge(defaultWhitelist, userWhitelist), actualExcludedWhitelistEntries);
+	std::vector< std::string > merged = vmerge(defaultWhitelist, userWhitelist);
+	std::sort(merged.begin(), merged.end());
+	return vexclude(merged, actualExcludedWhitelistEntries);
 }
 
 std::vector< std::string > SettingsGetPaths() {
@@ -206,8 +214,11 @@ std::vector< std::string > SettingsGetPaths() {
 		vlowercase(regReadMultiString(HKEY_CURRENT_USER, "Software\\Mumble\\Mumble\\overlay", "paths"));
 	std::vector< std::string > userExcludedPaths =
 		vlowercase(regReadMultiString(HKEY_CURRENT_USER, "Software\\Mumble\\Mumble\\overlay", "pathsexclude"));
+	std::sort(userExcludedPaths.begin(), userExcludedPaths.end());
 	std::vector< std::string > actualExcludedPaths = vintersect(defaultPaths, userExcludedPaths);
-	return vexclude(vmerge(defaultPaths, userPaths), actualExcludedPaths);
+	std::vector< std::string > merged = vmerge(defaultPaths, userPaths);
+	std::sort(merged.begin(), merged.end());
+	return vexclude(merged, actualExcludedPaths);
 }
 
 std::vector< std::string > SettingsGetBlacklist() {
@@ -216,6 +227,10 @@ std::vector< std::string > SettingsGetBlacklist() {
 		vlowercase(regReadMultiString(HKEY_CURRENT_USER, "Software\\Mumble\\Mumble\\overlay", "blacklist"));
 	std::vector< std::string > userExcludedBlacklistEntries =
 		vlowercase(regReadMultiString(HKEY_CURRENT_USER, "Software\\Mumble\\Mumble\\overlay", "blacklistexclude"));
+	std::sort(defaultBlacklist.begin(), defaultBlacklist.end());
+	std::sort(userExcludedBlacklistEntries.begin(), userExcludedBlacklistEntries.end());
 	std::vector< std::string > actualExcludedPaths = vintersect(defaultBlacklist, userExcludedBlacklistEntries);
-	return vexclude(vmerge(defaultBlacklist, userBlacklist), actualExcludedPaths);
+	std::vector< std::string > merged = vmerge(defaultBlacklist, userBlacklist);
+	std::sort(merged.begin(), merged.end());
+	return vexclude(merged, actualExcludedPaths);
 }
