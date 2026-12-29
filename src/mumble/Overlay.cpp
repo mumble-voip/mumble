@@ -3,6 +3,10 @@
 // that can be found in the LICENSE file at the root of the
 // Mumble source tree or at <https://www.mumble.info/LICENSE>.
 
+
+#include <QtCore/QSettings>
+
+
 #include "Overlay.h"
 
 #include "Channel.h"
@@ -27,6 +31,35 @@
 #include <QtGui/QImageWriter>
 #include <QtNetwork/QLocalServer>
 #include <QtWidgets/QMessageBox>
+
+
+#ifdef Q_OS_WIN
+void exportOverlayExclusions(const OverlaySettings &os) {
+	QSettings reg(QLatin1String("HKEY_CURRENT_USER\\Software\\Mumble\\Mumble"), QSettings::NativeFormat);
+	reg.beginGroup(QLatin1String("overlay"));
+
+	// The DLL expects a 4-byte number here
+	reg.setValue(QLatin1String("mode"), static_cast< int >(os.oemOverlayExcludeMode));
+
+	const auto writeList = [&reg](const char *key, const QStringList &list) {
+		if (list.isEmpty()) {
+			reg.remove(QLatin1String(key));
+		} else {
+			reg.setValue(QLatin1String(key), list);
+		}
+	};
+
+	writeList("launchers", os.qslLaunchers);
+	writeList("launchersexclude", os.qslLaunchersExclude);
+	writeList("whitelist", os.qslWhitelist);
+	writeList("whitelistexclude", os.qslWhitelistExclude);
+	writeList("paths", os.qslPaths);
+	writeList("pathsexclude", os.qslPathsExclude);
+	writeList("blacklist", os.qslBlacklist);
+	writeList("blacklistexclude", os.qslBlacklistExclude);
+}
+#endif
+
 
 #ifdef Q_OS_WIN
 #	include <shellapi.h>
@@ -225,6 +258,11 @@ void Overlay::initialize() {
 }
 
 void Overlay::setActive(bool act) {
+	
+	#ifdef Q_OS_WIN
+	exportOverlayExclusions(Global::get().s.os);
+    #endif
+
 	if (!act && !m_initialized.load()) {
 		// Disabling when the Overlay hasn't been initialized yet, doesn't make much sense
 		return;
