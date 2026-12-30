@@ -6,6 +6,9 @@
 #ifndef MUMBLE_MUMBLE_OVERLAY_H_
 #define MUMBLE_MUMBLE_OVERLAY_H_
 
+
+#include "Settings.h"
+
 #include <QtCore/QUrl>
 #include <QtCore/QtGlobal>
 #include <QtNetwork/QLocalSocket>
@@ -24,6 +27,14 @@ class Overlay;
 class QLocalServer;
 class OverlayClient;
 class OverlayConfig;
+
+
+
+#ifdef Q_OS_WIN
+// Writes the overlay exclusion settings to the registry, where the overlay DLL reads them
+void exportOverlayExclusions(const OverlaySettings &os);
+#endif
+
 
 struct OverlayAppInfo {
 	static QString applicationIdentifierForPath(const QString &path);

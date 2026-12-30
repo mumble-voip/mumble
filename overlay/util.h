@@ -11,6 +11,10 @@
 #include <string>
 #include <vector>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 /// Returns true if |path| is an absolute path.
 /// Returns false if |path| is not an absolute path.
 static inline bool isAbsPath(const std::string &path) {
@@ -18,9 +22,27 @@ static inline bool isAbsPath(const std::string &path) {
 }
 
 /// Convert the string |s| to lowercase and return it.
+/// Uses Unicode-aware case mapping on Windows so non-ASCII UTF-8 characters
+/// (e.g. Ä, è) are folded correctly instead of being left untouched by bytewise tolower.
 static inline std::string slowercase(std::string s) {
+#ifdef _WIN32
+	int need = MultiByteToWideChar(CP_UTF8, 0, s.data(), static_cast< int >(s.size()), nullptr, 0);
+	if (need > 0) {
+		std::wstring w(static_cast< size_t >(need), L'\0');
+		MultiByteToWideChar(CP_UTF8, 0, s.data(), static_cast< int >(s.size()), &w[0], need);
+		CharLowerBuffW(&w[0], static_cast< DWORD >(w.size()));
+		int need2 = WideCharToMultiByte(CP_UTF8, 0, w.data(), static_cast< int >(w.size()), nullptr, 0, nullptr, nullptr);
+		if (need2 > 0) {
+			std::string out(static_cast< size_t >(need2), '\0');
+			WideCharToMultiByte(CP_UTF8, 0, w.data(), static_cast< int >(w.size()), &out[0], need2, nullptr, nullptr);
+			return out;
+		}
+	}
+	return s;
+#else
 	std::transform(s.begin(), s.end(), s.begin(), tolower);
 	return s;
+#endif
 }
 
 /// Convert all entries of |vec| to lowercase and return the resulting vector.

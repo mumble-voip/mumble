@@ -481,8 +481,15 @@ static bool createSharedDataMap();
 // program we're injected into. If such a file exists, it's a hint that
 // we shouldn't inject into it.
 static void checkNoOverlayFile(const std::string &dir) {
-	std::string nooverlay = dir + "\\nooverlay";
-	HANDLE h              = CreateFile(nooverlay.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+	int need = MultiByteToWideChar(CP_UTF8, 0, dir.data(), static_cast< int >(dir.size()), nullptr, 0);
+	if (need <= 0) {
+		return;
+	}
+	std::wstring wdir(need, L'\0');
+	MultiByteToWideChar(CP_UTF8, 0, dir.data(), static_cast< int >(dir.size()), &wdir[0], need);
+
+	std::wstring nooverlay = wdir + L"\\nooverlay";
+	HANDLE h               = CreateFileW(nooverlay.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
                           FILE_ATTRIBUTE_NORMAL, nullptr);
 	if (h != INVALID_HANDLE_VALUE) {
 		CloseHandle(h);
@@ -496,13 +503,19 @@ static void checkNoOverlayFile(const std::string &dir) {
 // the program we're injected into. If such a file exists, it's a hint
 // from the user that they want verbose debugging output from the overlay.
 static void checkDebugOverlayFile(const std::string &dir) {
-	// check for "debugoverlay" file, which would enable overlay debugging
-	std::string debugoverlay = dir + "\\debugoverlay";
-	HANDLE h                 = CreateFile(debugoverlay.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+	int need = MultiByteToWideChar(CP_UTF8, 0, dir.data(), static_cast< int >(dir.size()), nullptr, 0);
+	if (need <= 0) {
+		return;
+	}
+	std::wstring wdir(need, L'\0');
+	MultiByteToWideChar(CP_UTF8, 0, dir.data(), static_cast< int >(dir.size()), &wdir[0], need);
+
+	std::wstring debugoverlay = wdir + L"\\debugoverlay";
+	HANDLE h                  = CreateFileW(debugoverlay.c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
                           FILE_ATTRIBUTE_NORMAL, nullptr);
 	if (h != INVALID_HANDLE_VALUE) {
 		CloseHandle(h);
-		ods("Lib: Overlay debug %s found", debugoverlay.c_str());
+		ods("Lib: Overlay debug %s\\debugoverlay found", dir.c_str());
 		bDebug = TRUE;
 	}
 }
@@ -514,12 +527,12 @@ static void checkDebugOverlayFile(const std::string &dir) {
 //
 // Returns true on success and fills out |absExeName|, |dir| and |exeName|.
 // Returns false on failure, and does not touch |absExeName|, |dir| and |exeName|.
-static bool parseProcName(char *procname, std::string &absExeName, std::string &dir, std::string &exeName) {
+static bool parseProcName(const char *procname, std::string &absExeName, std::string &dir, std::string &exeName) {
 	if (!procname) {
 		return false;
 	}
 
-	char *p = strrchr(procname, '\\');
+	const char *p = strrchr(procname, '\\');
 	if (!p) {
 		return false;
 	}
@@ -531,7 +544,7 @@ static bool parseProcName(char *procname, std::string &absExeName, std::string &
 	return true;
 }
 
-static bool dllmainProcAttach(char *procname) {
+static bool dllmainProcAttach(const char *procname) {
 	Mutex::init();
 
 	std::string absExeName;
@@ -666,24 +679,33 @@ static void dllmainThreadAttach() {
 }
 
 extern "C" BOOL WINAPI DllMain(HINSTANCE, DWORD fdwReason, LPVOID) {
-	char procname[PROCNAMEFILEPATH_EXTENDED_BUFFER_BUFLEN];
-	GetModuleFileNameA(nullptr, procname, ARRAY_NUM_ELEMENTS(procname));
+	wchar_t procnameW[PROCNAMEFILEPATH_EXTENDED_BUFFER_BUFLEN];
+	GetModuleFileNameW(nullptr, procnameW, ARRAY_NUM_ELEMENTS(procnameW));
 	// Fix for windows XP; on length nSize does not include null-termination
 	// @see http://msdn.microsoft.com/en-us/library/windows/desktop/ms683197%28v=vs.85%29.aspx
-	procname[ARRAY_NUM_ELEMENTS(procname) - 1] = '\0';
+	procnameW[ARRAY_NUM_ELEMENTS(procnameW) - 1] = L'\0';
+
+	// Convert the wide exe path to UTF-8 so non-ASCII characters in paths
+	// are preserved when compared against the exclusion lists.
+	int need = WideCharToMultiByte(CP_UTF8, 0, procnameW, -1, nullptr, 0, nullptr, nullptr);
+	std::string procname(need > 0 ? static_cast< size_t >(need) : 0, '\0');
+	if (need > 0) {
+		WideCharToMultiByte(CP_UTF8, 0, procnameW, -1, &procname[0], need, nullptr, nullptr);
+		procname.pop_back(); // drop the null terminator added by -1
+	}
 
 	switch (fdwReason) {
 		case DLL_PROCESS_ATTACH: {
-			ods("Lib: ProcAttach: %s", procname);
-			dllmainProcAttach(procname);
+			ods("Lib: ProcAttach: %s", procname.c_str());
+			dllmainProcAttach(procname.c_str());
 			break;
 		}
 		case DLL_PROCESS_DETACH:
-			ods("Lib: ProcDetach: %s", procname);
+			ods("Lib: ProcDetach: %s", procname.c_str());
 			dllmainProcDetach();
 			break;
 		case DLL_THREAD_ATTACH:
-			ods("Lib: ThreadAttach: %s", procname);
+			ods("Lib: ThreadAttach: %s", procname.c_str());
 			dllmainThreadAttach();
 			break;
 		default:

@@ -3,6 +3,11 @@
 // that can be found in the LICENSE file at the root of the
 // Mumble source tree or at <https://www.mumble.info/LICENSE>.
 
+
+#ifdef USE_OVERLAY
+#include "Overlay.h"
+#endif
+
 #include "ConfigDialog.h"
 
 #include "AudioInput.h"
@@ -293,6 +298,13 @@ void ConfigDialog::apply() {
 	Audio::start();
 
 	emit settingsAccepted();
+
+	#ifdef USE_OVERLAY
+		#ifdef Q_OS_WIN
+		exportOverlayExclusions(Global::get().s.os);
+		#endif
+	#endif
+
 }
 
 void ConfigDialog::accept() {

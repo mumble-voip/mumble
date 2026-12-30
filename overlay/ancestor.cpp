@@ -10,20 +10,29 @@
 #include <string>
 #include <vector>
 
-/// Find the PROCESSENTRY32 entry for the parent of the process with the |childpid| PID.
+/// Convert a wide-character buffer to a UTF-8 std::string. Returns an empty string on failure.
+static std::string wideToUtf8(const WCHAR *w) {
+	int need = WideCharToMultiByte(CP_UTF8, 0, w, -1, nullptr, 0, nullptr, nullptr);
+	if (need <= 0) {
+		return std::string();
+	}
+	std::string out(need, '\0');
+	WideCharToMultiByte(CP_UTF8, 0, w, -1, &out[0], need, nullptr, nullptr);
+	out.pop_back(); // drop the null terminator added by -1
+	return out;
+}
+
+/// Find the PROCESSENTRY32W entry for the parent of the process with the |childpid| PID.
 ///
-/// Returns true on success, and fills out |parent| with the correct PROCESSENTRY32.
+/// Returns true on success, and fills out |parent| with the correct PROCESSENTRY32W.
 /// Returns false on failure, and does not touch |parent|.
-static bool findParentProcessForChild(DWORD childpid, PROCESSENTRY32 *parent) {
+static bool findParentProcessForChild(DWORD childpid, PROCESSENTRY32W *parent) {
 	DWORD parentpid = 0;
 	HANDLE hSnap    = nullptr;
 	bool done       = false;
 
-	PROCESSENTRY32 pe;
+	PROCESSENTRY32W pe;
 	pe.dwSize = sizeof(pe);
-
-	MODULEENTRY32 me;
-	me.dwSize = sizeof(me);
 
 	// Find our parent's process ID.
 	{
@@ -33,13 +42,13 @@ static bool findParentProcessForChild(DWORD childpid, PROCESSENTRY32 *parent) {
 		if (hSnap == INVALID_HANDLE_VALUE) {
 			return false;
 		}
-		ok = Process32First(hSnap, &pe);
+		ok = Process32FirstW(hSnap, &pe);
 		while (ok) {
 			if (pe.th32ProcessID == childpid) {
 				parentpid = pe.th32ParentProcessID;
 				break;
 			}
-			ok = Process32Next(hSnap, &pe);
+			ok = Process32NextW(hSnap, &pe);
 		}
 		CloseHandle(hSnap);
 	}
@@ -56,7 +65,7 @@ static bool findParentProcessForChild(DWORD childpid, PROCESSENTRY32 *parent) {
 		if (hSnap == INVALID_HANDLE_VALUE) {
 			return false;
 		}
-		ok = Process32First(hSnap, &pe);
+		ok = Process32FirstW(hSnap, &pe);
 		while (ok) {
 			if (pe.th32ProcessID == parentpid) {
 				memcpy(parent, &pe, sizeof(pe));
@@ -64,7 +73,7 @@ static bool findParentProcessForChild(DWORD childpid, PROCESSENTRY32 *parent) {
 				done = true;
 				break;
 			}
-			ok = Process32Next(hSnap, &pe);
+			ok = Process32NextW(hSnap, &pe);
 		}
 		CloseHandle(hSnap);
 	}
@@ -72,17 +81,17 @@ static bool findParentProcessForChild(DWORD childpid, PROCESSENTRY32 *parent) {
 	return done;
 }
 
-/// Find the MODULEENTRY32 for the PROCESSENTRY32 |parent|.
-/// The MODULEENTRY32 allows us to access the absolute path of the parent executable.
+/// Find the MODULEENTRY32W for the PROCESSENTRY32W |parent|.
+/// The MODULEENTRY32W allows us to access the absolute path of the parent executable.
 ///
-/// Returns true on success, and fills out |module| with the proper MODULEENTRY32 entry.
+/// Returns true on success, and fills out |module| with the proper MODULEENTRY32W entry.
 /// Returns false on failure, and does not touch |module|.
-static bool getModuleForParent(PROCESSENTRY32 *parent, MODULEENTRY32 *module) {
+static bool getModuleForParent(PROCESSENTRY32W *parent, MODULEENTRY32W *module) {
 	HANDLE hSnap = nullptr;
 	bool done    = false;
 
 	[&]() {
-		MODULEENTRY32 me;
+		MODULEENTRY32W me;
 		me.dwSize = sizeof(me);
 
 		hSnap = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE32 | TH32CS_SNAPMODULE, parent->th32ProcessID);
@@ -90,7 +99,7 @@ static bool getModuleForParent(PROCESSENTRY32 *parent, MODULEENTRY32 *module) {
 			return;
 		}
 
-		if (!Module32First(hSnap, &me)) {
+		if (!Module32FirstW(hSnap, &me)) {
 			return;
 		}
 
@@ -104,8 +113,8 @@ static bool getModuleForParent(PROCESSENTRY32 *parent, MODULEENTRY32 *module) {
 
 bool GetProcessAncestorChain(std::vector< std::string > &absAncestorExeNames,
 							 std::vector< std::string > &ancestorExeNames) {
-	PROCESSENTRY32 parent;
-	MODULEENTRY32 module;
+	PROCESSENTRY32W parent;
+	MODULEENTRY32W module;
 
 	std::vector< std::string > abs;
 	std::vector< std::string > rel;
@@ -117,8 +126,8 @@ bool GetProcessAncestorChain(std::vector< std::string > &absAncestorExeNames,
 		if (ok) {
 			ok = getModuleForParent(&parent, &module);
 			if (ok) {
-				abs.push_back(std::string(module.szExePath));
-				rel.push_back(std::string(parent.szExeFile));
+				abs.push_back(wideToUtf8(module.szExePath));
+				rel.push_back(wideToUtf8(parent.szExeFile));
 				childpid = parent.th32ProcessID;
 			}
 		}
