@@ -30,11 +30,9 @@ class OverlayConfig;
 
 
 
-#ifdef USE_OVERLAY
 #ifdef Q_OS_WIN
 // Writes the overlay exclusion settings to the registry, where the overlay DLL reads them
 void exportOverlayExclusions(const OverlaySettings &os);
-#endif
 #endif
 
 

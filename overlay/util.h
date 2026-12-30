@@ -11,7 +11,7 @@
 #include <string>
 #include <vector>
 
-#ifdef Q_OS_WIN
+#ifdef _WIN32
 #include <windows.h>
 #endif
 
@@ -25,7 +25,7 @@ static inline bool isAbsPath(const std::string &path) {
 /// Uses Unicode-aware case mapping on Windows so non-ASCII UTF-8 characters
 /// (e.g. Ä, è) are folded correctly instead of being left untouched by bytewise tolower.
 static inline std::string slowercase(std::string s) {
-#ifdef Q_OS_WIN
+#ifdef _WIN32
 	int need = MultiByteToWideChar(CP_UTF8, 0, s.data(), static_cast< int >(s.size()), nullptr, 0);
 	if (need > 0) {
 		std::wstring w(static_cast< size_t >(need), L'\0');

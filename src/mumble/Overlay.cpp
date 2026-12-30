@@ -33,7 +33,6 @@
 #include <QtWidgets/QMessageBox>
 
 
-#ifdef USE_OVERLAY
 #ifdef Q_OS_WIN
 void exportOverlayExclusions(const OverlaySettings &os) {
 	QSettings reg(QLatin1String("HKEY_CURRENT_USER\\Software\\Mumble\\Mumble"), QSettings::NativeFormat);
@@ -60,13 +59,10 @@ void exportOverlayExclusions(const OverlaySettings &os) {
 	writeList("blacklistexclude", os.qslBlacklistExclude);
 }
 #endif
-#endif
 
 
-#ifdef USE_OVERLAY
 #ifdef Q_OS_WIN
 #	include <shellapi.h>
-#endif
 #endif
 
 using namespace mumble;

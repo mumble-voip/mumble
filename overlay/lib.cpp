@@ -515,7 +515,7 @@ static void checkDebugOverlayFile(const std::string &dir) {
                           FILE_ATTRIBUTE_NORMAL, nullptr);
 	if (h != INVALID_HANDLE_VALUE) {
 		CloseHandle(h);
-		ods("Lib: Overlay debug %s found", debugoverlay.c_str());
+		ods("Lib: Overlay debug %s\\debugoverlay found", dir.c_str());
 		bDebug = TRUE;
 	}
 }

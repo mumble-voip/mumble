@@ -87,30 +87,42 @@ static std::vector< std::string > regReadMultiString(HKEY key, const std::string
 			return;
 		}
 
+		auto closeKey = [&]() {
+			if (subKeyHandle) {
+				RegCloseKey(subKeyHandle);
+				subKeyHandle = 0;
+			}
+		};
+
 		DWORD sz   = 0;
 		DWORD type = 0;
 		err        = RegQueryValueExW(subKeyHandle, wValueName.c_str(), nullptr, &type, nullptr, &sz);
 		if (err != ERROR_SUCCESS) {
+			closeKey();
 			return;
 		}
 
 		if (type != REG_MULTI_SZ) {
+			closeKey();
 			return;
 		}
 
 		// If the size is longer than 4MB, treat it as an error.
 		if (sz > 4 * 1024 * 1024) {
+			closeKey();
 			return;
 		}
 
 		buf = reinterpret_cast< WCHAR * >(malloc(sz));
 		if (!buf) {
+			closeKey();
 			return;
 		}
 
 		err = RegQueryValueExW(subKeyHandle, wValueName.c_str(), nullptr, &type,
 							   reinterpret_cast< BYTE * >(buf), &sz);
 		if (err != ERROR_SUCCESS) {
+			closeKey();
 			return;
 		}
 
@@ -134,6 +146,8 @@ static std::vector< std::string > regReadMultiString(HKEY key, const std::string
 				begin = i + 1;
 			}
 		}
+
+		closeKey();
 	}();
 
 	free(buf);
@@ -155,12 +169,15 @@ static int getModeInternal() {
 	DWORD sz = sizeof(mode);
 	err      = RegQueryValueExW(key, L"mode", nullptr, nullptr, reinterpret_cast< BYTE * >(&mode), &sz);
 	if (err != ERROR_SUCCESS) {
+		RegCloseKey(key);
 		return -1;
 	}
 	if (sz != sizeof(mode)) {
+		RegCloseKey(key);
 		return -1;
 	}
 
+	RegCloseKey(key);
 	return static_cast< int >(mode);
 }
 
