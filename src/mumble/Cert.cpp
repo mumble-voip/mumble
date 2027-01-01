@@ -29,6 +29,10 @@
 #include <openssl/pkcs12.h>
 #include <openssl/x509.h>
 
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+#include <openssl/provider.h>
+#endif
+
 #define SSL_STRING(x) QString::fromLatin1(x).toUtf8().data()
 
 using namespace mumble;
@@ -451,6 +455,26 @@ Settings::KeyPair CertWizard::importCert(QByteArray data, const QString &pw) {
 			}
 			ret = PKCS12_parse(pkcs, pw.toUtf8().constData(), &pkey, &x509, &certs);
 		}
+
+		// OpenSSL 3.x's default provider no longer includes legacy
+		// algorithms (e.g. RC2-40-CBC used by macOS Keychain for PKCS#12
+		// files). If parsing failed, try loading the legacy provider and
+		// retry before giving up.
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
+		if (!pkey || !x509) {
+			OSSL_PROVIDER *legacy = OSSL_PROVIDER_load(nullptr, "legacy");
+			if (legacy) {
+				EVP_PKEY_free(pkey);
+				X509_free(x509);
+				sk_X509_pop_free(certs, X509_free);
+				pkey = nullptr;
+				x509 = nullptr;
+				certs = nullptr;
+				ret = PKCS12_parse(pkcs, pw.isEmpty() ? nullptr : pw.toUtf8().constData(), &pkey, &x509, &certs);
+				OSSL_PROVIDER_unload(legacy);
+			}
+		}
+#endif
 		if (pkey && x509 && X509_check_private_key(x509, pkey)) {
 			unsigned char *dptr;
 			QByteArray key, crt;
@@ -532,7 +556,6 @@ QByteArray CertWizard::exportCert(const Settings::KeyPair &kp) {
 		if (x509 && X509_check_private_key(x509, pkey)) {
 			X509_keyid_set1(x509, nullptr, 0);
 			X509_alias_set1(x509, nullptr, 0);
-
 
 			QList< QSslCertificate > qlCerts = kp.first;
 			qlCerts.removeFirst();
